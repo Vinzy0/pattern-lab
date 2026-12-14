@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson</title>
+<style>
+:root{
+  --bg:#141414;--panel:#1c1c1e;--edge:#2e2e31;--ink:#f2f2f2;--dim:#a1a1a6;
+  --stage:#f5f6fa;--stage-ink:#23252b;--stage-dim:#7b8090;--stage-line:#dfe2ea;
+  --green:#3ddc84;--green-d:#22b866;--red:#ff5c5c;--blue:#5b8cff;--purple:#a77bff;--gold:#ffd23f;--teal:#2ec4b6;--orange:#ff9f43;--pink:#ff6fae;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+b,strong{font-weight:800}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:rgba(127,127,127,.18);padding:1px 5px;border-radius:6px}
+.hidden{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:14px;padding:14px 18px 10px;max-width:980px;margin:0 auto}
+.x{background:none;border:0;color:var(--dim);font-size:22px;padding:2px 8px;border-radius:8px}
+.x:hover{background:var(--panel)}
+.prog{flex:1;height:10px;background:#3a3a3d;border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .4s ease}
+.stats{display:flex;gap:12px;font-weight:800;color:var(--dim);white-space:nowrap}
+.stats .on{color:var(--gold)}
+.stats .xp.on{color:var(--green)}
+.snd{background:none;border:0;color:var(--dim);font-size:17px;padding:2px 6px}
+
+/* ---------- lesson frame ---------- */
+.frame{max-width:980px;margin:0 auto 0;padding:0 18px}
+.card{border:2px solid var(--edge);border-radius:22px;transition:border-color .25s,box-shadow .25s;min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;padding:28px 18px 190px;position:relative}
+.col{width:100%;max-width:560px}
+.phase{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.phase.boss{color:var(--red)} .phase.make{color:var(--orange)} .phase.name{color:var(--teal)}
+.prompt{font-size:18px;font-weight:700;margin:0 0 16px}
+.prompt .soft{font-weight:500;color:var(--dim)}
+.stage{background:var(--stage);color:var(--stage-ink);border-radius:16px;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stage.pad{padding:18px}
+.card.good{border-color:#2fbf6b;box-shadow:inset 0 -120px 120px -90px rgba(61,220,132,.28)}
+.card.bad{border-color:#c94a4f;box-shadow:inset 0 -120px 120px -90px rgba(255,92,92,.22)}
+.again{display:flex;justify-content:flex-end;margin-top:10px}
+.again button{background:none;border:0;color:var(--dim);font-weight:800;font-size:14px;padding:6px 4px}
+.again button:hover{color:var(--ink)}
+.why-open{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;margin-top:14px;color:#d8d8dc;animation:rise .25s ease}
+
+/* ---------- guide (the talker, sits right above the diagram) ---------- */
+.guide{display:flex;align-items:center;gap:12px;margin:2px 0 14px;min-height:64px}
+.guide .bubble{position:relative;flex:1;background:#1f1f22;border:2px solid #34343a;color:var(--ink);padding:11px 15px;border-radius:16px;font-size:16px;font-weight:700;animation:rise .22s ease}
+.guide .bubble:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;width:14px;height:14px;background:inherit;border-left:2px solid #34343a;border-bottom:2px solid #34343a;transform:rotate(45deg)}
+.guide .bubble .story{display:block;font-weight:600;color:#b9b9c0;font-size:14.5px;margin-bottom:3px}
+.guide .bubble.good{background:#15301f;border-color:#2b7a4b;color:#dfffe9}
+.guide .bubble.good:before{border-color:#2b7a4b}
+.guide .bubble.bad{background:#36191b;border-color:#8a3539;color:#ffe3e3}
+.guide .bubble.bad:before{border-color:#8a3539}
+.pip{width:52px;height:52px;flex:none;border-radius:18px;background:linear-gradient(140deg,#ffb347,#ff6fae 70%);position:relative;box-shadow:0 4px 0 #b84a7d;animation:bob 3s ease-in-out infinite}
+.pip:before,.pip:after{content:"";position:absolute;top:18px;width:8px;height:11px;background:#2a1530;border-radius:99px}
+.pip:before{left:14px}.pip:after{right:14px}
+.pip.sad:before,.pip.sad:after{height:5px;top:22px}
+.pip.talk{animation:talk .35s ease-in-out 3}
+.pip.yay{animation:flip .6s ease}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes talk{50%{transform:scaleY(.88)}}
+@keyframes flip{50%{transform:translateY(-14px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- footer ---------- */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--bg);border-top:1px solid var(--edge);transition:background .2s}
+.foot.good{background:#12291b;border-color:#1f5a35}
+.foot.bad{background:#2c1416;border-color:#5e2327}
+.foot-in{max-width:980px;margin:0 auto;padding:14px 18px 18px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.verdict{font-weight:900;font-size:18px;min-width:120px}
+.foot.good .verdict{color:var(--green)} .foot.bad .verdict{color:var(--red)}
+.btn{border:0;border-radius:99px;padding:14px 26px;font-weight:800;font-size:16px;background:#ececec;color:#161616;box-shadow:0 3px 0 #9d9d9d;min-width:220px}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9d9d9d}
+.btn:disabled{background:#2b2b2e;color:#666;box-shadow:none;cursor:default}
+.btn.go{background:var(--green);color:#06210f;box-shadow:0 3px 0 var(--green-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #3a3a3d;box-shadow:none;min-width:0}
+.btn.why{background:#3a3a3d;color:#eee;box-shadow:0 3px 0 #222;min-width:0}
+.btn.red{background:var(--red);color:#2b0606;box-shadow:0 3px 0 #b23333}
+
+/* ---------- home / end ---------- */
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8vh}
+.home h1{font-size:30px;margin:14px 0 6px}
+.home .meta{color:var(--dim);font-weight:700}
+.home .goal{max-width:440px;margin:14px 0 26px;color:#d8d8dc}
+.home .stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+.home .stack .btn{min-width:0;width:100%}
+.big-emoji{font-size:64px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.pill{background:var(--panel);border:1px solid var(--edge);border-radius:99px;padding:7px 14px;font-weight:800}
+.next{color:var(--dim);margin:6px 0 24px}
+
+/* ---------- toast / confetti ---------- */
+.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;font-weight:900;padding:7px 16px;border-radius:99px;z-index:30;animation:pop 1s forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+.confetti{position:fixed;width:8px;height:12px;z-index:40;pointer-events:none;border-radius:2px}
+
+/* ---------- kit: shared pieces scenes may use ---------- */
+.k-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px}
+.k-tile{background:#fff;color:var(--stage-ink);border:2px solid var(--stage-line);border-bottom-width:4px;border-radius:14px;padding:12px 16px;font-weight:800;min-width:64px;text-align:center}
+.k-tile.sel{border-color:var(--blue);background:#e8efff;color:#2a4fc4}
+.k-tile.good{border-color:var(--green-d);background:#dcf8e8;color:#14713d}
+.k-tile.bad{border-color:var(--red);background:#ffe5e5;color:#b42323}
+.k-tile:disabled{opacity:.45;cursor:default}
+.k-code{background:#1f2230;color:#e8e8f0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:10px 0;margin:0;border-radius:12px;overflow:auto}
+.k-code .ln{display:flex;gap:10px;padding:2px 14px;white-space:pre;border-left:4px solid transparent}
+.k-code .ln i{color:#59607a;font-style:normal;width:16px;text-align:right;flex:none}
+.k-code .ln.on{background:#34406a;border-left-color:var(--gold)}
+.k-code .ln.tap{cursor:pointer}
+.k-code .ln.tap:hover{background:#2a3150}
+.k-code .ln.good{background:#1e4a33;border-left-color:var(--green)}
+.k-code .ln.bad{background:#4f2226;border-left-color:var(--red)}
+.k-hole{display:inline-block;min-width:92px;border:2px dashed #6b7394;border-radius:8px;padding:0 8px;color:#9aa3c7;cursor:pointer}
+.k-hole.sel{border-color:var(--gold);color:var(--gold)}
+.k-hole.full{border-style:solid;border-color:#7d8bd9;color:#fff;background:#2e3866}
+.k-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px}
+.k-btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:var(--blue);color:#fff;box-shadow:0 3px 0 #3a64cc}
+.k-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3a64cc}
+.k-btn.alt{background:var(--purple);box-shadow:0 3px 0 #7c52d6}
+.k-btn.ok{background:var(--green-d);box-shadow:0 3px 0 #178a4b}
+.k-btn.dim{background:#d9dce6;color:#555b6e;box-shadow:0 3px 0 #b4b8c6}
+.k-btn:disabled{opacity:.4;cursor:default}
+.k-note{text-align:center;color:var(--stage-dim);font-weight:700;font-size:14px;padding:0 12px 12px;min-height:22px}
+.k-meter{padding:6px 14px 12px;max-width:440px;margin:0 auto}
+.k-meter .trk{position:relative;height:16px;background:#e3e6ef;border-radius:99px}
+.k-meter .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--blue);transition:width .3s ease,background .2s}
+.k-meter .notch{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--stage-ink);border-radius:2px}
+.k-meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;font-weight:800;font-size:14px}
+.k-meter .val{color:var(--stage-ink)}
+.k-meter .st{font-size:12.5px;padding:2px 9px;border-radius:99px;background:#e3e6ef;color:#555b6e;white-space:nowrap}
+.k-meter .st.over{background:#ffe1e1;color:#c02a2a}.k-meter .st.under{background:#e3ecff;color:#2a4fc4}.k-meter .st.hit{background:#d9f7e6;color:#14713d}
+.k-meter .tg{color:var(--stage-dim);white-space:nowrap}
+.k-hint{position:absolute;pointer-events:none;z-index:6;width:0;height:0}
+.k-hint i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:3px solid var(--orange);animation:ping 1.3s ease-out infinite}
+.k-hint span{position:absolute;left:-70px;width:140px;text-align:center}
+.k-hint span b{display:inline-block;background:var(--orange);color:#2b1600;font-weight:900;font-size:12.5px;border-radius:99px;padding:3px 10px;box-shadow:0 2px 0 #c46d16}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.shake{animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media (max-width:640px){
+  .top{padding:10px 12px 8px;gap:10px}
+  .frame{padding:0 8px}
+  .card{border:0;padding:12px 4px 200px;min-height:auto}
+  .guide .bubble{font-size:15px}
+  .pip{width:44px;height:44px}
+  .pip:before,.pip:after{top:15px}
+  .pip:before{left:11px}.pip:after{right:11px}
+  .btn{min-width:0;flex:1}
+  .verdict{min-width:0;width:100%;text-align:center}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500&family=Rubik:wght@500&display=swap">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* ---------- one-app menu (Pastel Blocks, see ../DESIGN.md) ---------- */
+.card.menu{border:0;box-shadow:none;background:#0D0D0F;padding:6px 0 80px;align-items:stretch;min-height:calc(100vh - 50px)}
+body:has(.card.menu),body:has(.card.menu) .top{background:#0D0D0F}
+.m .tiles>:only-child{grid-column:1/-1}
+.m{--surface:#17171A;--hover:#222226;--text:#ECEBE8;--muted:#8A8A8A;--faint:#55555A;--sage:#C3DDBF;--butter:#EEDC9A;--sage-chip:#8FBF88;
+  width:100%;max-width:560px;margin:0 auto;color:var(--text);font-family:"M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif;font-size:14px}
+.m h1,.m .word,.m .tile b,.m .btn1,.m .chip,.m .tab{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500}
+.m .word{font-size:18px;letter-spacing:-.01em;margin:4px 0 18px}
+.m .word i,.m-load i{font-style:normal;color:var(--butter)}
+.m h1{font-size:32px;letter-spacing:-.02em;line-height:1.1;margin:0}
+.m .sub{color:var(--muted);margin:6px 0 18px;font-variant-numeric:tabular-nums}
+.m .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.m .tile{border:0;border-radius:18px;padding:14px 16px;color:#1A1A1A;text-align:left;display:flex;flex-direction:column;gap:4px;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .tile i.ph-duotone{font-size:24px}
+.m .tile b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.m .tile span{font-size:13px}
+.m .tile u{text-underline-offset:3px;font-size:13px;margin-top:2px}
+.m .tile.butter{background:var(--butter);cursor:pointer}.m .tile.sage{background:var(--sage)}
+.m .tile.butter:hover{transform:translateY(-1px)}
+.m .btn1{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;background:var(--text);color:#0D0D0F;font-size:14px;padding:13px 14px;margin:4px 0 22px;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .tabs{display:flex;gap:4px;margin-bottom:12px}
+.m .tab{border:0;background:none;color:var(--muted);font-size:14px;padding:7px 14px;border-radius:999px;transition:background .2s,color .2s}
+.m .tab.on{background:var(--surface);color:var(--text)}
+.m .rows{display:flex;flex-direction:column;gap:6px}
+.m .row{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:14px;padding:12px 14px;transition:background .12s;animation:m-in .26s cubic-bezier(.2,.8,.2,1) both}
+.m .row:hover{background:var(--hover)}
+.m .row .n{color:var(--muted);font-variant-numeric:tabular-nums;min-width:22px;font-size:13px}
+.m .row .t{flex:1;min-width:0}
+.m .row .t div{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .row .t small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.m .chips{display:flex;gap:6px;flex:none}
+.m .chip{border:0;border-radius:6px;font-size:11px;padding:5px 9px;background:var(--hover);color:var(--text);transition:transform .12s cubic-bezier(.3,1.6,.5,1),background .12s}
+.m .chip:hover{background:#2c2c31}
+.m .chip.ok{background:var(--sage-chip);color:#1A1A1A}
+.m .chip.ok:hover{background:var(--sage)}
+.m button:active{transform:scale(.96)}
+.m .dot{width:7px;height:7px;border-radius:99px;background:var(--sage-chip);flex:none}
+.m .search{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:0 14px;margin-bottom:10px;color:var(--muted)}
+.m .search input{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:14px;padding:12px 0;outline:none}
+.m .search input::placeholder{color:var(--muted)}
+.m .ico{color:var(--muted);font-size:18px;padding:4px;border-radius:8px;display:flex}
+.m .ico:hover{color:var(--text)}
+.m .tick{width:24px;height:24px;border-radius:99px;border:0;background:var(--hover);display:flex;align-items:center;justify-content:center;color:transparent;flex:none;transition:background .2s}
+.m .tick.on{background:var(--sage-chip);color:#1A1A1A;animation:m-pop .26s cubic-bezier(.3,1.6,.5,1)}
+.m .row.solved .t div{color:var(--muted)}
+.m .hint{color:var(--muted);font-size:12px;margin:10px 2px 0}
+.m-load{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:22px;color:#ECEBE8;text-align:center;margin-top:30vh}
+.m-load i{animation:m-breathe 2.4s ease-in-out infinite}
+@keyframes m-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes m-pop{50%{transform:scale(1.1)}}
+@keyframes m-breathe{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.m .row,.m .tick.on,.m-load i{animation:none}.m button:active{transform:none}}
+</style>
+
+</head>
+<body>
+<div class="top" id="top"></div>
+<div class="frame"><div class="card" id="card"></div></div>
+<div class="guide hidden" id="guide"><div class="pip" id="pip"></div><div class="bubble" id="bubble"></div></div>
+<div class="foot hidden" id="foot"><div class="foot-in" id="footin"></div></div>
+
+<script>
+/* =====================================================================
+   LAB SHELL v2. Fixed frame for hand-made lesson scenes.
+   A lesson is a JS file that sets window.LESSON (see the skill docs).
+   ===================================================================== */
+(function(){
+"use strict";
+var LAB = window.LAB = {fast:false};
+
+/* ---------- tiny DOM + SVG helpers (part of the kit) ---------- */
+function el(tag,attrs){
+  var e=document.createElement(tag);attrs=attrs||{};
+  for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
+    if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else if(k==="cls")e.className=v;
+    else if(k==="style"&&typeof v==="object")Object.assign(e.style,v);
+    else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}
+  for(var i=2;i<arguments.length;i++)add(e,arguments[i]);
+  return e;
+}
+function add(e,c){if(c==null||c===false)return;if(Array.isArray(c))c.forEach(function(x){add(e,x)});else e.appendChild(typeof c==="string"||typeof c==="number"?document.createTextNode(String(c)):c);}
+var SVGNS="http://www.w3.org/2000/svg";
+function svg(tag,attrs){
+  var e=document.createElementNS(SVGNS,tag);attrs=attrs||{};
+  for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
+    if(k==="text")e.textContent=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v);}
+  for(var i=2;i<arguments.length;i++)add(e,arguments[i]);
+  return e;
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function wait(ms){return new Promise(function(r){setTimeout(r,LAB.fast?0:ms);});}
+function tween(ms,fn,ease){ /* fn(t) with t 0..1. Resolves when done. */
+  return new Promise(function(res){
+    if(LAB.fast){fn(1);return res();}
+    var t0=performance.now();ease=ease||function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;};
+    (function f(now){var t=Math.min(1,(now-t0)/ms);fn(ease(t));if(t<1)requestAnimationFrame(f);else res();})(t0);
+  });
+}
+function lerp(a,b,t){return a+(b-a)*t;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* tiles: big tappable choices. opts.items = [{label, value}], opts.multi = n picks. Returns {el, picked(), set(values), mark(map)} */
+function tiles(opts){
+  var wrap=el("div",{cls:"k-tiles"}),sel=[],btns=[];
+  opts.items.forEach(function(it,i){
+    var b=el("button",{cls:"k-tile",html:it.html||esc(it.label),onclick:function(){
+      if(b.disabled)return;var at=sel.indexOf(i);
+      if(at>=0)sel.splice(at,1);else{if(sel.length>=(opts.multi||1))sel.shift();sel.push(i);}
+      paint();opts.onChange&&opts.onChange(sel.map(function(k){return opts.items[k].value}));}});
+    btns.push(b);wrap.appendChild(b);
+  });
+  function paint(){btns.forEach(function(b,i){b.classList.toggle("sel",sel.indexOf(i)>=0);});}
+  return {el:wrap,btns:btns,
+    picked:function(){return sel.map(function(k){return opts.items[k].value});},
+    set:function(vals){sel=[];opts.items.forEach(function(it,i){if(vals.indexOf(it.value)>=0)sel.push(i)});paint();opts.onChange&&opts.onChange(vals);},
+    mark:function(fn){btns.forEach(function(b,i){var m=fn(opts.items[i].value);b.classList.remove("good","bad");if(m)b.classList.add(m);});},
+    lock:function(on){btns.forEach(function(b){b.disabled=!!on;});}};
+}
+
+/* code view: lines[], optional holes "{{name}}" rendered as tappable slots. Returns {el, on(n), mark(n,cls), clear(), lineEl(n)} */
+function code(lines,opts){
+  opts=opts||{};var pre=el("pre",{cls:"k-code"}),rows=[];
+  lines.forEach(function(t,i){
+    var row=el("div",{cls:"ln"+(opts.tap?" tap":"")},el("i",{text:String(i+1)}));
+    var parts=String(t).split(/(\{\{\w+\}\})/),body=el("span");row.appendChild(body); /* one inline box keeps indentation before a hole */
+    parts.forEach(function(p){var m=p.match(/^\{\{(\w+)\}\}$/);
+      if(m){var h=el("span",{cls:"k-hole","data-hole":m[1],text:"?"});if(opts.onHole)h.addEventListener("click",function(e){e.stopPropagation();opts.onHole(m[1],h);});body.appendChild(h);}
+      else body.appendChild(document.createTextNode(p||(parts.length===1?" ":"")));});
+    if(opts.tap)row.addEventListener("click",function(){opts.tap(i+1,row);});
+    rows.push(row);pre.appendChild(row);
+  });
+  return {el:pre,rows:rows,
+    on:function(n){rows.forEach(function(r,i){r.classList.toggle("on",i===n-1);});},
+    mark:function(n,c){rows[n-1].classList.add(c);},
+    clear:function(){rows.forEach(function(r){r.classList.remove("on","good","bad");});},
+    hole:function(name){return pre.querySelector('[data-hole="'+name+'"]');}};
+}
+
+/* drag: pointer-drag an element. opts: {onMove(dx,dy,ev), onEnd(dx,dy,ev)} */
+function drag(node,opts){
+  node.style.touchAction="none";
+  node.addEventListener("pointerdown",function(ev){
+    ev.preventDefault();node.setPointerCapture(ev.pointerId);var x0=ev.clientX,y0=ev.clientY;
+    function mv(e){opts.onMove&&opts.onMove(e.clientX-x0,e.clientY-y0,e);}
+    function up(e){node.removeEventListener("pointermove",mv);node.removeEventListener("pointerup",up);node.removeEventListener("pointercancel",up);opts.onEnd&&opts.onEnd(e.clientX-x0,e.clientY-y0,e);}
+    node.addEventListener("pointermove",mv);node.addEventListener("pointerup",up);node.addEventListener("pointercancel",up);
+  });
+}
+
+/* meter: bar vs a target notch, with a plain-text readout underneath (no overlapping labels).
+   meter({target,max,fmt,label}) -> {el, set(v, {hide, expr})}. expr e.g. "₱20 + ₱110" is shown as "₱20 + ₱110 = ₱130". */
+function meter(o){
+  var f=o.fmt||function(x){return String(x);};
+  var fill=el("div",{cls:"fill"}),val=el("span",{cls:"val"}),st=el("span",{cls:"st"});
+  var wrap=el("div",{cls:"k-meter"},el("div",{cls:"trk"},fill,el("div",{cls:"notch",style:{left:(o.target/o.max*100)+"%"}})),
+    el("div",{cls:"row"},val,st,el("span",{cls:"tg",text:(o.label||"target")+" "+f(o.target)})));
+  return {el:wrap,set:function(v,opt){opt=typeof opt==="object"&&opt?opt:{hide:!!opt};
+    var d=v-o.target,k=v===o.target?"hit":(d>0?"over":"under");
+    fill.style.width=(opt.hide?0:Math.max(0,Math.min(1,v/o.max))*100)+"%";
+    fill.style.background=k==="hit"?"#22b866":k==="over"?"#ff5c5c":"#5b8cff";
+    val.textContent=opt.hide?(opt.expr?opt.expr+" = ?":"?"):(opt.expr?opt.expr+" = "+f(v):f(v));
+    st.className="st "+(opt.hide||!v?"":k);st.textContent=opt.hide||!v?"":(k==="hit"?"exact ✓":k==="over"?f(d)+" over":f(-d)+" short");}};
+}
+
+/* hint: pulsing ring + label over an element inside the stage. Disappears on the first touch. */
+var hintEl=null;
+function clearHint(){if(hintEl){hintEl.remove();hintEl=null;}}
+function hint(target,label){
+  if(LAB.fast||!target)return;
+  setTimeout(function(){var st=document.getElementById("stage");if(!st||!st.contains(target))return;clearHint();
+    var r=target.getBoundingClientRect(),s=st.getBoundingClientRect();
+    hintEl=el("div",{cls:"k-hint",style:{left:(r.left-s.left+r.width/2)+"px",top:(r.top-s.top+r.height/2)+"px"}},el("i"),
+      label?el("span",{style:{top:((r.top-s.top-r.height/2-30<0)?(r.height/2+8):(-r.height/2-30))+"px"}},el("b",{text:label})):null);
+    st.appendChild(hintEl);st.addEventListener("pointerdown",clearHint,{once:true});},350);
+}
+
+/* confetti burst */
+function confetti(n){if(LAB.fast)return;var cols=["#3ddc84","#ffd23f","#5b8cff","#ff6fae","#a77bff","#ff9f43"];
+  for(var i=0;i<(n||40);i++)(function(){var c=el("div",{cls:"confetti",style:{background:pick(cols),left:(50+(Math.random()-.5)*30)+"vw",top:"40vh"}});document.body.appendChild(c);
+    var dx=(Math.random()-.5)*600,dy=-200-Math.random()*300,r=Math.random()*720;
+    c.animate([{transform:"translate(0,0) rotate(0)"},{transform:"translate("+dx+"px,"+(dy)+"px) rotate("+r/2+"deg)",offset:.4},{transform:"translate("+dx*1.3+"px,"+(dy+700)+"px) rotate("+r+"deg)",opacity:0}],{duration:1400,easing:"cubic-bezier(.2,.6,.4,1)"}).onfinish=function(){c.remove();};})();}
+
+var AC=null,muted=false;
+function beep(kind){if(muted||LAB.fast)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  var seq={good:[660,880],bad:[240,180],tap:[520],step:[440],win:[523,659,784,1047]}[kind]||[500];
+  seq.forEach(function(f,k){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+k*.09;o.type=kind==="bad"?"triangle":"sine";o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==="tap"||kind==="step"?.05:.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.18);});}catch(e){}}
+
+/* ---------- voiceover ----------
+   Pre-rendered clips (window.VOICE, made by voice.py with Kokoro) play when the bubble text matches.
+   Anything without a clip (e.g. computed "why" lines) falls back to the browser's own voice. */
+/*SPEAKIFY*/function sayCode(c){ /* make a `code` span sound like a person reading it */
+  return " "+c.replace(/''|""/g," empty string ").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/_/g," ")
+    .replace(/\/\//g," floor divide ").replace(/==/g," equals ").replace(/!=/g," not equals ").replace(/<=/g," at most ").replace(/>=/g," at least ")
+    .replace(/\+=/g," plus equals ").replace(/-=/g," minus equals ").replace(/\*=/g," times equals ")
+    .replace(/(\w)\(\)/g,"$1").replace(/(\w)\(/g,"$1 of ").replace(/\./g," dot ").replace(/\[\]/g," empty list ").replace(/\{\}/g," empty dict ").replace(/\[/g," at ")
+    .replace(/[()\]{}:'"]/g," ").replace(/#/g," hash ").replace(/%/g," mod ").replace(/\s=\s/g," equals ").replace(/\s\*\s/g," times ").replace(/\s-\s/g," minus ").replace(/\s\+\s/g," plus ").toLowerCase()+" ";}
+function speakify(t){return String(t==null?"":t).replace(/`([^`]+)`/g,function(m,c){return sayCode(c);}).replace(/(\d)×(\d)/g,"$1 by $2").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}/g,function(m){return " to the power "+m.replace(/./g,function(c){return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c);})+" ";}).replace(/\*\*|`/g,"").replace(/₱\s?(\d[\d,]*\d|\d)/g,"$1 pesos").replace(/\s\+\s/g," plus ").replace(/\s[−-]\s/g," minus ").replace(/\s=\s/g," equals ").replace(/\s×\s/g," times ").replace(/→/g," to ").replace(/≠/g," not equal to ").replace(/n²/g,"n squared").replace(/O\(([^)]+)\)/g,"O of $1").replace(/\s+/g," ").trim();}/*END_SPEAKIFY*/
+/* Kokoro clips only. No browser TTS fallback: lines without a clip stay silent. */
+var voiceOn=true,clip=null;
+try{var vs=localStorage.getItem("lab2:voice");if(vs!==null)voiceOn=vs==="1";}catch(e){}
+function hasVoice(){return !!window.VOICE&&Object.keys(window.VOICE).length>0;}
+function hush(){if(clip){clip.pause();clip=null;}}
+function speak(text){
+  if(!voiceOn||muted||LAB.fast)return;hush();var s=speakify(text);if(!s)return;
+  var V=window.VOICE||{};
+  if(V[s]){clip=new Audio(V[s]);clip.play().catch(function(){});}
+}
+LAB.speakify=speakify;LAB.lineFor=function(sc){return (sc.say?sc.say+" ":"")+(sc.prompt||"");};
+
+LAB.kit={el:el,svg:svg,esc:esc,md:md,shuffle:shuffle,wait:wait,tween:tween,lerp:lerp,tiles:tiles,code:code,drag:drag,meter:meter,hint:hint,confetti:confetti,beep:beep};
+
+/* ---------- storage (optional) ---------- */
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("lab2:"+k));localStorage.setItem("lab2:"+k,JSON.stringify(v));}catch(e){return null;}}
+function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function bumpStreak(){var s=store("streak")||{n:0,last:null},t=dayKey();if(s.last===t)return s.n;var y=new Date();y.setDate(y.getDate()-1);s.n=s.last===dayKey(y)?s.n+1:1;s.last=t;store("streak",s);return s.n;}
+function streakNow(){var s=store("streak");if(!s)return 0;var y=new Date();y.setDate(y.getDate()-1);return (s.last===dayKey()||s.last===dayKey(y))?s.n:0;}
+
+/* ---------- state ---------- */
+var L=null, S=null;
+var $top=document.getElementById("top"),$card=document.getElementById("card"),$guide=document.getElementById("guide"),$bubble=document.getElementById("bubble"),$pip=document.getElementById("pip"),$foot=document.getElementById("foot"),$footin=document.getElementById("footin");
+function fresh(mode,queue){return {mode:mode,queue:queue,i:0,xp:0,combo:0,best:0,firstTry:0,graded:0,mistakes:[],attempt:0,ctrl:null,status:"play",log:[]};}
+
+/* ---------- chrome ---------- */
+function drawTop(){
+  $top.innerHTML="";
+  var pct=S&&S.queue.length?Math.round(S.i/S.queue.length*100):0;
+  $top.appendChild(el("button",{cls:"x",title:"Exit","aria-label":"Exit",text:"✕",onclick:function(){if(!S&&window.APP)APP.menu();else home();}}));
+  $top.appendChild(el("div",{cls:"prog"},el("i",{style:{width:pct+"%"}})));
+  var st=streakNow();
+  $top.appendChild(el("div",{cls:"stats"},
+    el("span",{cls:"combo"+(S&&S.combo>=2?" on":""),title:"Combo",text:"⚡"+(S?S.combo:0)}),
+    el("span",{cls:"xp"+(S&&S.xp?" on":""),title:"XP",text:"✦ "+(S?S.xp:0)}),
+    el("span",{cls:st?"on":"",title:"Day streak",text:"🔥"+st})));
+  if(hasVoice())$top.appendChild(el("button",{cls:"snd",title:"Voiceover","aria-label":"Toggle voiceover",style:{opacity:voiceOn?1:.4},text:"🗣",onclick:function(){voiceOn=!voiceOn;this.style.opacity=voiceOn?1:.4;try{localStorage.setItem("lab2:voice",voiceOn?"1":"0");}catch(e){}if(!voiceOn)hush();}}));
+  $top.appendChild(el("button",{cls:"snd",title:"Sound","aria-label":"Toggle sound",text:muted?"🔇":"🔊",onclick:function(){muted=!muted;this.textContent=muted?"🔇":"🔊";if(muted)hush();}}));
+}
+function say(text,kind){
+  if(!text){$guide.classList.add("hidden");hush();return;}
+  $guide.classList.remove("hidden");
+  $bubble.className="bubble"+(kind?" "+kind:"");
+  $bubble.innerHTML=md(text);speak(text);
+  $pip.className="pip"+(kind==="good"?" yay":kind==="bad"?" sad talk":" talk");
+}
+function instruct(sc){ /* the default bubble: optional story line + the instruction */
+  $guide.classList.remove("hidden");$bubble.className="bubble";
+  $bubble.innerHTML=(sc.say?"<span class='story'>"+md(sc.say)+"</span>":"")+md(sc.prompt||"");
+  $pip.className="pip talk";speak(LAB.lineFor(sc));
+}
+function foot(kind,verdict,buttons){
+  $foot.classList.remove("hidden");$foot.className="foot"+(kind?" "+kind:"");$footin.innerHTML="";
+  if(verdict)$footin.appendChild(el("div",{cls:"verdict",text:verdict}));
+  var first=null;
+  buttons.forEach(function(b){var x=el("button",{cls:"btn"+(b.cls?" "+b.cls:""),text:b.label,"data-act":b.act||null,onclick:function(){if(!x.disabled)b.fn();}});if(b.disabled)x.disabled=true;$footin.appendChild(x);if(!first&&b.primary)first=x;});
+  return first;
+}
+function toast(t){var x=el("div",{cls:"toast",text:t});document.body.appendChild(x);setTimeout(function(){x.remove();},1000);}
+
+/* ---------- scene lifecycle ---------- */
+var PHASE={hook:"Warm-up",explore:"Explore",name:"Name it",practice:"Practice",make:"Build it",boss:"Boss",recap:"Recap"};
+var mountSeq=0;
+function mount(){
+  var sc=S.queue[S.i],tok=++mountSeq;function live(){return tok===mountSeq;} /* calls from a screen that is no longer shown are ignored */S.attempt=0;S.status="play";S.revealed=false;
+  drawTop();$card.innerHTML="";
+  var col=el("div",{cls:"col"});
+  col.appendChild(el("div",{cls:"phase "+sc.phase,text:PHASE[sc.phase]||sc.phase}));
+  col.appendChild($guide);
+  var stage=el("div",{cls:"stage"+(sc.pad===false?"":" pad"),id:"stage"});
+  col.appendChild(stage);clearHint();$card.appendChild(col);$card.classList.remove("good","bad");window.scrollTo(0,0);
+  var kind=sc.kind||"check";
+  var api={
+    kit:LAB.kit,wait:wait,beep:beep,
+    get fast(){return LAB.fast;},
+    get attempt(){return S.attempt;},
+    state:sc._state||(sc._state={}),
+    say:function(t){if(live())say(t);},hint:function(a,b){if(live())hint(a,b);},
+    ready:function(on){if(!live())return;var b=$footin.querySelector('[data-act="main"]');if(b)b.disabled=!on;
+      if(on&&kind==="explore"&&!S.ready){if(sc.explain)say(sc.explain,"good");beep("good");$card.classList.add("good");if(b)b.className="btn go";}
+      S.ready=!!on;},
+    miss:function(why){if(live())miss(sc,why);},
+    done:function(ok,why){if(live())resolve(sc,ok,why);}
+  };
+  instruct(sc);
+  var buttons=[];
+  if(kind!=="explore"&&kind!=="info")buttons.push({label:"I don't know",cls:"ghost",act:"idk",fn:function(){idk(sc);}});
+  if(kind==="check")buttons.push({label:"Check",act:"main",primary:true,disabled:true,fn:function(){check(sc);}});
+  if(kind==="explore"||kind==="info")buttons.push({label:"Continue",act:"main",primary:true,disabled:kind==="explore",fn:function(){S.graded+=0;next();}});
+  S.ready=kind==="info";
+  foot("",null,buttons);
+  try{S.ctrl=sc.mount(stage,api)||{};
+    if(S.ctrl.reset&&kind!=="info")col.appendChild(el("div",{cls:"again"},el("button",{text:"↺ Start over",onclick:function(){if(S.status==="play"){S.ctrl.reset();instruct(sc);}}})));}
+  catch(e){S.ctrl={};stage.appendChild(el("p",{style:{padding:"16px"},text:"This scene crashed: "+e.message}));console.error(e);S.log.push({id:sc.id,err:e.message});foot("",null,[{label:"Skip",act:"main",primary:true,fn:next}]);}
+}
+function lock(){Array.prototype.forEach.call(document.querySelectorAll("#stage button,#stage input"),function(b){b.disabled=true;});var st=document.getElementById("stage");if(st)st.style.pointerEvents="none";}
+function unlock(){var st=document.getElementById("stage");if(st)st.style.pointerEvents="";}
+function check(sc){
+  if(S.status!=="play")return;S.status="busy";
+  var btn=$footin.querySelector('[data-act="main"]');if(btn)btn.disabled=true;var tok=mountSeq;
+  Promise.resolve(S.ctrl.check?S.ctrl.check():{ok:false,why:"This scene has no check()."}).then(function(r){if(tok!==mountSeq)return;S.status="play";resolve(sc,r&&r.ok,r&&r.why);});
+}
+function miss(sc,why){
+  S.attempt++;S.combo=0;if(S.mistakes.indexOf(sc.id)<0)S.mistakes.push(sc.id);
+  S.lastMiss=why||"Not that one.";beep("bad");say(S.lastMiss,"bad");drawTop();
+  var t0=Date.now(),stg=document.getElementById("stage");
+  if(stg&&!LAB.fast)stg.addEventListener("pointerdown",function back(){if(Date.now()-t0<1200||S.status!=="play")return;stg.removeEventListener("pointerdown",back);if(S.queue[S.i]===sc)instruct(sc);});
+  var st=document.getElementById("stage");if(st){st.classList.remove("shake");void st.offsetWidth;st.classList.add("shake");}
+}
+function resolve(sc,ok,why){
+  if(S.status==="done")return;
+  if(ok){
+    S.status="done";
+    var first=S.attempt===0&&!S.revealed;
+    if(!S.revealed){var gain=first?10:5;S.combo=first?S.combo+1:0;if(S.combo>S.best)S.best=S.combo;if(S.combo>=3){gain+=5;toast("⚡ Combo x"+S.combo);}S.xp+=gain;S.graded++;if(first)S.firstTry++;}
+    beep("good");lock();drawTop();$card.classList.remove("bad");$card.classList.add("good");
+    say(sc.explain||"That's it!","good");
+    if(first&&(sc.phase==="boss"||S.combo>=5))confetti(30);
+    var btns=[];
+    if(sc.more)btns.push({label:"Why?",cls:"why",act:"why",fn:function(){var c=document.querySelector(".col");if(!c.querySelector(".why-open"))c.appendChild(el("div",{cls:"why-open",html:md(sc.more)}));speak(sc.more);}});
+    btns.push({label:"Continue",act:"main",cls:"go",primary:true,fn:next});
+    var b=foot("good",null,btns);
+    if(b&&!LAB.fast)setTimeout(function(){b.focus();},30);
+  } else {
+    S.attempt++;S.combo=0;if(S.mistakes.indexOf(sc.id)<0)S.mistakes.push(sc.id);
+    S.lastWhy=why||sc.hint||"Not quite. Look at what happened and try again.";
+    beep("bad");drawTop();say(S.lastWhy,"bad");$card.classList.add("bad");
+    foot("bad","Not quite",[{label:"I don't know",cls:"ghost",act:"idk",fn:function(){idk(sc);}},{label:"Try again",act:"main",cls:"red",primary:true,fn:function(){
+      unlock();$card.classList.remove("bad");if(S.ctrl.retry)S.ctrl.retry();instruct(sc);
+      foot("",null,[{label:"I don't know",cls:"ghost",act:"idk",fn:function(){idk(sc);}}].concat((sc.kind||"check")==="check"?[{label:"Check",act:"main",primary:true,disabled:!S.ready,fn:function(){check(sc);}}]:[]));
+    }}]);
+  }
+}
+function idk(sc){
+  if(S.status==="done"||S.status==="busy")return;S.status="busy";
+  S.revealed=true;S.combo=0;if(S.mistakes.indexOf(sc.id)<0)S.mistakes.push(sc.id);drawTop();
+  unlock();var tok=mountSeq;
+  Promise.resolve(S.ctrl.reveal?S.ctrl.reveal():(S.ctrl.solve?S.ctrl.solve():null)).then(function(){if(tok!==mountSeq)return;S.status="play";resolve(sc,true);});
+}
+function next(){S.i++;if(S.i>=S.queue.length)finish();else mount();}
+
+/* ---------- screens ---------- */
+function queueFor(mode){
+  var all=L.scenes.slice();
+  if(mode==="cram")all=all.filter(function(s){return ["hook","explore","make"].indexOf(s.phase)<0;});
+  if(mode==="boss")all=all.filter(function(s){return s.phase==="boss";});
+  if(mode==="review"){var ids=store("mistakes:"+L.id)||[];all=all.filter(function(s){return ids.indexOf(s.id)>=0;});}
+  if(mode==="due"){var due=window.APP?APP.due(L.id):[];all=all.filter(function(s){return due.indexOf(s.id)>=0;});}
+  all.forEach(function(s){s._state={};});
+  return all;
+}
+function start(mode){S=fresh(mode,queueFor(mode));if(!S.queue.length){home();return;}mount();}
+function home(){mountSeq++;
+  S=null;drawTop();say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";
+  var counts={};L.scenes.forEach(function(s){counts[s.phase]=(counts[s.phase]||0)+1;});
+  var hist=store("history:"+L.id)||[],mist=store("mistakes:"+L.id)||[];
+  $card.appendChild(el("div",{cls:"home"},
+    el("div",{cls:"big-emoji",text:L.emoji||"🧠"}),
+    el("h1",{text:L.title}),
+    el("div",{cls:"meta",text:(L.minutes||10)+" min · "+L.scenes.length+" screens"+(hist.length?" · played "+hist.length+"x":"")}),
+    L.goal?el("p",{cls:"goal",html:md(L.goal)}):null,
+    el("div",{cls:"stack"},
+      el("button",{cls:"btn go",text:"Start",onclick:function(){start("full");}}),
+      el("button",{cls:"btn",text:"Cram mode",title:"Skip warm-up and exploring",onclick:function(){start("cram");}}),
+      counts.boss?el("button",{cls:"btn ghost",text:"Boss only",onclick:function(){start("boss");}}):null,
+      window.APP&&APP.due(L.id).length?el("button",{cls:"btn ghost",text:"Review due ("+APP.due(L.id).length+")",onclick:function(){start("due");}}):null,
+      mist.length?el("button",{cls:"btn ghost",text:"Redo my misses ("+mist.length+")",onclick:function(){start("review");}}):null,
+      window.APP?el("button",{cls:"btn ghost",text:"All topics",onclick:function(){APP.menu();}}):null)));
+}
+function finish(){mountSeq++;
+  var acc=S.graded?Math.round(S.firstTry/S.graded*100):100,streak=bumpStreak();
+  var hist=store("history:"+L.id)||[];hist.push({d:dayKey(),xp:S.xp,acc:acc,mode:S.mode});store("history:"+L.id,hist.slice(-30));
+  store("mistakes:"+L.id,S.mistakes.slice());if(window.APP)APP.finished(L.id,S);
+  beep("win");confetti(70);
+  var s=S;S.i=S.queue.length;drawTop();say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";
+  $card.appendChild(el("div",{cls:"home"},
+    el("div",{cls:"big-emoji",text:"🏆"}),el("h1",{text:"Lesson complete"}),
+    el("div",{cls:"pills"},el("span",{cls:"pill",text:"✦ "+s.xp+" XP"}),el("span",{cls:"pill",text:"🎯 "+acc+"% first try"}),el("span",{cls:"pill",text:"⚡ best combo "+s.best}),el("span",{cls:"pill",text:"🔥 "+streak+" day streak"})),
+    L.review_next&&L.review_next.length?el("p",{cls:"next",html:"Try next: "+L.review_next.map(esc).join(" · ")}):null,
+    el("div",{cls:"stack"},
+      s.mistakes.length?el("button",{cls:"btn go",text:"Redo my misses ("+s.mistakes.length+")",onclick:function(){start("review");}}):null,
+      el("button",{cls:"btn",text:"Boss only",onclick:function(){start("boss");}}),
+      el("button",{cls:"btn ghost",text:"Home",onclick:home}),
+      window.APP?el("button",{cls:"btn ghost",text:"All topics",onclick:function(){APP.menu();}}):null)));
+}
+
+/* =====================================================================
+   SELF-TEST. Open the lesson with ?selftest in any browser.
+   For every scene: lint text, try a wrong answer (expect a why),
+   solve it (expect success), then test "I don't know". Report at the end.
+   ===================================================================== */
+function sentences(t){t=String(t||"").replace(/`[^`]*`/g,"x").replace(/\d\.\d/g,"0");return (t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[]).filter(function(x){return x.trim().length>1;}).length;}
+function lint(sc){
+  var p=[];
+  ["id","phase","mount"].forEach(function(f){if(!sc[f])p.push("missing "+f);});
+  if(sc.phase&&!PHASE[sc.phase])p.push("unknown phase "+sc.phase);
+  if(sentences(sc.prompt)>2)p.push("prompt has "+sentences(sc.prompt)+" sentences (max 2)");
+  if(sentences(sc.say)>3)p.push("say has "+sentences(sc.say)+" sentences (max 3)");
+  if(sentences(sc.explain)>3)p.push("explain has "+sentences(sc.explain)+" sentences (max 3)");
+  var words=String(sc.prompt||"").split(/\s+/).length+String(sc.say||"").split(/\s+/).length;
+  if(words>70)p.push("bubble (say+prompt) is "+words+" words (aim under 70)");
+  var kind=sc.kind||"check";
+  if(["check","auto","explore","info"].indexOf(kind)<0)p.push("unknown kind "+kind);
+  if(kind!=="info"&&!sc.explain)p.push("no explain");
+  return p;
+}
+function until(fn,ms){return new Promise(function(res){var t0=Date.now();(function f(){var v=fn();if(v||Date.now()-t0>ms)return res(v);setTimeout(f,15);})();});}
+function click(act){var b=$footin.querySelector('[data-act="'+act+'"]');if(b&&!b.disabled){b.click();return true;}return false;}
+LAB.selftest=async function(){
+  LAB.fast=true;muted=true;var rep=[],order=["hook","explore","name","practice","make","boss","recap"],last=-1,orderOk=true;
+  L.scenes.forEach(function(s){var k=order.indexOf(s.phase);if(k<last)orderOk=false;last=Math.max(last,k);});
+  var ids={};L.scenes.forEach(function(s){ids[s.id]=(ids[s.id]||0)+1;});
+  S=fresh("full",queueFor("full"));
+  for(var i=0;i<S.queue.length;i++){
+    var sc=S.queue[i],r={id:sc.id,phase:sc.phase,kind:sc.kind||"check",problems:lint(sc),wrong:"-",solve:"-",idk:"-"};
+    if(ids[sc.id]>1)r.problems.push("duplicate id");
+    var kind=r.kind;
+    try{
+      sc._state={};S.i=i;mount();await wait(0);
+      var stage=document.getElementById("stage");
+      if(!stage.querySelector("svg,canvas,.k-tile,.k-code,button,[data-visual]"))r.problems.push("stage has no visual or interactive element");
+      if(stage.scrollWidth>stage.clientWidth+2)r.problems.push("stage overflows horizontally ("+stage.scrollWidth+">"+stage.clientWidth+")");
+      if(!S.ctrl.solve&&kind!=="info")r.problems.push("no solve() test hook");
+      if(kind==="check"||kind==="auto"){
+        if(!S.ctrl.wrong)r.problems.push("no wrong() test hook");
+        else{
+          S.lastMiss=null;S.lastWhy=null;var a0=S.attempt;
+          await S.ctrl.wrong();await wait(0);
+          if(kind==="check"){await until(function(){return S.ready;},500);if(!click("main"))r.problems.push("Check not enabled after wrong()");
+            await until(function(){return $foot.classList.contains("bad")||S.status==="done";},3000);
+            r.wrong=$foot.classList.contains("bad")&&S.lastWhy&&S.lastWhy.length>8?"explained":"FAIL";
+            if(r.wrong==="FAIL")r.problems.push("wrong answer was not rejected with a reason");
+            click("main");await wait(0);}
+          else{await wait(0);r.wrong=(S.attempt>a0&&(S.lastMiss||S.lastWhy))?"explained":"FAIL";if(r.wrong==="FAIL")r.problems.push("wrong action did not call api.miss/done(false) with a reason");
+            if($foot.classList.contains("bad"))click("main");}
+        }
+      }
+      if(S.ctrl.solve&&kind!=="info"){
+        await S.ctrl.solve();await wait(0);
+        if(kind==="check"){await until(function(){return S.ready;},500);click("main");}
+        if(kind==="explore"){r.solve=S.ready?"ok":"FAIL";if(!S.ready)r.problems.push("solve() did not make Continue ready");}
+        else{await until(function(){return S.status==="done";},3000);r.solve=$foot.classList.contains("good")?"ok":"FAIL";if(r.solve==="FAIL")r.problems.push("solve() did not reach success");}
+      }
+      if(kind==="check"||kind==="auto"){
+        sc._state={};S.i=i;mount();await wait(0);
+        click("idk");await until(function(){return S.status==="done";},3000);
+        r.idk=$foot.classList.contains("good")?"ok":"FAIL";if(r.idk==="FAIL")r.problems.push("I don't know did not reveal and continue");
+      }
+    }catch(e){r.problems.push("crash: "+e.message);}
+    rep.push(r);
+  }
+  var bad=rep.filter(function(r){return r.problems.length;});
+  var phases=L.scenes.map(function(s){return s.phase;});
+  var global=[];
+  if(!orderOk)global.push("phases out of order");
+  ["hook","explore","name","practice","boss","recap"].forEach(function(p){if(phases.indexOf(p)<0)global.push("no "+p+" scene");});
+  var info=L.scenes.filter(function(s){return s.kind==="info";}).length;
+  if(info>2)global.push(info+" info scenes (max 2, every screen should be played)");
+  var out={pass:!bad.length&&!global.length,scenes:rep,global:global,count:rep.length};
+  LAB.report=out;LAB.fast=false;muted=false;S=null;
+  document.body.appendChild($guide);$card.innerHTML="";$foot.classList.add("hidden");say(null);
+  var t=el("div",{cls:"col"},el("h2",{text:(out.pass?"✅ SELFTEST PASS":"❌ SELFTEST FAIL")+" · "+rep.length+" scenes"}));
+  global.forEach(function(g){t.appendChild(el("p",{style:{color:"#ff8a8a"},text:"• "+g}));});
+  rep.forEach(function(r){t.appendChild(el("p",{style:{color:r.problems.length?"#ff8a8a":"#9be8b5",margin:"4px 0"},text:r.id+" ["+r.kind+"] wrong:"+r.wrong+" solve:"+r.solve+" idk:"+r.idk+(r.problems.length?"  ⚠ "+r.problems.join("; "):"")}));});
+  $card.appendChild(t);
+  return out;
+};
+
+/* ---------- boot ---------- */
+LAB.start=function(m){start(m);};LAB.goto=function(i){if(!S)S=fresh("full",queueFor("full"));S.i=i;mount();};
+LAB.state=function(){return S;};
+/* one-app hooks (app.html): open a loaded lesson, or clear the frame for the menu */
+LAB.open=function(lesson){L=lesson;document.title=L.title;$card.className="card";home();};
+LAB.blank=function(){mountSeq++;hush();S=null;L=null;say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";$top.innerHTML="";return $card;};
+LAB.store=store;LAB.streak=streakNow;
+window.addEventListener("DOMContentLoaded",function(){
+  if(window.APP){APP.boot();return;}
+  L=window.LESSON;
+  if(!L||!L.scenes){$card.textContent="No lesson loaded.";return;}
+  document.title=L.title;
+  if(/[?&]selftest/.test(location.search))LAB.selftest();else home();
+});
+})();
+</script>
+<script>
+
+</script>
+<script>
+window.CATALOG={"topics":[{"name":"Arrays & Hashing","parts":[{"src":"hash-a","id":"nc-hash-a","title":"Arrays & Hashing A: The Clipboard","min":12,"key":"1/a","screens":12,"part":"A"},{"src":"hash-b","id":"nc-hash-b","title":"Arrays & Hashing B: Count, Bucket, Prefix","min":12,"key":"1/b","screens":12,"part":"B"}]},{"name":"Two Pointers","parts":[{"src":"two-pointers","id":"two-pointers","title":"Two Pointers","min":12,"key":"2","screens":15,"part":""}]},{"name":"Sliding Window","parts":[{"src":"window","id":"nc-window","title":"Sliding Window: Grow Right, Shrink Left","min":12,"key":"3","screens":11,"part":""}]},{"name":"Stack","parts":[{"src":"stack-a","id":"nc-stack-a","title":"Stack A: Only the Top Plate","min":11,"key":"4/a","screens":10,"part":"A"},{"src":"stack-b","id":"nc-stack-b","title":"Stack B: The Monotonic Stack","min":12,"key":"4/b","screens":12,"part":"B"}]},{"name":"Binary Search","parts":[{"src":"bsearch-a","id":"nc-bsearch-a","title":"Binary Search A: Halve What's Left","min":11,"key":"5/a","screens":10,"part":"A"},{"src":"bsearch-b","id":"nc-bsearch-b","title":"Binary Search B: Search the Answer","min":12,"key":"5/b","screens":11,"part":"B"}]},{"name":"Linked List","parts":[{"src":"linked-a","id":"linked-list-a","title":"Linked List A: Rewire the Pointers","min":12,"key":"6/a","screens":12,"part":"A"},{"src":"linked-b","id":"linked-list-b","title":"Linked List B: Fast and Slow Pointers","min":11,"key":"6/b","screens":11,"part":"B"}]},{"name":"Trees","parts":[{"src":"trees-a","id":"trees-a","title":"Trees A: Recursion (DFS)","min":12,"key":"7/a","screens":13,"part":"A"},{"src":"trees-b","id":"trees-b","title":"Trees B: Levels (BFS)","min":10,"key":"7/b","screens":10,"part":"B"},{"src":"trees-c","id":"trees-c","title":"Trees C: BST Rules","min":11,"key":"7/c","screens":11,"part":"C"}]},{"name":"Heap / Priority Queue","parts":[{"src":"heap","id":"heap","title":"Heap / Priority Queue","min":12,"key":"8","screens":13,"part":""}]},{"name":"Backtracking","parts":[{"src":"backtracking","id":"backtracking","title":"Backtracking","min":12,"key":"9","screens":12,"part":""}]},{"name":"Tries","parts":[{"src":"tries","id":"tries","title":"Tries","min":10,"key":"10","screens":10,"part":""}]},{"name":"Graphs","parts":[{"src":"graphs-a","id":"graphs-a","title":"Graphs A: Grids","min":12,"key":"11/a","screens":12,"part":"A"},{"src":"graphs-b","id":"graphs-b","title":"Graphs B: Prerequisites","min":12,"key":"11/b","screens":11,"part":"B"},{"src":"graphs-c","id":"graphs-c","title":"Graphs C: Union-Find","min":10,"key":"11/c","screens":10,"part":"C"}]},{"name":"Advanced Graphs","parts":[{"src":"graphs-adv","id":"graphs-adv","title":"Advanced Graphs","min":12,"key":"12","screens":10,"part":""}]},{"name":"1-D Dynamic Programming","parts":[{"src":"dp-a","id":"dp-a","title":"1-D DP A: Remember Sub-answers","min":12,"key":"13/a","screens":13,"part":"A"},{"src":"dp-b","id":"dp-b","title":"1-D DP B: Strings and Sequences","min":12,"key":"13/b","screens":11,"part":"B"}]},{"name":"2-D Dynamic Programming","parts":[{"src":"dp-2d","id":"dp-2d","title":"2-D DP: Fill the Grid","min":12,"key":"14","screens":11,"part":""}]},{"name":"Greedy","parts":[{"src":"greedy","id":"greedy","title":"Greedy: Best Move Now","min":12,"key":"15","screens":12,"part":""}]},{"name":"Intervals","parts":[{"src":"intervals","id":"intervals","title":"Intervals: The Booking Calendar","min":10,"key":"16","screens":10,"part":""}]},{"name":"Math & Geometry","parts":[{"src":"math-geo","id":"math-geometry","title":"Math & Geometry: The Pixel Editor","min":12,"key":"17","screens":12,"part":""}]},{"name":"Bit Manipulation","parts":[{"src":"bits","id":"bit-manipulation","title":"Bit Manipulation: The Switch Panel","min":10,"key":"18","screens":11,"part":""}]}],"problems":[{"n":217,"t":"Contains Duplicate","topic":0,"slug":"contains-duplicate","how":"typed","src":"hash-a"},{"n":242,"t":"Valid Anagram","topic":0,"slug":"valid-anagram","how":"taught","src":"hash-a"},{"n":1,"t":"Two Sum","topic":0,"slug":"two-sum","how":"typed","src":"hash-a"},{"n":49,"t":"Group Anagrams","topic":0,"slug":"group-anagrams","how":"taught","src":"hash-a"},{"n":347,"t":"Top K Frequent Elements","topic":0,"slug":"top-k-frequent-elements","how":"taught","src":"hash-b"},{"n":238,"t":"Product of Array Except Self","topic":0,"slug":"product-of-array-except-self","how":"typed","src":"hash-b"},{"n":36,"t":"Valid Sudoku","topic":0,"slug":"valid-sudoku","how":"taught","src":"hash-b"},{"n":271,"t":"Encode and Decode Strings","topic":0,"slug":"encode-and-decode-strings","how":"taught","src":"hash-b"},{"n":128,"t":"Longest Consecutive Sequence","topic":0,"slug":"longest-consecutive-sequence","how":"typed","src":"hash-b"},{"n":125,"t":"Valid Palindrome","topic":1,"slug":"valid-palindrome","how":"typed","src":"two-pointers"},{"n":167,"t":"Two Sum II - Input Array Is Sorted","topic":1,"slug":"two-sum-ii-input-array-is-sorted","how":"typed","src":"two-pointers"},{"n":15,"t":"3Sum","topic":1,"slug":"3sum","how":"taught","src":"two-pointers"},{"n":11,"t":"Container With Most Water","topic":1,"slug":"container-with-most-water","how":"taught","src":"two-pointers"},{"n":42,"t":"Trapping Rain Water","topic":1,"slug":"trapping-rain-water","how":"taught","src":"two-pointers"},{"n":121,"t":"Best Time to Buy and Sell Stock","topic":2,"slug":"best-time-to-buy-and-sell-stock","how":"typed","src":"window"},{"n":3,"t":"Longest Substring Without Repeating Characters","topic":2,"slug":"longest-substring-without-repeating-characters","how":"typed","src":"window"},{"n":424,"t":"Longest Repeating Character Replacement","topic":2,"slug":"longest-repeating-character-replacement","how":"","src":""},{"n":567,"t":"Permutation in String","topic":2,"slug":"permutation-in-string","how":"taught","src":"window"},{"n":76,"t":"Minimum Window Substring","topic":2,"slug":"minimum-window-substring","how":"","src":""},{"n":239,"t":"Sliding Window Maximum","topic":2,"slug":"sliding-window-maximum","how":"","src":""},{"n":20,"t":"Valid Parentheses","topic":3,"slug":"valid-parentheses","how":"typed","src":"stack-a"},{"n":155,"t":"Min Stack","topic":3,"slug":"min-stack","how":"taught","src":"stack-a"},{"n":150,"t":"Evaluate Reverse Polish Notation","topic":3,"slug":"evaluate-reverse-polish-notation","how":"typed","src":"stack-a"},{"n":22,"t":"Generate Parentheses","topic":3,"slug":"generate-parentheses","how":"taught","src":"stack-b"},{"n":739,"t":"Daily Temperatures","topic":3,"slug":"daily-temperatures","how":"typed","src":"stack-b"},{"n":853,"t":"Car Fleet","topic":3,"slug":"car-fleet","how":"typed","src":"stack-b"},{"n":84,"t":"Largest Rectangle in Histogram","topic":3,"slug":"largest-rectangle-in-histogram","how":"taught","src":"stack-b"},{"n":704,"t":"Binary Search","topic":4,"slug":"binary-search","how":"typed","src":"bsearch-a"},{"n":74,"t":"Search a 2D Matrix","topic":4,"slug":"search-a-2d-matrix","how":"typed","src":"bsearch-a"},{"n":875,"t":"Koko Eating Bananas","topic":4,"slug":"koko-eating-bananas","how":"typed","src":"bsearch-b"},{"n":153,"t":"Find Minimum in Rotated Sorted Array","topic":4,"slug":"find-minimum-in-rotated-sorted-array","how":"typed","src":"bsearch-b"},{"n":33,"t":"Search in Rotated Sorted Array","topic":4,"slug":"search-in-rotated-sorted-array","how":"taught","src":"bsearch-b"},{"n":981,"t":"Time Based Key-Value Store","topic":4,"slug":"time-based-key-value-store","how":"taught","src":"bsearch-b"},{"n":4,"t":"Median of Two Sorted Arrays","topic":4,"slug":"median-of-two-sorted-arrays","how":"taught","src":"bsearch-b"},{"n":206,"t":"Reverse Linked List","topic":5,"slug":"reverse-linked-list","how":"typed","src":"linked-a"},{"n":21,"t":"Merge Two Sorted Lists","topic":5,"slug":"merge-two-sorted-lists","how":"typed","src":"linked-a"},{"n":143,"t":"Reorder List","topic":5,"slug":"reorder-list","how":"taught","src":"linked-b"},{"n":19,"t":"Remove Nth Node From End of List","topic":5,"slug":"remove-nth-node-from-end-of-list","how":"typed","src":"linked-b"},{"n":138,"t":"Copy List with Random Pointer","topic":5,"slug":"copy-list-with-random-pointer","how":"taught","src":"linked-a"},{"n":2,"t":"Add Two Numbers","topic":5,"slug":"add-two-numbers","how":"taught","src":"linked-a"},{"n":141,"t":"Linked List Cycle","topic":5,"slug":"linked-list-cycle","how":"typed","src":"linked-b"},{"n":287,"t":"Find the Duplicate Number","topic":5,"slug":"find-the-duplicate-number","how":"taught","src":"linked-b"},{"n":146,"t":"LRU Cache","topic":5,"slug":"lru-cache","how":"taught","src":"linked-a"},{"n":23,"t":"Merge k Sorted Lists","topic":5,"slug":"merge-k-sorted-lists","how":"taught","src":"linked-a"},{"n":25,"t":"Reverse Nodes in k-Group","topic":5,"slug":"reverse-nodes-in-k-group","how":"taught","src":"linked-a"},{"n":226,"t":"Invert Binary Tree","topic":6,"slug":"invert-binary-tree","how":"typed","src":"trees-a"},{"n":104,"t":"Maximum Depth of Binary Tree","topic":6,"slug":"maximum-depth-of-binary-tree","how":"typed","src":"trees-a"},{"n":543,"t":"Diameter of Binary Tree","topic":6,"slug":"diameter-of-binary-tree","how":"taught","src":"trees-a"},{"n":110,"t":"Balanced Binary Tree","topic":6,"slug":"balanced-binary-tree","how":"taught","src":"trees-a"},{"n":100,"t":"Same Tree","topic":6,"slug":"same-tree","how":"typed","src":"trees-a"},{"n":572,"t":"Subtree of Another Tree","topic":6,"slug":"subtree-of-another-tree","how":"taught","src":"trees-a"},{"n":235,"t":"Lowest Common Ancestor of a Binary Search Tree","topic":6,"slug":"lowest-common-ancestor-of-a-binary-search-tree","how":"taught","src":"trees-c"},{"n":102,"t":"Binary Tree Level Order Traversal","topic":6,"slug":"binary-tree-level-order-traversal","how":"typed","src":"trees-b"},{"n":199,"t":"Binary Tree Right Side View","topic":6,"slug":"binary-tree-right-side-view","how":"typed","src":"trees-b"},{"n":1448,"t":"Count Good Nodes in Binary Tree","topic":6,"slug":"count-good-nodes-in-binary-tree","how":"taught","src":"trees-a"},{"n":98,"t":"Validate Binary Search Tree","topic":6,"slug":"validate-binary-search-tree","how":"typed","src":"trees-c"},{"n":230,"t":"Kth Smallest Element in a BST","topic":6,"slug":"kth-smallest-element-in-a-bst","how":"typed","src":"trees-c"},{"n":105,"t":"Construct Binary Tree from Preorder and Inorder Traversal","topic":6,"slug":"construct-binary-tree-from-preorder-and-inorder-traversal","how":"taught","src":"trees-c"},{"n":124,"t":"Binary Tree Maximum Path Sum","topic":6,"slug":"binary-tree-maximum-path-sum","how":"taught","src":"trees-a"},{"n":297,"t":"Serialize and Deserialize Binary Tree","topic":6,"slug":"serialize-and-deserialize-binary-tree","how":"taught","src":"trees-b"},{"n":703,"t":"Kth Largest Element in a Stream","topic":7,"slug":"kth-largest-element-in-a-stream","how":"taught","src":"heap"},{"n":1046,"t":"Last Stone Weight","topic":7,"slug":"last-stone-weight","how":"typed","src":"heap"},{"n":973,"t":"K Closest Points to Origin","topic":7,"slug":"k-closest-points-to-origin","how":"taught","src":"heap"},{"n":215,"t":"Kth Largest Element in an Array","topic":7,"slug":"kth-largest-element-in-an-array","how":"typed","src":"heap"},{"n":621,"t":"Task Scheduler","topic":7,"slug":"task-scheduler","how":"taught","src":"heap"},{"n":355,"t":"Design Twitter","topic":7,"slug":"design-twitter","how":"taught","src":"heap"},{"n":295,"t":"Find Median from Data Stream","topic":7,"slug":"find-median-from-data-stream","how":"taught","src":"heap"},{"n":78,"t":"Subsets","topic":8,"slug":"subsets","how":"typed","src":"backtracking"},{"n":39,"t":"Combination Sum","topic":8,"slug":"combination-sum","how":"taught","src":"backtracking"},{"n":46,"t":"Permutations","topic":8,"slug":"permutations","how":"typed","src":"backtracking"},{"n":90,"t":"Subsets II","topic":8,"slug":"subsets-ii","how":"taught","src":"backtracking"},{"n":40,"t":"Combination Sum II","topic":8,"slug":"combination-sum-ii","how":"taught","src":"backtracking"},{"n":79,"t":"Word Search","topic":8,"slug":"word-search","how":"taught","src":"backtracking"},{"n":131,"t":"Palindrome Partitioning","topic":8,"slug":"palindrome-partitioning","how":"taught","src":"backtracking"},{"n":17,"t":"Letter Combinations of a Phone Number","topic":8,"slug":"letter-combinations-of-a-phone-number","how":"taught","src":"backtracking"},{"n":51,"t":"N-Queens","topic":8,"slug":"n-queens","how":"taught","src":"backtracking"},{"n":208,"t":"Implement Trie (Prefix Tree)","topic":9,"slug":"implement-trie-prefix-tree","how":"typed","src":"tries"},{"n":211,"t":"Design Add and Search Words Data Structure","topic":9,"slug":"design-add-and-search-words-data-structure","how":"typed","src":"tries"},{"n":212,"t":"Word Search II","topic":9,"slug":"word-search-ii","how":"taught","src":"tries"},{"n":200,"t":"Number of Islands","topic":10,"slug":"number-of-islands","how":"typed","src":"graphs-a"},{"n":133,"t":"Clone Graph","topic":10,"slug":"clone-graph","how":"taught","src":"graphs-b"},{"n":695,"t":"Max Area of Island","topic":10,"slug":"max-area-of-island","how":"taught","src":"graphs-a"},{"n":417,"t":"Pacific Atlantic Water Flow","topic":10,"slug":"pacific-atlantic-water-flow","how":"taught","src":"graphs-a"},{"n":130,"t":"Surrounded Regions","topic":10,"slug":"surrounded-regions","how":"taught","src":"graphs-a"},{"n":994,"t":"Rotting Oranges","topic":10,"slug":"rotting-oranges","how":"typed","src":"graphs-a"},{"n":286,"t":"Walls and Gates","topic":10,"slug":"walls-and-gates","how":"taught","src":"graphs-a"},{"n":207,"t":"Course Schedule","topic":10,"slug":"course-schedule","how":"typed","src":"graphs-b"},{"n":210,"t":"Course Schedule II","topic":10,"slug":"course-schedule-ii","how":"typed","src":"graphs-b"},{"n":684,"t":"Redundant Connection","topic":10,"slug":"redundant-connection","how":"typed","src":"graphs-c"},{"n":323,"t":"Number of Connected Components in an Undirected Graph","topic":10,"slug":"number-of-connected-components-in-an-undirected-graph","how":"typed","src":"graphs-c"},{"n":261,"t":"Graph Valid Tree","topic":10,"slug":"graph-valid-tree","how":"taught","src":"graphs-c"},{"n":127,"t":"Word Ladder","topic":10,"slug":"word-ladder","how":"taught","src":"graphs-b"},{"n":332,"t":"Reconstruct Itinerary","topic":11,"slug":"reconstruct-itinerary","how":"taught","src":"graphs-adv"},{"n":1584,"t":"Min Cost to Connect All Points","topic":11,"slug":"min-cost-to-connect-all-points","how":"typed","src":"graphs-adv"},{"n":743,"t":"Network Delay Time","topic":11,"slug":"network-delay-time","how":"typed","src":"graphs-adv"},{"n":778,"t":"Swim in Rising Water","topic":11,"slug":"swim-in-rising-water","how":"taught","src":"graphs-adv"},{"n":269,"t":"Alien Dictionary","topic":11,"slug":"alien-dictionary","how":"taught","src":"graphs-b"},{"n":787,"t":"Cheapest Flights Within K Stops","topic":11,"slug":"cheapest-flights-within-k-stops","how":"taught","src":"graphs-adv"},{"n":70,"t":"Climbing Stairs","topic":12,"slug":"climbing-stairs","how":"taught","src":"dp-a"},{"n":746,"t":"Min Cost Climbing Stairs","topic":12,"slug":"min-cost-climbing-stairs","how":"taught","src":"dp-a"},{"n":198,"t":"House Robber","topic":12,"slug":"house-robber","how":"typed","src":"dp-a"},{"n":213,"t":"House Robber II","topic":12,"slug":"house-robber-ii","how":"taught","src":"dp-a"},{"n":5,"t":"Longest Palindromic Substring","topic":12,"slug":"longest-palindromic-substring","how":"taught","src":"dp-b"},{"n":647,"t":"Palindromic Substrings","topic":12,"slug":"palindromic-substrings","how":"taught","src":"dp-b"},{"n":91,"t":"Decode Ways","topic":12,"slug":"decode-ways","how":"taught","src":"dp-a"},{"n":322,"t":"Coin Change","topic":12,"slug":"coin-change","how":"typed","src":"dp-a"},{"n":152,"t":"Maximum Product Subarray","topic":12,"slug":"maximum-product-subarray","how":"taught","src":"dp-b"},{"n":139,"t":"Word Break","topic":12,"slug":"word-break","how":"typed","src":"dp-b"},{"n":300,"t":"Longest Increasing Subsequence","topic":12,"slug":"longest-increasing-subsequence","how":"typed","src":"dp-b"},{"n":416,"t":"Partition Equal Subset Sum","topic":12,"slug":"partition-equal-subset-sum","how":"taught","src":"dp-b"},{"n":62,"t":"Unique Paths","topic":13,"slug":"unique-paths","how":"typed","src":"dp-2d"},{"n":1143,"t":"Longest Common Subsequence","topic":13,"slug":"longest-common-subsequence","how":"typed","src":"dp-2d"},{"n":309,"t":"Best Time to Buy and Sell Stock with Cooldown","topic":13,"slug":"best-time-to-buy-and-sell-stock-with-cooldown","how":"","src":""},{"n":518,"t":"Coin Change II","topic":13,"slug":"coin-change-ii","how":"taught","src":"dp-2d"},{"n":494,"t":"Target Sum","topic":13,"slug":"target-sum","how":"taught","src":"dp-2d"},{"n":97,"t":"Interleaving String","topic":13,"slug":"interleaving-string","how":"","src":""},{"n":329,"t":"Longest Increasing Path in a Matrix","topic":13,"slug":"longest-increasing-path-in-a-matrix","how":"","src":""},{"n":115,"t":"Distinct Subsequences","topic":13,"slug":"distinct-subsequences","how":"","src":""},{"n":72,"t":"Edit Distance","topic":13,"slug":"edit-distance","how":"taught","src":"dp-2d"},{"n":312,"t":"Burst Balloons","topic":13,"slug":"burst-balloons","how":"","src":""},{"n":10,"t":"Regular Expression Matching","topic":13,"slug":"regular-expression-matching","how":"","src":""},{"n":53,"t":"Maximum Subarray","topic":14,"slug":"maximum-subarray","how":"typed","src":"greedy"},{"n":55,"t":"Jump Game","topic":14,"slug":"jump-game","how":"typed","src":"greedy"},{"n":45,"t":"Jump Game II","topic":14,"slug":"jump-game-ii","how":"taught","src":"greedy"},{"n":134,"t":"Gas Station","topic":14,"slug":"gas-station","how":"taught","src":"greedy"},{"n":846,"t":"Hand of Straights","topic":14,"slug":"hand-of-straights","how":"","src":""},{"n":1899,"t":"Merge Triplets to Form Target Triplet","topic":14,"slug":"merge-triplets-to-form-target-triplet","how":"","src":""},{"n":763,"t":"Partition Labels","topic":14,"slug":"partition-labels","how":"taught","src":"greedy"},{"n":678,"t":"Valid Parenthesis String","topic":14,"slug":"valid-parenthesis-string","how":"taught","src":"greedy"},{"n":57,"t":"Insert Interval","topic":15,"slug":"insert-interval","how":"taught","src":"intervals"},{"n":56,"t":"Merge Intervals","topic":15,"slug":"merge-intervals","how":"typed","src":"intervals"},{"n":435,"t":"Non-overlapping Intervals","topic":15,"slug":"non-overlapping-intervals","how":"typed","src":"intervals"},{"n":252,"t":"Meeting Rooms","topic":15,"slug":"meeting-rooms","how":"","src":""},{"n":253,"t":"Meeting Rooms II","topic":15,"slug":"meeting-rooms-ii","how":"taught","src":"intervals"},{"n":1851,"t":"Minimum Interval to Include Each Query","topic":15,"slug":"minimum-interval-to-include-each-query","how":"","src":""},{"n":48,"t":"Rotate Image","topic":16,"slug":"rotate-image","how":"typed","src":"math-geo"},{"n":54,"t":"Spiral Matrix","topic":16,"slug":"spiral-matrix","how":"typed","src":"math-geo"},{"n":73,"t":"Set Matrix Zeroes","topic":16,"slug":"set-matrix-zeroes","how":"taught","src":"math-geo"},{"n":202,"t":"Happy Number","topic":16,"slug":"happy-number","how":"taught","src":"math-geo"},{"n":66,"t":"Plus One","topic":16,"slug":"plus-one","how":"taught","src":"math-geo"},{"n":50,"t":"Pow(x, n)","topic":16,"slug":"powx-n","how":"taught","src":"math-geo"},{"n":43,"t":"Multiply Strings","topic":16,"slug":"multiply-strings","how":"","src":""},{"n":2013,"t":"Detect Squares","topic":16,"slug":"detect-squares","how":"","src":""},{"n":136,"t":"Single Number","topic":17,"slug":"single-number","how":"typed","src":"bits"},{"n":191,"t":"Number of 1 Bits","topic":17,"slug":"number-of-1-bits","how":"taught","src":"bits"},{"n":338,"t":"Counting Bits","topic":17,"slug":"counting-bits","how":"taught","src":"bits"},{"n":190,"t":"Reverse Bits","topic":17,"slug":"reverse-bits","how":"taught","src":"bits"},{"n":268,"t":"Missing Number","topic":17,"slug":"missing-number","how":"typed","src":"bits"},{"n":371,"t":"Sum of Two Integers","topic":17,"slug":"sum-of-two-integers","how":"","src":""},{"n":7,"t":"Reverse Integer","topic":17,"slug":"reverse-integer","how":"taught","src":"bits"}]};
+/* PYCODE: "type it by hand" scenes that run real Python (Pyodide, in a worker) against test cases.
+   Paste this file above your lesson code (cat pycode.js lesson.js > full.js).
+   PYCODE.scene({...}) returns a ready-made scene object for the make or boss phase. */
+(function(){
+var K=LAB.kit, el=K.el, esc=K.esc;
+var CDN="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+var HARNESS=[
+"import json, copy, traceback",
+"_g = {}",
+"_out = []",
+"def _line(e):",
+"    if isinstance(e, SyntaxError): return e.lineno",
+"    tb = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == 'solution.py']",
+"    return tb[-1].lineno if tb else None",
+"try:",
+"    exec(compile(_SRC, 'solution.py', 'exec'), _g)",
+"except Exception as e:",
+"    _out.append({'err': type(e).__name__ + ': ' + str(e), 'line': _line(e), 'top': True})",
+"else:",
+"    if _FN not in _g:",
+"        _out.append({'err': 'there is no function called ' + _FN, 'top': True})",
+"    else:",
+"        for t in json.loads(_TESTS):",
+"            try:",
+"                _out.append({'got': _g[_FN](*copy.deepcopy(t))})",
+"            except Exception as e:",
+"                _out.append({'err': type(e).__name__ + ': ' + str(e), 'line': _line(e)})",
+"json.dumps(_out, default=repr)"].join("\n");
+var WORKER="importScripts('"+CDN+"pyodide.js');var ready=loadPyodide({indexURL:'"+CDN+"'});"+
+  "ready.then(function(){postMessage({ready:true});},function(e){postMessage({fail:String(e)});});"+
+  "onmessage=async function(e){var py=await ready;try{py.globals.set('_SRC',e.data.code);py.globals.set('_FN',e.data.fn);py.globals.set('_TESTS',e.data.tests);"+
+  "postMessage({id:e.data.id,out:py.runPython(e.data.harness)});}catch(err){postMessage({id:e.data.id,crash:String(err)});}};";
+var W=null,isReady=false,failed=false,waiters=[],pending={},seq=0;
+function boot(){
+  if(W||failed)return;
+  try{W=new Worker(URL.createObjectURL(new Blob([WORKER],{type:"text/javascript"})));}catch(e){failed=true;return;}
+  W.onmessage=function(e){var d=e.data;
+    if(d.ready){isReady=true;waiters.splice(0).forEach(function(f){f(true);});return;}
+    if(d.fail){failed=true;waiters.splice(0).forEach(function(f){f(false);});return;}
+    var p=pending[d.id];if(p){delete pending[d.id];p(d);}};
+  W.onerror=function(){failed=true;waiters.splice(0).forEach(function(f){f(false);});};
+}
+function whenReady(ms){boot();if(isReady)return Promise.resolve(true);if(failed)return Promise.resolve(false);
+  return new Promise(function(res){waiters.push(res);setTimeout(function(){res(isReady);},ms);});}
+function kill(){if(W)W.terminate();W=null;isReady=false;}
+/* run(code, fn, tests) -> {status:"ok", results:[{got}|{err,line}]} | {status:"offline"} | {status:"timeout"} | {status:"crash"} */
+async function run(code,fn,tests){
+  var ok=await whenReady(45000);if(!ok)return {status:"offline"};
+  var id=++seq;
+  return new Promise(function(res){
+    var t=setTimeout(function(){delete pending[id];kill();boot();res({status:"timeout"});},6000);
+    pending[id]=function(d){clearTimeout(t);if(d.crash)return res({status:"crash",msg:d.crash});res({status:"ok",results:JSON.parse(d.out)});};
+    W.postMessage({id:id,code:code,fn:fn,tests:JSON.stringify(tests.map(function(x){return x.args;})),harness:HARNESS});
+  });
+}
+function show(v){ /* Python-style repr: strings stay untouched */
+  if(v===null||v===undefined)return "None";if(v===true)return "True";if(v===false)return "False";
+  if(typeof v==="string")return JSON.stringify(v);if(Array.isArray(v))return "["+v.map(show).join(", ")+"]";
+  if(typeof v==="object")return "{"+Object.keys(v).map(function(k){return JSON.stringify(k)+": "+show(v[k]);}).join(", ")+"}";return String(v);}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function norm(src){return src.replace(/#.*$/gm,"").replace(/\s+/g,"").replace(/"/g,"'");}
+
+var css=el("style",{text:
+".py-card{background:#fff;border:2px solid var(--stage-line);border-radius:14px;padding:12px 14px;margin-bottom:12px}"+
+".py-card h4{margin:0 0 4px;font-size:15px}.py-card .lc{font-size:12px;font-weight:900;color:#7b8090;letter-spacing:.06em}"+
+".py-card p{margin:4px 0;font-size:14.5px;font-weight:600}.py-card code{background:#eef0f6}"+
+".py-ed{display:block;width:100%;min-height:230px;background:#1f2230;color:#e8e8f0;border:0;border-radius:12px;padding:12px 14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:4;resize:vertical;outline:none;white-space:pre;overflow:auto}"+
+".py-ed:focus{box-shadow:0 0 0 3px var(--blue)}"+
+".py-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 0}"+
+".py-st{font-size:13px;font-weight:800;color:#7b8090}"+
+".py-peek{background:#fff7e0;border:2px dashed #f0c64a;border-radius:10px;padding:8px 12px;margin-top:10px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;color:#5a4300}"+
+".py-res{margin-top:10px;display:grid;gap:6px}"+
+".py-t{display:flex;gap:8px;align-items:flex-start;background:#fff;border:2px solid var(--stage-line);border-radius:10px;padding:7px 10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:auto}"+
+".py-t.pass{border-color:#8fe0b3;background:#effcf4}.py-t.fail{border-color:#ffb3b3;background:#fff3f3}.py-t b{font-family:inherit}"});
+document.head.appendChild(css);
+
+/* scene(o): o = {id, phase, say, prompt, explain, more, lc:"217 · Contains Duplicate", task:"one line", example:"html",
+   fn:"containsDuplicate", starter:"def ...\n    ", solution:"full code", alt:[other accepted codes], wrongCode:"plausible bug",
+   tests:[{args:[[1,2,1]], want:true}], cmp(got,want) optional (e.g. order-insensitive), peek:true|false,
+   hidden:"python run after the learner's code (helpers like ListNode/build/dump + a run() adapter)", call:"name shown in test rows (default fn)"} */
+function scene(o){
+  return {id:o.id,phase:o.phase||"make",kind:"check",say:o.say,prompt:o.prompt,explain:o.explain,more:o.more,
+    mount:function(stage,api){
+      var cmp=o.cmp||same, peeks=0, solLines=o.solution.split("\n"), nm=o.call||o.fn;
+      function full(c){return o.hidden?c+"\n\n"+o.hidden:c;}
+      stage.appendChild(el("div",{cls:"py-card","data-visual":"1"},el("div",{cls:"lc",text:"LEETCODE "+o.lc.split(" · ")[0]}),
+        el("h4",{text:o.lc.split(" · ")[1]||o.lc}),el("p",{html:K.md(o.task)}),o.example?el("p",{html:o.example}):null));
+      var ed=el("textarea",{cls:"py-ed",spellcheck:"false",autocapitalize:"off",autocomplete:"off",autocorrect:"off","aria-label":"Python code"});
+      ed.value=o.starter;stage.appendChild(ed);
+      var st=el("span",{cls:"py-st",text:LAB.fast?"":"Loading Python…"});
+      var peekBtn=o.peek===false?null:el("button",{cls:"k-btn dim",text:"👀 Peek next line",onclick:function(){peek();}});
+      stage.appendChild(el("div",{cls:"py-bar"},st,peekBtn));
+      var peekBox=el("div",{cls:"py-peek hidden"}),res=el("div",{cls:"py-res"});
+      stage.appendChild(peekBox);stage.appendChild(res);
+      if(!LAB.fast)whenReady(45000).then(function(ok){st.textContent=ok?"🐍 Python ready · Tab = 4 spaces":"Offline: I'll compare your code to the answer instead";});
+      function changed(){api.ready(ed.value.trim()!==o.starter.trim());}
+      ed.addEventListener("input",changed);
+      ed.addEventListener("keydown",function(e){
+        if(e.key==="Tab"){e.preventDefault();ins("    ");}
+        else if(e.key==="Enter"){e.preventDefault();var b=ed.value.slice(0,ed.selectionStart),line=b.slice(b.lastIndexOf("\n")+1),ind=(line.match(/^ */)||[""])[0];
+          if(/:\s*$/.test(line))ind+="    ";ins("\n"+ind);}});
+      function ins(t){var s=ed.selectionStart,e2=ed.selectionEnd;ed.value=ed.value.slice(0,s)+t+ed.value.slice(e2);ed.selectionStart=ed.selectionEnd=s+t.length;changed();}
+      function peek(){if(peeks>=solLines.length)return;peeks++;peekBox.classList.remove("hidden");peekBox.textContent=solLines.slice(0,peeks).join("\n");
+        if(peekBtn)peekBtn.textContent=peeks>=solLines.length?"That's all of it":"👀 Peek line "+(peeks+1);api.beep("tap");}
+      function table(results){res.innerHTML="";
+        o.tests.forEach(function(t,i){var r=results[i]||{},pass=!r.err&&cmp(r.got,t.want);
+          res.appendChild(el("div",{cls:"py-t "+(pass?"pass":"fail")},el("span",{text:pass?"✅":"❌"}),
+            el("div",{html:"<b>"+esc(nm)+"("+esc(t.args.map(show).join(", "))+")</b><br>want "+esc(show(t.want))+(r.err?" · <b>error</b> "+esc(r.err)+(r.line?" (line "+r.line+")":""):" · got "+esc(show(r.got)))})));});}
+      async function check(){
+        var src=ed.value;
+        if(LAB.fast){ /* selftest: no Python, compare to accepted answers */
+          var good=[o.solution].concat(o.alt||[]).some(function(a){return norm(a)===norm(src);});
+          return good?{ok:true}:{ok:false,why:"That code doesn't match a working answer. Peek a line and compare."};}
+        st.textContent="Running your code…";
+        var r=await run(full(src),o.fn,o.tests);
+        if(r.status==="offline"){st.textContent="Offline: compared to the answer instead";
+          var g2=[o.solution].concat(o.alt||[]).some(function(a){return norm(a)===norm(src);});
+          return g2?{ok:true}:{ok:false,why:"Python couldn't load (no internet?), so I compared your code to the answer and it's different. Use Peek to compare line by line."};}
+        if(r.status==="timeout"){st.textContent="🐍 Python ready";return {ok:false,why:"Your code never finished. That's an infinite loop: some `while` never stops, or a pointer never moves."};}
+        if(r.status==="crash"){st.textContent="🐍 Python ready";return {ok:false,why:"Python itself choked: "+r.msg.slice(0,120)};}
+        st.textContent="🐍 Python ready · Tab = 4 spaces";
+        var out=r.results;
+        if(out[0]&&out[0].top){
+          res.innerHTML="";res.appendChild(el("div",{cls:"py-t fail"},el("span",{text:"❌"}),el("div",{text:out[0].err+(out[0].line?" (line "+out[0].line+")":"")})));
+          return {ok:false,why:"Python can't run it yet: "+out[0].err+(out[0].line&&out[0].err.indexOf("line")<0?" (line "+out[0].line+")":"")+"."};}
+        table(out);
+        for(var i=0;i<o.tests.length;i++){var x=out[i]||{},t=o.tests[i];
+          if(x.err)return {ok:false,why:"On "+nm+"("+t.args.map(show).join(", ")+") it crashed: "+x.err+(x.line?" (line "+x.line+")":"")+"."};
+          if(!cmp(x.got,t.want))return {ok:false,why:"For "+nm+"("+t.args.map(show).join(", ")+") you returned "+show(x.got)+", but the answer is "+show(t.want)+". Trace that input by hand."};}
+        return {ok:true};
+      }
+      async function type(code){ed.value="";for(var i=0;i<code.length;i+=3){ed.value=code.slice(0,i+3);await api.wait(12);}ed.value=code;changed();}
+      return {
+        check:check,
+        retry:function(){},
+        reset:function(){ed.value=o.starter;res.innerHTML="";peeks=0;peekBox.classList.add("hidden");if(peekBtn)peekBtn.textContent="👀 Peek next line";api.ready(false);},
+        reveal:async function(){await type(o.solution);if(!LAB.fast){var r=await run(full(o.solution),o.fn,o.tests);if(r.status==="ok")table(r.results);}},
+        solve:function(){ed.value=o.solution;changed();},
+        wrong:function(){ed.value=o.wrongCode;changed();}
+      };
+    }};
+}
+window.PYCODE={scene:scene,run:run,ready:whenReady};
+})();
+
+/* Shared tree world for the Trees lessons: build from a LeetCode level-order list, draw with badges, marks and taps.
+   Concatenated before each trees lesson: cat pycode.js tree-kit.js trees-x.js */
+(function(){
+var K=LAB.kit, el=K.el, svg=K.svg;
+function mk(vals){if(!vals.length||vals[0]==null)return {root:null,nodes:[]};
+  var nodes=[],root={v:vals[0],l:null,r:null,id:0};nodes.push(root);var q=[root],i=1;
+  function add(v){var n={v:v,l:null,r:null,id:nodes.length};nodes.push(n);q.push(n);return n;}
+  while(q.length&&i<vals.length){var nd=q.shift();if(i<vals.length&&vals[i]!=null)nd.l=add(vals[i]);i++;if(i<vals.length&&vals[i]!=null)nd.r=add(vals[i]);i++;}
+  return {root:root,nodes:nodes};}
+function parents(T){var p={};(function w(n){if(!n)return;if(n.l)p[n.l.id]=n;if(n.r)p[n.r.id]=n;w(n.l);w(n.r);})(T.root);return p;}
+function height(n){return n?1+Math.max(height(n.l),height(n.r)):0;}
+function level(T){var out=[],q=[T.root];while(q.length){var n=q.shift();if(n){out.push(n.v);q.push(n.l);q.push(n.r);}else out.push(null);}while(out.length&&out[out.length-1]==null)out.pop();return out;}
+/* view(T,{dx,dy}) -> {el, draw(st)}; st = {badge:{id:text}, mark:{id:color}, ring:{id:color}, dim:{id:1}, edge:{childId:color}, onTap(id), hands:{name:id}} */
+function view(T,o){o=o||{};var DX=o.dx||40,DY=o.dy||54,wrap=el("div",{"data-visual":"tree",style:{padding:"2px 0"}});
+  function draw(st){st=st||{};wrap.innerHTML="";var pos={},k=0,maxD=0;
+    (function w(n,d){if(!n)return;w(n.l,d+1);pos[n.id]=[k++,d];maxD=Math.max(maxD,d);w(n.r,d+1);})(T.root,0);
+    var W=Math.max(k,3)*DX+20,H=(maxD+1)*DY+(o.top||34)+10,X=function(id){return 10+DX/2+pos[id][0]*DX+(Math.max(k,3)-k)*DX/2;},Y=function(id){return (o.top||34)+pos[id][1]*DY;};
+    var root=svg("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",style:"display:block;max-width:"+Math.round(W*1.2)+"px;margin:0 auto;overflow:visible"});wrap.appendChild(root);
+    T.nodes.forEach(function(n){if(pos[n.id]==null)return;[n.l,n.r].forEach(function(c){if(!c)return;
+      root.appendChild(svg("line",{x1:X(n.id),y1:Y(n.id),x2:X(c.id),y2:Y(c.id),stroke:(st.edge&&st.edge[c.id])||"#b4bccf","stroke-width":(st.edge&&st.edge[c.id])?4.5:2.5,"stroke-linecap":"round"}));});});
+    T.nodes.forEach(function(n){if(pos[n.id]==null)return;var x=X(n.id),y=Y(n.id),g=svg("g",{opacity:st.dim&&st.dim[n.id]?.3:1,style:st.onTap?"cursor:pointer":""});
+      if(st.ring&&st.ring[n.id])g.appendChild(svg("circle",{cx:x,cy:y,r:20,fill:"none",stroke:st.ring[n.id],"stroke-width":3.5}));
+      g.appendChild(svg("circle",{cx:x,cy:y,r:15.5,fill:(st.mark&&st.mark[n.id])||"#5b8cff",stroke:"#fff","stroke-width":3}));
+      g.appendChild(svg("text",{x:x,y:y+5,"text-anchor":"middle","font-size":14,"font-weight":900,fill:"#fff",style:"pointer-events:none",text:String(n.v)}));
+      var b=st.badge&&st.badge[n.id];if(b!=null){var t=String(b),w=t.length*7.2+10;
+        g.appendChild(svg("rect",{x:x+9,y:y-29,width:w,height:17,rx:6,fill:"#fff7e0",stroke:"#f0c64a","stroke-width":1.5}));
+        g.appendChild(svg("text",{x:x+9+w/2,y:y-16.5,"text-anchor":"middle","font-size":11.5,"font-weight":900,fill:"#5a4300","font-family":"ui-monospace,Menlo,monospace",text:t}));}
+      if(st.onTap)g.addEventListener("click",function(){st.onTap(n.id);});root.appendChild(g);});
+  }
+  return {el:wrap,draw:draw};
+}
+var TREEPY="class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build(vals):\n    if not vals or vals[0] is None:\n        return None\n    root = TreeNode(vals[0])\n    q, i = [root], 1\n    while q and i < len(vals):\n        node = q.pop(0)\n        if i < len(vals) and vals[i] is not None:\n            node.left = TreeNode(vals[i])\n            q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] is not None:\n            node.right = TreeNode(vals[i])\n            q.append(node.right)\n        i += 1\n    return root\n\ndef dump(root):\n    out, q = [], [root]\n    while q:\n        node = q.pop(0)\n        if node:\n            out.append(node.val)\n            q.append(node.left)\n            q.append(node.right)\n        else:\n            out.append(None)\n    while out and out[-1] is None:\n        out.pop()\n    return out\n";
+/* recap helper shared by lessons: rows of problems, one bank of moves */
+function recap(stage,api,probs,items,WHY,cls){
+  var fill=probs.map(function(){return null;}),cur=0,marks=null;
+  var rows=probs.map(function(p,i){var sl=el("span",{cls:"sl"});var b=el("button",{cls:"tk-mrow","data-visual":"1",onclick:function(){cur=i;marks=null;paint();}},el("span",{cls:"nm",text:p[0]}),sl);stage.appendChild(b);return {b:b,sl:sl};});
+  var bank=K.tiles({items:items,onChange:function(v){if(!v.length)return;fill[cur]=v[0];marks=null;var nx=fill.indexOf(null);if(nx>=0)cur=nx;bank.set([]);K.beep("tap");paint();}});
+  stage.appendChild(bank.el);
+  function lab(v){return items.filter(function(x){return x.value===v;})[0].label;}
+  function paint(){rows.forEach(function(r,i){r.sl.textContent=fill[i]?lab(fill[i]):"tap, then a move";r.sl.style.color=fill[i]?"#23252b":"#9aa0b2";
+    r.b.style.borderColor=marks?(marks[i]?"#22b866":"#ff5c5c"):(i===cur?"#5b8cff":"#dfe2ea");});api.ready(fill.indexOf(null)<0);}
+  paint();
+  function setAll(a){fill=a.slice();marks=null;paint();}
+  return {check:function(){marks=probs.map(function(p,i){return fill[i]===p[1];});paint();var b=marks.indexOf(false);if(b<0)return {ok:true};
+      return {ok:false,why:probs[b][0]+" "+WHY[probs[b][1]]+". The move you picked "+WHY[fill[b]]+"."};},
+    retry:function(){marks=null;paint();},reset:function(){cur=0;setAll(probs.map(function(){return null;}));},
+    reveal:async function(){for(var i=0;i<probs.length;i++){fill[i]=probs[i][1];paint();await K.wait(200);}},
+    solve:function(){setAll(probs.map(function(p){return p[1];}));},
+    wrong:function(){var a=probs.map(function(p){return p[1];});var t=a[0];a[0]=a[1];a[1]=t;setAll(a);}};
+}
+document.head.appendChild(el("style",{text:
+".tk-mrow{display:flex;width:100%;align-items:center;gap:8px;justify-content:space-between;background:#fff;border:2px solid #dfe2ea;border-radius:12px;padding:8px 10px;margin-bottom:6px;text-align:left}"+
+".tk-mrow .nm{font-weight:900;font-size:14px}.tk-mrow .sl{font-weight:800;font-size:13px;text-align:right}"+
+".tk-note{font:800 14px ui-monospace,Menlo,monospace;text-align:center;color:#23252b;min-height:22px;margin-top:6px}"+
+".tk-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}"}));
+window.TREE={mk:mk,view:view,parents:parents,height:height,level:level,PY:TREEPY,recap:recap,note:function(t){return el("div",{cls:"tk-note",text:t||""});}};
+})();
+
+/* One-app menu for app.html (built by app.py). Lessons load from src/ by <script> tags, so it runs from disk.
+   Routes: #  menu · #13/b  open a lesson · #13/b/due  open it and start its due reviews.
+   Review queue: a missed screen comes back after 2 days, then after 1 week, then it's retired. */
+(function(){
+var C=window.CATALOG,el=LAB.kit.el,ST=LAB.store,DAY=864e5,ALL=[],LES={},VOI={},tab="topics",query="",counted=false;
+C.topics.forEach(function(t,ti){t.parts.forEach(function(p){p.topic=ti;ALL.push(p);});});
+var BY_SRC={};ALL.forEach(function(p){BY_SRC[p.src]=p;});
+
+/* ---------- progress + review queue (localStorage via the shell's store) ---------- */
+function hist(p){return ST("history:"+p.id)||[];}
+function isDone(p){return hist(p).some(function(h){return h.mode==="full"||h.mode==="cram";});}
+function totalXp(){var x=ST("xp");if(x==null){x=ALL.reduce(function(a,p){return a+hist(p).reduce(function(b,h){return b+(h.xp||0);},0);},0);ST("xp",x);}return x;}
+function queue(){return ST("review")||{};}
+function due(id){var q=queue(),now=Date.now(),o=[];Object.keys(q).forEach(function(k){var i=k.indexOf("|");if(k.slice(0,i)===id&&q[k].due<=now)o.push(k.slice(i+1));});return o;}
+function finished(id,S){ST("xp",totalXp()+S.xp);var q=queue(),now=Date.now();
+  S.queue.forEach(function(sc){var k=id+"|"+sc.id,e=q[k];
+    if(S.mistakes.indexOf(sc.id)>=0)q[k]={due:now+2*DAY,step:0};
+    else if(e&&e.due<=now){if(e.step)delete q[k];else q[k]={due:now+7*DAY,step:1};}});
+  ST("review",q);}
+function prune(L){var q=queue(),ids=L.scenes.map(function(s){return s.id;}),n=0;
+  Object.keys(q).forEach(function(k){var i=k.indexOf("|");if(k.slice(0,i)===L.id&&ids.indexOf(k.slice(i+1))<0){delete q[k];n++;}});if(n)ST("review",q);}
+function solved(){return ST("solved")||[];}
+
+/* ---------- loading a lesson ---------- */
+function add(url,cb){var s=document.createElement("script");s.src=url;s.onload=s.onerror=cb;document.body.appendChild(s);}
+function load(src,cb){
+  if(LES[src]){window.VOICE=VOI[src];return cb(LES[src]);}
+  var left=2;window.LESSON=null;window.VOICE={};
+  function one(){if(--left)return;var L=window.LESSON;if(!L||L.id!==BY_SRC[src].id)return cb(null);LES[src]=L;VOI[src]=window.VOICE||{};cb(L);}
+  add("src/voice/"+src+".js",one);add("src/"+src+".js",one);
+}
+function route(){
+  var m=location.hash.slice(1).match(/^(\d+(?:\/[abc])?)(\/due)?$/),p=m&&ALL.filter(function(x){return x.key===m[1];})[0];
+  if(!p)return menu();
+  var card=LAB.blank();card.className="card menu";card.appendChild(el("div",{cls:"m-load",html:"loading<i>.</i>"}));
+  var want=location.hash;
+  load(p.src,function(L){if(location.hash!==want)return; /* user moved on while it loaded */
+    if(!L||!L.scenes){card.innerHTML="";card.appendChild(el("div",{cls:"m-load",text:"Couldn't load "+p.src+".js. Keep app.html next to the src folder."}));return;}
+    prune(L);LAB.open(L);if(m[2]&&due(L.id).length)LAB.start("due");});
+}
+function go(hash){if(location.hash.replace(/^#/,"")===hash)route();else location.hash=hash;}
+
+/* ---------- menu ---------- */
+function countUp(node,to){var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!to){node.textContent=to;return;}
+  var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/650);node.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);}
+function ico(name,weight){return el("i",{cls:(weight?"ph-"+weight:"ph")+" ph-"+name,"aria-hidden":"true"});}
+function stagger(list){Array.prototype.forEach.call(list.children,function(r,i){r.style.animationDelay=Math.min(i,10)*60+"ms";});return list;}
+
+function menu(){
+  var card=LAB.blank();card.className="card menu";document.title="pattern lab";
+  var doneN=ALL.filter(isDone).length,streak=LAB.streak(),next=ALL.filter(function(p){return !isDone(p);})[0];
+  var dueAt=ALL.map(function(p){return {p:p,n:due(p.id).length};}).filter(function(x){return x.n;}),dueN=dueAt.reduce(function(a,x){return a+x.n;},0);
+  var m=el("div",{cls:"m"});card.appendChild(m);
+  m.appendChild(el("div",{cls:"word",html:"pattern lab<i>.</i>"}));
+  m.appendChild(el("h1",{text:doneN===ALL.length?"All "+ALL.length+" lessons done":doneN+" of "+ALL.length+" lessons done"}));
+  var xpN=el("span",{text:"0"});m.appendChild(el("div",{cls:"sub"},xpN,document.createTextNode(" XP · "+C.problems.length+" problems across "+C.topics.length+" topics")));if(counted)xpN.textContent=totalXp();else{counted=true;countUp(xpN,totalXp());}
+  if(dueN||streak){var tiles=el("div",{cls:"tiles"});m.appendChild(tiles);
+    if(dueN)tiles.appendChild(el("button",{cls:"tile butter",onclick:function(){go(dueAt[0].p.key+"/due");}},ico("clock-counter-clockwise","duotone"),el("b",{text:String(dueN)}),el("span",{text:"screen"+(dueN>1?"s":"")+" to review"}),el("u",{text:"Review "+dueAt[0].p.title.split(":")[0]})));
+    if(streak)tiles.appendChild(el("div",{cls:"tile sage"},ico("flame","duotone"),el("b",{text:String(streak)}),el("span",{text:"day streak"})));}
+  var target=next||ALL[0];
+  m.appendChild(el("button",{cls:"btn1",onclick:function(){go(target.key);}},ico("play"),document.createTextNode((next?(doneN?"Continue: ":"Start: "):"Replay: ")+target.title)));
+  var tabs=el("div",{cls:"tabs",role:"tablist"}),body=el("div");m.appendChild(tabs);m.appendChild(body);
+  [["topics","Topics"],["problems","Problems · "+solved().length+" solved"]].forEach(function(t){
+    tabs.appendChild(el("button",{cls:"tab"+(tab===t[0]?" on":""),role:"tab","aria-selected":tab===t[0]?"true":"false",text:t[1],onclick:function(){tab=t[0];menu();}}));});
+  if(tab==="topics")topicsList(body);else problemsList(body);
+}
+function topicsList(body){
+  var rows=el("div",{cls:"rows"});body.appendChild(rows);
+  C.topics.forEach(function(t,ti){
+    var all=t.parts.every(isDone),mins=t.parts.reduce(function(a,p){return a+p.min;},0);
+    var chips=el("div",{cls:"chips"});
+    t.parts.forEach(function(p){chips.appendChild(el("button",{cls:"chip"+(isDone(p)?" ok":""),title:p.title,"aria-label":"Open "+p.title,text:p.part||(isDone(p)?"Done":"Open"),onclick:function(){go(p.key);}}));});
+    rows.appendChild(el("div",{cls:"row"},el("span",{cls:"n",text:String(ti+1)}),
+      el("div",{cls:"t"},el("div",{text:t.name}),el("small",{text:(t.parts.length>1?t.parts.length+" parts · ":"")+mins+" min"})),all?el("span",{cls:"dot",title:"Done"}):null,chips));});
+  stagger(rows);
+}
+function problemsList(body){
+  var inp=el("input",{type:"search",placeholder:"Search by number or name",value:query,"aria-label":"Search problems"});
+  body.appendChild(el("label",{cls:"search"},ico("magnifying-glass"),inp));
+  var rows=el("div",{cls:"rows"});body.appendChild(rows);
+  body.appendChild(el("p",{cls:"hint",text:"Tap the circle when you've solved it on LeetCode. The chip opens the lesson that teaches it."}));
+  function draw(){rows.innerHTML="";var q=query.toLowerCase().trim(),S=solved();
+    C.problems.filter(function(p){return !q||String(p.n)===q||p.t.toLowerCase().indexOf(q)>=0;}).forEach(function(p){
+      var L=p.src&&BY_SRC[p.src],on=S.indexOf(p.n)>=0;
+      var tick=el("button",{cls:"tick"+(on?" on":""),"aria-label":(on?"Unmark ":"Mark ")+p.t+" solved","aria-pressed":on?"true":"false",onclick:function(){var s=solved(),i=s.indexOf(p.n);if(i<0)s.push(p.n);else s.splice(i,1);ST("solved",s);
+        var now=i<0;tick.classList.toggle("on",now);tick.setAttribute("aria-pressed",now?"true":"false");row.classList.toggle("solved",now);var tb=document.querySelectorAll(".m .tab")[1];if(tb)tb.textContent="Problems · "+s.length+" solved";}},ico("check","bold"));
+      var meta=C.topics[p.topic].name+(L?" · "+(p.how==="typed"?"you type it in ":"taught in ")+(L.key.replace("/","").toUpperCase()):" · practice on your own");
+      var row=el("div",{cls:"row"+(on?" solved":"")},tick,el("span",{cls:"n",text:String(p.n)}),el("div",{cls:"t"},el("div",{text:p.t}),el("small",{text:meta})),
+        L?el("button",{cls:"chip"+(isDone(L)?" ok":""),text:"Lesson",title:L.title,onclick:function(){go(L.key);}}):null,
+        el("a",{cls:"ico",href:"https://leetcode.com/problems/"+p.slug+"/",target:"_blank",rel:"noopener","aria-label":"Open "+p.t+" on LeetCode"},ico("arrow-up-right")));
+      rows.appendChild(row);});
+    stagger(rows);}
+  inp.addEventListener("input",function(){query=inp.value;draw();});
+  draw();
+}
+
+window.APP={boot:function(){window.addEventListener("hashchange",route);route();},menu:function(){go("");},due:due,finished:finished};
+})();
+
+</script>
+</body>
+</html>
