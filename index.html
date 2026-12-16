@@ -277,9 +277,6 @@ html:has(.card.menu),body:has(.card.menu),body:has(.card.menu) .top{background:#
 .m .cont .bar{background:#D3D2CE;height:5px;margin-top:10px}
 .m .cont-go{width:44px;height:44px;flex:none;border-radius:99px;background:#0D0D0F;color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .m .cont:hover .cont-go{transform:translateX(3px)}
-.m .tile.peach{background:#F2CDB2;cursor:pointer;flex-direction:row;align-items:center;gap:12px;padding:12px 16px}
-.m .tile.peach:hover{transform:translateY(-1px)}
-.m .tile .pt{display:flex;flex-direction:column;gap:1px}
 .m .row .n{min-width:30px}
 .m .results{margin-bottom:8px}
 .m .results:empty{display:none}
@@ -1145,7 +1142,6 @@ function menu(){
   var tiles=[];
   if(dueN)tiles.push(el("button",{cls:"tile butter",onclick:function(){go(dueAt[0].p.key+"/due");}},ico("clock-counter-clockwise","duotone"),el("b",{text:String(dueN)}),el("span",{text:"screen"+(dueN>1?"s":"")+" to review"}),el("u",{text:"Review "+dueAt[0].p.title.split(":")[0]})));
   if(streak)tiles.push(el("div",{cls:"tile sage"},ico("flame","duotone"),el("b",{text:String(streak)}),el("span",{text:"day streak"})));
-  if(!me)tiles.push(el("button",{cls:"tile peach",onclick:signIn},ico("cloud-arrow-up","duotone"),el("span",{cls:"pt"},el("span",{text:"Keep your progress on every device"}),el("u",{text:"Sign in with Google"}))));
   if(tiles.length){var tl=el("div",{cls:"tiles"});tiles.forEach(function(x){tl.appendChild(x);});rest.appendChild(tl);}
 
   var tabs=el("div",{cls:"tabs",role:"tablist"}),body=el("div");rest.appendChild(tabs);rest.appendChild(body);
