@@ -247,7 +247,7 @@ html:has(.card.menu),body:has(.card.menu),body:has(.card.menu) .top{background:#
 .m .tick.on{background:var(--sage-chip);color:#1A1A1A;animation:m-pop .26s cubic-bezier(.3,1.6,.5,1)}
 .m .row.solved .t div{color:var(--muted)}
 .m .hint{color:var(--muted);font-size:12px;margin:10px 2px 0}
-/* header, account, lesson strip, continue card, search results */
+/* header, account, continue card, search results */
 .m .tiles>:last-child:nth-child(odd){grid-column:1/-1}
 .m .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
 .m .hd .word{margin:0}
@@ -262,12 +262,6 @@ html:has(.card.menu),body:has(.card.menu),body:has(.card.menu) .top{background:#
 .m .link{border:0;background:none;color:var(--text);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:2px}
 .m .bar{display:block;height:4px;border-radius:99px;background:var(--hover);overflow:hidden;margin-top:7px}
 .m .bar i{display:block;height:100%;background:var(--sage-chip);border-radius:99px;animation:m-grow .7s cubic-bezier(.2,.8,.2,1) both}
-.m .strip{display:flex;gap:7px;margin:0 0 16px}
-.m .strip-g{display:flex;gap:2px;min-width:0}
-.m .seg{flex:1;min-width:0;border:0;background:none;padding:9px 0;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
-.m .seg .bar{height:8px;border-radius:3px;margin:0;transition:background .12s}
-.m .seg:hover .bar{background:#2C2C31}
-.m .seg.full .bar i{background:var(--sage)}
 .m .search kbd{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-size:11px;color:var(--muted);background:var(--hover);border-radius:6px;padding:2px 7px}
 .m .cont{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;background:var(--text);color:#0D0D0F;text-align:left;padding:16px 16px 16px 18px;margin:0 0 8px;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
 .m .cont-t{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -287,12 +281,61 @@ html:has(.card.menu),body:has(.card.menu),body:has(.card.menu) .top{background:#
 .m .tick{cursor:pointer}
 .m :focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @keyframes m-grow{from{width:0}}
+.m .map{position:relative;display:flex;flex-direction:column;gap:26px;padding:8px 0 4px}
+.m .edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.m .edges path{fill:none;stroke:#2C2C31;stroke-width:2}
+.m .edges path.on{stroke:var(--sage-chip)}
+.m .mrow{display:flex;justify-content:center;gap:8px}
+.m .node{position:relative;flex:0 1 108px;min-width:0;min-height:54px;border:0;border-radius:14px;background:var(--surface);color:var(--text);padding:9px 10px;display:flex;flex-direction:column;justify-content:center;gap:7px;
+  font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:13px;line-height:1.2;text-align:center;transition:background .12s,transform .12s cubic-bezier(.3,1.6,.5,1);animation:m-in .26s cubic-bezier(.2,.8,.2,1) both}
+.m .node:hover{background:var(--hover)}
+.m .node .bar{margin:0;height:4px}
+.m .node.done{background:var(--sage);color:#1A1A1A}
+.m .node.here{box-shadow:0 0 0 2px var(--text)}
+.sheet-in.m{padding:0 10px 12px}
+.m .sheet-body{padding:0 4px}
+.m .sheet-body .rows{margin-bottom:6px}
+.m .sheet-body .ls-h{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;color:var(--muted);font-size:12px;margin:14px 2px 6px}
+.m .sp-meta{color:var(--muted);margin:2px 2px 0;font-variant-numeric:tabular-nums}
+.m .signin{padding:4px 8px 6px;display:flex;flex-direction:column;align-items:stretch}
+.m .si-lead{font-size:15px;line-height:1.5;margin:6px 0 18px}
+.m .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;background:var(--text);color:#0D0D0F;font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:15px;padding:13px;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .gbtn i{font-size:18px}
+.m .si-note{color:var(--muted);font-size:12px;line-height:1.5;margin:14px 0 6px}
+.m .notnow{align-self:center;margin-top:4px}
+@media (max-width:640px){.m .row.go .chip{display:none}.m .mrow{gap:5px}.m .map{gap:20px}.m .node{font-size:11.5px;padding:8px 5px;min-height:48px;border-radius:12px}}
+.m .mrow.end{justify-content:flex-end}
+.m .hd-r{display:flex;align-items:center;gap:12px}
+.m .streak{display:flex;align-items:center;gap:4px;font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.m .streak i{color:var(--sage-chip);font-size:18px}
+.m .tiles>:only-child{flex-direction:row;align-items:center;gap:10px;padding:12px 16px}
+.m .tiles>:only-child b{font-size:20px}
+.sheet .m .row .t div,.sheet-in.m .row .t div{white-space:normal}
+.m .tab{display:flex;align-items:center;gap:8px}
+.m .tab i{font-size:17px}
+/* PC: three columns, like Duolingo's web home (nav | content | progress) */
+@media (min-width:1100px){
+  .frame:has(.card.menu){max-width:1320px}
+  .card.menu .m{max-width:1280px;display:grid;grid-template-columns:210px minmax(0,1fr) 360px;grid-template-areas:"hd hd hd" "side main aside";column-gap:44px;align-items:start}
+  .m .hd{grid-area:hd;margin:8px 0 30px}
+  .m .side{grid-area:side;position:sticky;top:20px}
+  .m .main{grid-area:main;min-width:0}
+  .m .aside{grid-area:aside;position:sticky;top:20px}
+  .m .side .tabs{flex-direction:column;gap:4px;margin:0}
+  .m .tab{gap:12px;padding:12px 14px;border-radius:12px;font-size:15px;text-align:left}
+  .m .tab:hover{background:var(--surface);color:var(--text)}
+  .m .tab i{font-size:20px}
+  .m .aside h1{font-size:28px}
+  .m .map{gap:36px;padding-top:18px}
+  .m .mrow{gap:12px}
+  .m .node{flex-basis:128px;min-height:64px;font-size:14px}
+}
 .m-load{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:22px;color:#ECEBE8;text-align:center;margin-top:30vh}
 .m-load i{animation:m-breathe 2.4s ease-in-out infinite}
 @keyframes m-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes m-pop{50%{transform:scale(1.1)}}
 @keyframes m-breathe{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.m .row,.m .tick.on,.m-load i,.m .bar i,.m .acct{animation:none}.m button:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.m .row,.m .node,.m .tick.on,.m-load i,.m .bar i,.m .acct{animation:none}.m button:active{transform:none}}
 </style>
 
 </head>
@@ -1072,6 +1115,7 @@ function load(src,cb){
 }
 function route(){
   var m=location.hash.slice(1).match(/^(\d+(?:\/[abc])?)(?:\/(due|r|s\/([\w-]+)))?$/),p=m&&ALL.filter(function(x){return x.key===m[1];})[0];
+  closeOv();
   if(!p)return menu();
   var card=LAB.blank();card.className="card menu";card.appendChild(el("div",{cls:"m-load",html:"loading<i>.</i>"}));
   var want=location.hash;
@@ -1095,59 +1139,116 @@ function bar(frac){return el("span",{cls:"bar"},el("i",{style:{width:Math.round(
 function short(p){var t=p.title.split(": ");return t.length>1?t.slice(1).join(": "):p.title;}
 
 function account(){
-  if(!me)return el("button",{cls:"acct-in",onclick:signIn},ico("google-logo"),document.createTextNode("Sign in"));
+  if(!me)return el("button",{cls:"acct-in",onclick:signInSheet},ico("google-logo"),document.createTextNode("Sign in"));
   var name=me.name||me.email||"You";
   return el("button",{cls:"avatar"+(syncErr?" err":""),title:name,"aria-label":"Account: "+name,"aria-expanded":acctOpen?"true":"false",onclick:function(){acctOpen=!acctOpen;menu();}},
     me.image?el("img",{src:me.image,alt:"",referrerpolicy:"no-referrer"}):document.createTextNode(name[0].toUpperCase()));
 }
-function continueCard(){
+/* what Continue points at: the lesson you left mid-way most recently, else the next unfinished one */
+function target(){
   var open=ALL.map(function(p){return {p:p,s:pos(p)};}).filter(function(x){return x.s.i!=null&&x.s.i>0;})
     .sort(function(a,b){return (b.s.t||0)-(a.s.t||0);})[0];
-  var next=ALL.filter(function(p){return !isDone(p);})[0],p=open?open.p:next||ALL[0];
+  var next=ALL.filter(function(p){return !isDone(p);})[0];
+  return {open:open,next:next,p:open?open.p:next||ALL[0]};
+}
+function continueCard(){
+  var T=target(),open=T.open,next=T.next,p=T.p;
   var label=open?"Continue":next?(ALL.some(isDone)?"Up next":"Start here"):"Replay";
   var meta=C.topics[p.topic].name+(p.part?" "+p.part:"")+" · "+(open?"screen "+(open.s.i+1)+" of "+p.screens:p.screens+" screens · "+p.min+" min");
   return el("button",{cls:"cont",onclick:function(){go(open?p.key+"/r":p.key);}},
     el("span",{cls:"cont-t"},el("small",{text:label}),el("b",{text:short(p)}),el("span",{cls:"cont-m",text:meta}),open?bar(open.s.i/p.screens):null),
     el("span",{cls:"cont-go"},ico("play","fill")));
 }
-function strip(){
-  var s=el("div",{cls:"strip",role:"list","aria-label":"Every lesson"});
-  C.topics.forEach(function(t){var g=el("div",{cls:"strip-g",role:"listitem","aria-label":t.name,style:{flex:String(t.parts.length)}});
-    t.parts.forEach(function(p){var f=share(p);
-      g.appendChild(el("button",{cls:"seg"+(f>=1?" full":""),title:p.title+(f>=1?" · done":f?" · "+Math.round(f*100)+"%":""),"aria-label":p.title+(f>=1?", done":", "+Math.round(f*100)+" percent"),onclick:function(){go(p.key);}},bar(f)));});
-    s.appendChild(g);});
-  return s;
+/* ---------- overlays: the sign-in screen and a topic's panel (same sheet as the lesson's jump list) ---------- */
+var $ov=null;
+function closeOv(){if($ov){$ov.remove();$ov=null;}}
+function overlay(label,content){
+  closeOv();
+  $ov=el("div",{cls:"sheet",onclick:function(e){if(e.target===$ov)closeOv();}},
+    el("div",{cls:"sheet-in m",role:"dialog","aria-modal":"true","aria-label":label},
+      el("div",{cls:"sheet-hd"},el("b",{text:label}),el("button",{cls:"x","aria-label":"Close",text:"✕",onclick:closeOv})),content));
+  document.body.appendChild($ov);
+  var f=$ov.querySelector(".sheet-body button,.sheet-body [tabindex]");if(f)f.focus();
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeOv();});
+/* sign-in screen: one header button opens it, with the options inside (login.gov sign-in guidance) */
+function signInSheet(){
+  overlay("Sign in",el("div",{cls:"sheet-body signin"},
+    el("p",{cls:"si-lead",text:"Save your progress to your account, so it follows you to every device."}),
+    el("button",{cls:"gbtn",onclick:signIn},ico("google-logo","bold"),document.createTextNode("Continue with Google")),
+    el("p",{cls:"si-note",text:"Stored: lessons, answers, XP, streak and solved problems. Without an account, progress stays in this browser."}),
+    el("button",{cls:"link notnow",onclick:closeOv,text:"Not now"})));
+}
+/* the roadmap, laid out like NeetCode's: each topic opens after the ones above it */
+var ROWS=[["Arrays & Hashing"],["Two Pointers","Stack"],["Binary Search","Sliding Window","Linked List"],["Trees"],
+  ["Tries","Heap / Priority Queue","Backtracking"],["Intervals","Greedy","Advanced Graphs","Graphs","1-D Dynamic Programming"],
+  ["Math & Geometry","2-D Dynamic Programming","Bit Manipulation"]];
+var END=6; /* the last row sits under its parents (Graphs, 1-D DP) on the right, so its lines don't cross */
+var EDGES=[["Arrays & Hashing","Two Pointers"],["Arrays & Hashing","Stack"],["Two Pointers","Binary Search"],["Two Pointers","Sliding Window"],
+  ["Two Pointers","Linked List"],["Binary Search","Trees"],["Linked List","Trees"],["Trees","Tries"],["Trees","Heap / Priority Queue"],
+  ["Trees","Backtracking"],["Heap / Priority Queue","Intervals"],["Heap / Priority Queue","Greedy"],["Heap / Priority Queue","Advanced Graphs"],
+  ["Backtracking","Graphs"],["Backtracking","1-D Dynamic Programming"],["Graphs","2-D Dynamic Programming"],
+  ["Graphs","Math & Geometry"],["1-D Dynamic Programming","2-D Dynamic Programming"],["1-D Dynamic Programming","Bit Manipulation"]];
+var SHORT={"Heap / Priority Queue":"Heap","1-D Dynamic Programming":"1-D DP","2-D Dynamic Programming":"2-D DP"};
+var redraw=null;window.addEventListener("resize",function(){if(redraw)redraw();});
+function topicShare(t){return t.parts.reduce(function(a,p){return a+share(p)*p.screens;},0)/t.parts.reduce(function(a,p){return a+p.screens;},0);}
+function roadmap(body){
+  var TI={};C.topics.forEach(function(t,i){TI[t.name]=i;});
+  var here=target().p.topic,map=el("div",{cls:"map"}),lines=LAB.kit.svg("svg",{"class":"edges","aria-hidden":"true"}),nodes={};
+  map.appendChild(lines);
+  ROWS.forEach(function(row,ri){var r=el("div",{cls:"mrow"+(ri===END?" end":"")});
+    row.forEach(function(name){var ti=TI[name],t=C.topics[ti],f=topicShare(t),all=t.parts.every(isDone);
+      var n=el("button",{cls:"node"+(all?" done":"")+(ti===here&&!all?" here":""),"aria-label":t.name+(all?", done":", "+Math.round(f*100)+" percent"),onclick:function(){topicSheet(ti);}},
+        el("span",{text:SHORT[name]||name}),all||!f?null:bar(f));
+      nodes[name]=n;r.appendChild(n);});
+    map.appendChild(r);});
+  body.appendChild(map);
+  redraw=function(){
+    if(!map.isConnected)return;
+    var o=map.getBoundingClientRect();lines.innerHTML="";
+    EDGES.forEach(function(e){var a=nodes[e[0]].getBoundingClientRect(),b=nodes[e[1]].getBoundingClientRect();
+      var x1=a.left+a.width/2-o.left,y1=a.bottom-o.top,x2=b.left+b.width/2-o.left,y2=b.top-o.top,my=(y1+y2)/2;
+      lines.appendChild(LAB.kit.svg("path",{d:"M"+x1+" "+y1+" C"+x1+" "+my+" "+x2+" "+my+" "+x2+" "+y2,"class":C.topics[TI[e[0]]].parts.every(isDone)?"on":null}));});
+  };
+  requestAnimationFrame(redraw);
+}
+/* a topic's panel: its lessons, then its problems (NeetCode's roadmap opens the same kind of list) */
+function topicSheet(ti){
+  var t=C.topics[ti],probs=C.problems.filter(function(p){return p.topic===ti;}),f=topicShare(t);
+  var list=el("div",{cls:"sheet-body"},
+    el("p",{cls:"sp-meta",text:Math.round(f*100)+"% done · "+t.parts.length+" lesson"+(t.parts.length>1?"s":"")+" · "+probs.length+" problems"}),
+    el("div",{cls:"ls-h",text:"Lessons"}),el("div",{cls:"rows"},t.parts.map(lessonRow)),
+    el("div",{cls:"ls-h",text:"Problems"}),el("div",{cls:"rows"},probs.map(function(p){return problemRow(p,true,true);})));
+  overlay(t.name,list);
 }
 function menu(){
   var card=LAB.blank();card.className="card menu";document.title="pattern lab";
   var doneN=ALL.filter(isDone).length,streak=LAB.streak();
   var dueAt=ALL.map(function(p){return {p:p,n:due(p.id).length};}).filter(function(x){return x.n;}),dueN=dueAt.reduce(function(a,x){return a+x.n;},0);
   var m=el("div",{cls:"m"});card.appendChild(m);
-  m.appendChild(el("div",{cls:"hd"},el("div",{cls:"word",html:"pattern lab<i>.</i>"}),account()));
-  if(me&&acctOpen)m.appendChild(el("div",{cls:"acct"},el("span",{cls:"sdot "+(syncErr?"bad":"ok")}),
+  m.appendChild(el("div",{cls:"hd"},el("div",{cls:"word",html:"pattern lab<i>.</i>"}),
+    el("div",{cls:"hd-r"},streak?el("span",{cls:"streak",title:streak+" day streak","aria-label":streak+" day streak"},ico("flame","fill"),document.createTextNode(String(streak))):null,account())));
+  /* PC: nav on the left, roadmap in the middle, progress + Continue on the right (Duolingo web's layout). Phone: one column. */
+  var aside=el("div",{cls:"aside"}),nav=el("div",{cls:"side"}),main=el("div",{cls:"main"});m.appendChild(aside);m.appendChild(nav);m.appendChild(main);
+  if(me&&acctOpen)aside.appendChild(el("div",{cls:"acct"},el("span",{cls:"sdot "+(syncErr?"bad":"ok")}),
     el("span",{cls:"acct-t",text:(syncErr?"Sync hiccup, will retry · ":"Synced · ")+(me.email||me.name||"")}),
     el("button",{cls:"link",onclick:signOut,text:"Sign out"})));
   var doneEl=el("span",{text:"0"});
-  m.appendChild(el("h1",{},doneEl,document.createTextNode(" of "+ALL.length+" lessons done")));
+  aside.appendChild(el("h1",{},doneEl,document.createTextNode(" of "+ALL.length+" lessons done")));
   var xpN=el("span",{text:"0"});
-  m.appendChild(el("div",{cls:"sub"},xpN,document.createTextNode(" XP · "+C.problems.filter(function(p){return p.src;}).length+" problems taught across "+C.topics.length+" topics")));
+  aside.appendChild(el("div",{cls:"sub"},xpN,document.createTextNode(" XP · "+C.problems.filter(function(p){return p.src;}).length+" problems taught across "+C.topics.length+" topics")));
   if(counted){doneEl.textContent=doneN;xpN.textContent=totalXp().toLocaleString();}else{counted=true;countUp(doneEl,doneN);countUp(xpN,totalXp(),function(n){return n.toLocaleString();});}
-  m.appendChild(strip());
+  aside.appendChild(continueCard());
+  if(dueN)aside.appendChild(el("div",{cls:"tiles"},el("button",{cls:"tile butter",onclick:function(){go(dueAt[0].p.key+"/due");}},ico("clock-counter-clockwise","duotone"),el("b",{text:String(dueN)}),el("span",{text:"screen"+(dueN>1?"s":"")+" to review"}),el("u",{text:"Review "+dueAt[0].p.title.split(":")[0]}))));
+
+  var tabs=el("div",{cls:"tabs",role:"tablist"});nav.appendChild(tabs);
+  [["topics","Roadmap","tree-structure"],["problems","Problems · "+solved().length+" solved","list-checks"]].forEach(function(t){
+    tabs.appendChild(el("button",{cls:"tab"+(tab===t[0]?" on":""),role:"tab","aria-selected":tab===t[0]?"true":"false",onclick:function(){tab=t[0];menu();}},ico(t[2]),el("span",{text:t[1]})));});
 
   var inp=el("input",{type:"search",placeholder:"Search problems and lessons",value:query,"aria-label":"Search problems and lessons",autocomplete:"off"});
-  m.appendChild(el("label",{cls:"search"},ico("magnifying-glass"),inp,el("kbd",{text:"/"})));
-  var results=el("div",{cls:"rows results"}),rest=el("div");m.appendChild(results);m.appendChild(rest);
-
-  rest.appendChild(continueCard());
-  var tiles=[];
-  if(dueN)tiles.push(el("button",{cls:"tile butter",onclick:function(){go(dueAt[0].p.key+"/due");}},ico("clock-counter-clockwise","duotone"),el("b",{text:String(dueN)}),el("span",{text:"screen"+(dueN>1?"s":"")+" to review"}),el("u",{text:"Review "+dueAt[0].p.title.split(":")[0]})));
-  if(streak)tiles.push(el("div",{cls:"tile sage"},ico("flame","duotone"),el("b",{text:String(streak)}),el("span",{text:"day streak"})));
-  if(tiles.length){var tl=el("div",{cls:"tiles"});tiles.forEach(function(x){tl.appendChild(x);});rest.appendChild(tl);}
-
-  var tabs=el("div",{cls:"tabs",role:"tablist"}),body=el("div");rest.appendChild(tabs);rest.appendChild(body);
-  [["topics","Topics"],["problems","Problems · "+solved().length+" solved"]].forEach(function(t){
-    tabs.appendChild(el("button",{cls:"tab"+(tab===t[0]?" on":""),role:"tab","aria-selected":tab===t[0]?"true":"false",text:t[1],onclick:function(){tab=t[0];menu();}}));});
-  if(tab==="topics")topicsList(body);else problemsList(body);
+  main.appendChild(el("label",{cls:"search"},ico("magnifying-glass"),inp,el("kbd",{text:"/"})));
+  var results=el("div",{cls:"rows results"}),rest=el("div");main.appendChild(results);main.appendChild(rest);
+  if(tab==="topics")roadmap(rest);else problemsList(rest);
 
   function find(){
     var q=query.toLowerCase().trim();results.innerHTML="";rest.hidden=!!q;if(!q)return;
@@ -1173,14 +1274,14 @@ function lessonRow(p){
     el("span",{cls:"chip"+(isDone(p)?" ok":""),text:"Open"}));
 }
 /* jump: the whole row opens the lesson on the screen that teaches it (search results) */
-function problemRow(p,jump){
+function problemRow(p,jump,inTopic){
   var L=p.src&&BY_SRC[p.src],on=solved().indexOf(p.n)>=0,lc="https://leetcode.com/problems/"+p.slug+"/";
-  var meta=C.topics[p.topic].name+(L?" · "+(p.how==="typed"?"you type it in ":"taught in ")+(L.key.replace("/","").toUpperCase()):" · practice on your own");
+  var meta=(inTopic?"":C.topics[p.topic].name+" · ")+(L?(p.how==="typed"?"you type it in ":"taught in ")+L.key.replace("/","").toUpperCase():"practice on your own");
   var tick=el("span",{cls:"tick"+(on?" on":""),role:"checkbox",tabindex:"0","aria-checked":on?"true":"false","aria-label":(on?"Unmark ":"Mark ")+p.t+" solved",
     onclick:function(e){e.stopPropagation();toggle();},onkeydown:function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();e.stopPropagation();toggle();}}},ico("check","bold"));
   function toggle(){var s=solved(),i=s.indexOf(p.n);if(i<0)s.push(p.n);else s.splice(i,1);ST("solved",s);var now=i<0;
     tick.classList.toggle("on",now);tick.setAttribute("aria-checked",now?"true":"false");row.classList.toggle("solved",now);
-    var tb=document.querySelectorAll(".m .tab")[1];if(tb)tb.textContent="Problems · "+s.length+" solved";}
+    var tb=document.querySelectorAll(".m .tab span")[1];if(tb)tb.textContent="Problems · "+s.length+" solved";}
   var open=function(){if(L)go(L.key+(p.at?"/s/"+p.at:""));else window.open(lc,"_blank","noopener");};
   var row=el("div",{cls:"row"+(on?" solved":"")+(jump?" go":""),role:jump?"link":null,tabindex:jump?"0":null,onclick:jump?open:null,
     onkeydown:jump?function(e){if(e.key==="Enter"&&e.target===row)open();}:null},tick,el("span",{cls:"n",text:String(p.n)}),
@@ -1189,18 +1290,6 @@ function problemRow(p,jump){
     L&&jump?el("span",{cls:"chip",text:"Jump in"}):null,
     el("a",{cls:"ico",href:lc,target:"_blank",rel:"noopener","aria-label":"Open "+p.t+" on LeetCode",onclick:function(e){e.stopPropagation();}},ico("arrow-up-right")));
   return row;
-}
-function topicsList(body){
-  var rows=el("div",{cls:"rows"});body.appendChild(rows);
-  C.topics.forEach(function(t,ti){
-    var all=t.parts.every(isDone),mins=t.parts.reduce(function(a,p){return a+p.min;},0);
-    var f=t.parts.reduce(function(a,p){return a+share(p)*p.screens;},0)/t.parts.reduce(function(a,p){return a+p.screens;},0);
-    var chips=el("div",{cls:"chips"});
-    t.parts.forEach(function(p){chips.appendChild(el("button",{cls:"chip"+(isDone(p)?" ok":""),title:p.title,"aria-label":"Open "+p.title,text:p.part||(isDone(p)?"Done":"Open"),onclick:function(){go(p.key);}}));});
-    rows.appendChild(el("div",{cls:"row"},el("span",{cls:"n",text:String(ti+1)}),
-      el("div",{cls:"t"},el("div",{text:t.name}),el("small",{text:(t.parts.length>1?t.parts.length+" parts · ":"")+mins+" min"+(f&&!all?" · "+Math.round(f*100)+"%":"")}),f&&!all?bar(f):null),
-      all?el("span",{cls:"dot",title:"Done"}):null,chips));});
-  stagger(rows);
 }
 function problemsList(body){
   var rows=el("div",{cls:"rows"});body.appendChild(rows);
