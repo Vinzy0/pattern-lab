@@ -140,8 +140,54 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;backgroun
 .shake{animation:shake .32s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
+/* ---------- moving around: arrows, jump sheet, resume pill, lesson start (Pastel Blocks, see ../DESIGN.md) ---------- */
+.nav,.count{background:none;border:0;color:var(--dim);font-weight:800;border-radius:10px;flex:none;transition:background .12s,color .12s,transform .12s cubic-bezier(.3,1.6,.5,1)}
+.nav{font-size:18px;width:34px;height:34px}
+.count{font-size:13px;padding:7px 4px;min-width:46px;font-variant-numeric:tabular-nums}
+.nav:hover:not(:disabled),.count:hover{background:var(--panel);color:var(--ink)}
+.nav:disabled{opacity:.3;cursor:default}
+button.prog{border:0;padding:0;transition:height .12s}
+button.prog:hover{height:14px}
+.resume{border:0;border-radius:999px;background:#EEDC9A;color:#1A1A1A;font-weight:800;font-size:13px;padding:6px 12px;margin:0 0 12px;display:block}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:flex-start;padding:62px 12px 12px;animation:fade .15s ease}
+.sheet-in{width:100%;max-width:520px;max-height:calc(100vh - 80px);overflow:auto;background:#17171A;border-radius:18px;padding:0 8px 10px;animation:rise .2s cubic-bezier(.2,.8,.2,1)}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#17171A;padding:12px 6px 4px;z-index:1}
+.sheet-hd b{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:16px}
+.slist .sh{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:12px;color:#8A8A8A;margin:14px 6px 6px}
+.srow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:#ECEBE8;border-radius:12px;padding:10px 12px;font-family:"M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif;font-size:14px;font-weight:400;transition:background .12s,transform .12s cubic-bezier(.3,1.6,.5,1)}
+.srow:hover,.srow.on{background:#222226}
+.srow .sn{color:#8A8A8A;font-size:12px;min-width:18px;font-variant-numeric:tabular-nums}
+.srow .st{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdot{width:8px;height:8px;border-radius:99px;flex:none;background:#2C2C31}
+.sdot.ok{background:#8FBF88}.sdot.warn{background:#D9BE55}.sdot.skip{background:none;box-shadow:inset 0 0 0 1.5px #6A6A70}
+.card.start{border:0;box-shadow:none;background:#0D0D0F;align-items:stretch;padding:8px 0 80px}
+html:has(.card.start),body:has(.card.start),body:has(.card.start) .top{background:#0D0D0F}
+.ls{width:100%;max-width:560px;margin:0 auto;color:#ECEBE8;font-family:"M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif;font-size:14px;font-weight:400;animation:rise .26s cubic-bezier(.2,.8,.2,1)}
+.ls h1,.ls-kick,.ls-go,.ls-alt,.ls-h,.ls-back{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500}
+.ls-back{border:0;background:none;color:#8A8A8A;font-size:13px;padding:4px 0;margin-bottom:22px;transition:color .12s}
+.ls-back:hover{color:#ECEBE8}
+.ls-kick{color:#8A8A8A;font-size:14px}
+.ls h1{font-size:34px;letter-spacing:-.02em;line-height:1.1;margin:4px 0 8px}
+.ls-meta{color:#8A8A8A;font-variant-numeric:tabular-nums}
+.ls-goal{color:#D6D5D2;max-width:480px;margin:16px 0 0;line-height:1.6}
+.ls-go{display:block;width:100%;border:0;border-radius:12px;background:#ECEBE8;color:#0D0D0F;font-size:15px;padding:14px;margin-top:22px;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.ls-alts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 30px}
+.ls-alt{border:0;border-radius:999px;background:#17171A;color:#ECEBE8;font-size:13px;padding:8px 14px;transition:background .12s,transform .12s cubic-bezier(.3,1.6,.5,1)}
+.ls-alt:hover{background:#222226}
+.ls-alt.due{background:#EEDC9A;color:#1A1A1A}
+.ls-h{color:#8A8A8A;font-size:13px;margin:0 2px}
+.ls .slist .sh{margin:16px 2px 6px}
+.ls .srow{background:#17171A;margin-bottom:6px;border-radius:14px}
+.ls .srow:hover{background:#222226}
+.ls button:active,.sheet button:active,.resume:active,.nav:active:not(:disabled),.count:active{transform:scale(.96)}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-in,.ls{animation:none}.ls button:active,.sheet button:active{transform:none}}
+
 @media (max-width:640px){
   .top{padding:10px 12px 8px;gap:10px}
+  .count,.stats .combo,.stats span:last-child{display:none}
+  .top{gap:6px}
+  .card.start{padding:4px 6px 80px}
   .frame{padding:0 8px}
   .card{border:0;padding:12px 4px 200px;min-height:auto}
   .guide .bubble{font-size:15px}
@@ -158,8 +204,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;backgroun
 <style>
 /* ---------- one-app menu (Pastel Blocks, see ../DESIGN.md) ---------- */
 .card.menu{border:0;box-shadow:none;background:#0D0D0F;padding:6px 0 80px;align-items:stretch;min-height:calc(100vh - 50px)}
-body:has(.card.menu),body:has(.card.menu) .top{background:#0D0D0F}
-.m .tiles>:only-child{grid-column:1/-1}
+html:has(.card.menu),body:has(.card.menu),body:has(.card.menu) .top{background:#0D0D0F}
 .m{--surface:#17171A;--hover:#222226;--text:#ECEBE8;--muted:#8A8A8A;--faint:#55555A;--sage:#C3DDBF;--butter:#EEDC9A;--sage-chip:#8FBF88;
   width:100%;max-width:560px;margin:0 auto;color:var(--text);font-family:"M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif;font-size:14px}
 .m h1,.m .word,.m .tile b,.m .btn1,.m .chip,.m .tab{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500}
@@ -202,12 +247,55 @@ body:has(.card.menu),body:has(.card.menu) .top{background:#0D0D0F}
 .m .tick.on{background:var(--sage-chip);color:#1A1A1A;animation:m-pop .26s cubic-bezier(.3,1.6,.5,1)}
 .m .row.solved .t div{color:var(--muted)}
 .m .hint{color:var(--muted);font-size:12px;margin:10px 2px 0}
+/* header, account, lesson strip, continue card, search results */
+.m .tiles>:last-child:nth-child(odd){grid-column:1/-1}
+.m .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.m .hd .word{margin:0}
+.m .acct-in{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--surface);color:var(--text);font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:13px;padding:7px 13px;transition:background .12s,transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .acct-in:hover{background:var(--hover)}
+.m .avatar{width:32px;height:32px;flex:none;border-radius:99px;border:0;padding:0;overflow:hidden;background:var(--surface);color:var(--text);font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:14px;box-shadow:0 0 0 2px #0D0D0F,0 0 0 3.5px var(--sage-chip);transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .avatar.err{box-shadow:0 0 0 2px #0D0D0F,0 0 0 3.5px #E06A5A}
+.m .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.m .acct{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:10px 14px;margin:-6px 0 18px;animation:m-in .2s cubic-bezier(.2,.8,.2,1) both}
+.m .acct-t{flex:1;min-width:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .sdot.bad{background:#E06A5A}
+.m .link{border:0;background:none;color:var(--text);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:2px}
+.m .bar{display:block;height:4px;border-radius:99px;background:var(--hover);overflow:hidden;margin-top:7px}
+.m .bar i{display:block;height:100%;background:var(--sage-chip);border-radius:99px;animation:m-grow .7s cubic-bezier(.2,.8,.2,1) both}
+.m .strip{display:flex;gap:7px;margin:0 0 16px}
+.m .strip-g{display:flex;gap:2px;min-width:0}
+.m .seg{flex:1;min-width:0;border:0;background:none;padding:9px 0;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .seg .bar{height:8px;border-radius:3px;margin:0;transition:background .12s}
+.m .seg:hover .bar{background:#2C2C31}
+.m .seg.full .bar i{background:var(--sage)}
+.m .search kbd{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-size:11px;color:var(--muted);background:var(--hover);border-radius:6px;padding:2px 7px}
+.m .cont{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;background:var(--text);color:#0D0D0F;text-align:left;padding:16px 16px 16px 18px;margin:0 0 8px;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.m .cont-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.m .cont small{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:12px;color:#55555A}
+.m .cont b{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.15;margin:2px 0 3px}
+.m .cont-m{font-size:13px;color:#55555A}
+.m .cont .bar{background:#D3D2CE;height:5px;margin-top:10px}
+.m .cont-go{width:44px;height:44px;flex:none;border-radius:99px;background:#0D0D0F;color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.m .cont:hover .cont-go{transform:translateX(3px)}
+.m .tile.peach{background:#F2CDB2;cursor:pointer;flex-direction:row;align-items:center;gap:12px;padding:12px 16px}
+.m .tile.peach:hover{transform:translateY(-1px)}
+.m .tile .pt{display:flex;flex-direction:column;gap:1px}
+.m .row .n{min-width:30px}
+.m .results{margin-bottom:8px}
+.m .results:empty{display:none}
+.m button.row{width:100%;border:0;color:var(--text);text-align:left;font:inherit}
+.m .row.go{cursor:pointer}
+.m .row .n i{font-size:16px;color:var(--muted)}
+.m .row .t .bar{max-width:200px}
+.m .tick{cursor:pointer}
+.m :focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@keyframes m-grow{from{width:0}}
 .m-load{font-family:Rubik,ui-rounded,system-ui,sans-serif;font-weight:500;font-size:22px;color:#ECEBE8;text-align:center;margin-top:30vh}
 .m-load i{animation:m-breathe 2.4s ease-in-out infinite}
 @keyframes m-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes m-pop{50%{transform:scale(1.1)}}
 @keyframes m-breathe{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.m .row,.m .tick.on,.m-load i{animation:none}.m button:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.m .row,.m .tick.on,.m-load i,.m .bar i,.m .acct{animation:none}.m button:active{transform:none}}
 </style>
 
 </head>
@@ -371,7 +459,7 @@ LAB.speakify=speakify;LAB.lineFor=function(sc){return (sc.say?sc.say+" ":"")+(sc
 LAB.kit={el:el,svg:svg,esc:esc,md:md,shuffle:shuffle,wait:wait,tween:tween,lerp:lerp,tiles:tiles,code:code,drag:drag,meter:meter,hint:hint,confetti:confetti,beep:beep};
 
 /* ---------- storage (optional) ---------- */
-function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("lab2:"+k));localStorage.setItem("lab2:"+k,JSON.stringify(v));}catch(e){return null;}}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("lab2:"+k));localStorage.setItem("lab2:"+k,JSON.stringify(v));if(LAB.synced)LAB.synced(k,v);}catch(e){return null;}}
 function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function bumpStreak(){var s=store("streak")||{n:0,last:null},t=dayKey();if(s.last===t)return s.n;var y=new Date();y.setDate(y.getDate()-1);s.n=s.last===dayKey(y)?s.n+1:1;s.last=t;store("streak",s);return s.n;}
 function streakNow(){var s=store("streak");if(!s)return 0;var y=new Date();y.setDate(y.getDate()-1);return (s.last===dayKey()||s.last===dayKey(y))?s.n:0;}
@@ -379,20 +467,28 @@ function streakNow(){var s=store("streak");if(!s)return 0;var y=new Date();y.set
 /* ---------- state ---------- */
 var L=null, S=null;
 var $top=document.getElementById("top"),$card=document.getElementById("card"),$guide=document.getElementById("guide"),$bubble=document.getElementById("bubble"),$pip=document.getElementById("pip"),$foot=document.getElementById("foot"),$footin=document.getElementById("footin");
-function fresh(mode,queue){return {mode:mode,queue:queue,i:0,xp:0,combo:0,best:0,firstTry:0,graded:0,mistakes:[],attempt:0,ctrl:null,status:"play",log:[]};}
+function fresh(mode,queue){return {mode:mode,queue:queue,i:0,xp:0,combo:0,best:0,firstTry:0,graded:0,mistakes:[],attempt:0,ctrl:null,status:"play",log:[],far:0,did:{}};}
+/* per-lesson position: r = latest result per screen (first|retry|idk|skip|seen), i/far = where a full run stands, for resume */
+function pos(){return store("pos:"+L.id)||{r:{}};}
+function mark(sc,res){if(LAB.fast)return; /* the self-test plays every screen: keep that out of real progress */var p=pos();p.r[sc.id]=res;store("pos:"+L.id,p);if(res!=="seen"&&LAB.answered)LAB.answered(L.id,sc.id,res);}
+function savePos(){if(S.mode!=="full"||LAB.fast)return;var p=pos();p.i=S.i;p.far=S.far;p.t=Date.now();store("pos:"+L.id,p);}
 
 /* ---------- chrome ---------- */
 function drawTop(){
   $top.innerHTML="";
   var pct=S&&S.queue.length?Math.round(S.i/S.queue.length*100):0;
   $top.appendChild(el("button",{cls:"x",title:"Exit","aria-label":"Exit",text:"✕",onclick:function(){if(!S&&window.APP)APP.menu();else home();}}));
-  $top.appendChild(el("div",{cls:"prog"},el("i",{style:{width:pct+"%"}})));
+  var nav=S&&S.i<S.queue.length,ahead=nav&&!skips();
+  if(nav)$top.appendChild(el("button",{cls:"nav",title:"Previous screen","aria-label":"Previous screen",text:"←",disabled:S.i===0,onclick:navBack}));
+  $top.appendChild(el(nav?"button":"div",{cls:"prog",title:nav?"Jump to a screen":null,"aria-label":nav?"Jump to a screen":null,onclick:nav?sheet:null},el("i",{style:{width:pct+"%"}})));
+  if(nav){$top.appendChild(el("button",{cls:"count",title:"Jump to a screen","aria-label":"Screen "+(S.i+1)+" of "+S.queue.length+", jump to a screen",text:(S.i+1)+"/"+S.queue.length,onclick:sheet}));
+    $top.appendChild(el("button",{cls:"nav",title:ahead?"Next screen":"Skip this screen","aria-label":ahead?"Next screen":"Skip this screen",text:"→",onclick:navFwd}));}
   var st=streakNow();
   $top.appendChild(el("div",{cls:"stats"},
     el("span",{cls:"combo"+(S&&S.combo>=2?" on":""),title:"Combo",text:"⚡"+(S?S.combo:0)}),
     el("span",{cls:"xp"+(S&&S.xp?" on":""),title:"XP",text:"✦ "+(S?S.xp:0)}),
     el("span",{cls:st?"on":"",title:"Day streak",text:"🔥"+st})));
-  if(hasVoice())$top.appendChild(el("button",{cls:"snd",title:"Voiceover","aria-label":"Toggle voiceover",style:{opacity:voiceOn?1:.4},text:"🗣",onclick:function(){voiceOn=!voiceOn;this.style.opacity=voiceOn?1:.4;try{localStorage.setItem("lab2:voice",voiceOn?"1":"0");}catch(e){}if(!voiceOn)hush();}}));
+  if(hasVoice())$top.appendChild(el("button",{cls:"snd",title:"Voiceover","aria-label":"Toggle voiceover",style:{opacity:voiceOn?1:.4},text:"🗣",onclick:function(){voiceOn=!voiceOn;this.style.opacity=voiceOn?1:.4;try{localStorage.setItem("lab2:voice",voiceOn?"1":"0");if(LAB.synced)LAB.synced("voice",voiceOn?1:0);}catch(e){}if(!voiceOn)hush();}}));
   $top.appendChild(el("button",{cls:"snd",title:"Sound","aria-label":"Toggle sound",text:muted?"🔇":"🔊",onclick:function(){muted=!muted;this.textContent=muted?"🔇":"🔊";if(muted)hush();}}));
 }
 function say(text,kind){
@@ -421,8 +517,9 @@ var PHASE={hook:"Warm-up",explore:"Explore",name:"Name it",practice:"Practice",m
 var mountSeq=0;
 function mount(){
   var sc=S.queue[S.i],tok=++mountSeq;function live(){return tok===mountSeq;} /* calls from a screen that is no longer shown are ignored */S.attempt=0;S.status="play";S.revealed=false;
-  drawTop();$card.innerHTML="";
+  drawTop();$card.innerHTML="";$card.className="card";
   var col=el("div",{cls:"col"});
+  if(S.far>S.i)col.appendChild(el("button",{cls:"resume",onclick:function(){navTo(S.far);}},"↩ Back to where I was · screen "+(S.far+1)));
   col.appendChild(el("div",{cls:"phase "+sc.phase,text:PHASE[sc.phase]||sc.phase}));
   col.appendChild($guide);
   var stage=el("div",{cls:"stage"+(sc.pad===false?"":" pad"),id:"stage"});
@@ -444,7 +541,7 @@ function mount(){
   var buttons=[];
   if(kind!=="explore"&&kind!=="info")buttons.push({label:"I don't know",cls:"ghost",act:"idk",fn:function(){idk(sc);}});
   if(kind==="check")buttons.push({label:"Check",act:"main",primary:true,disabled:true,fn:function(){check(sc);}});
-  if(kind==="explore"||kind==="info")buttons.push({label:"Continue",act:"main",primary:true,disabled:kind==="explore",fn:function(){S.graded+=0;next();}});
+  if(kind==="explore"||kind==="info")buttons.push({label:"Continue",act:"main",primary:true,disabled:kind==="explore",fn:function(){S.did[sc.id]=1;mark(sc,"seen");next();}});
   S.ready=kind==="info";
   foot("",null,buttons);
   try{S.ctrl=sc.mount(stage,api)||{};
@@ -469,8 +566,9 @@ function resolve(sc,ok,why){
   if(S.status==="done")return;
   if(ok){
     S.status="done";
-    var first=S.attempt===0&&!S.revealed;
-    if(!S.revealed){var gain=first?10:5;S.combo=first?S.combo+1:0;if(S.combo>S.best)S.best=S.combo;if(S.combo>=3){gain+=5;toast("⚡ Combo x"+S.combo);}S.xp+=gain;S.graded++;if(first)S.firstTry++;}
+    var first=S.attempt===0&&!S.revealed,replay=S.did[sc.id];S.did[sc.id]=1;
+    mark(sc,S.revealed?"idk":S.attempt?"retry":"first");
+    if(!S.revealed&&!replay){ /* going back to a screen replays it for practice: no XP or combo the second time */var gain=first?10:5;S.combo=first?S.combo+1:0;if(S.combo>S.best)S.best=S.combo;if(S.combo>=3){gain+=5;toast("⚡ Combo x"+S.combo);}S.xp+=gain;S.graded++;if(first)S.firstTry++;}
     beep("good");lock();drawTop();$card.classList.remove("bad");$card.classList.add("good");
     say(sc.explain||"That's it!","good");
     if(first&&(sc.phase==="boss"||S.combo>=5))confetti(30);
@@ -493,9 +591,44 @@ function idk(sc){
   if(S.status==="done"||S.status==="busy")return;S.status="busy";
   S.revealed=true;S.combo=0;if(S.mistakes.indexOf(sc.id)<0)S.mistakes.push(sc.id);drawTop();
   unlock();var tok=mountSeq;
-  Promise.resolve(S.ctrl.reveal?S.ctrl.reveal():(S.ctrl.solve?S.ctrl.solve():null)).then(function(){if(tok!==mountSeq)return;S.status="play";resolve(sc,true);});
+  Promise.resolve(S.ctrl.reveal?S.ctrl.reveal():(S.ctrl.solve?S.ctrl.solve():null)).then(function(){if(tok!==mountSeq||S.status==="done")return; /* the reveal may have finished the screen itself */S.status="play";resolve(sc,true);});
 }
-function next(){S.i++;if(S.i>=S.queue.length)finish();else mount();}
+function next(){navTo(S.i+1);}
+/* moving around: back, forward, skip and jump all land in navTo. A revisited screen starts fresh. */
+function navTo(j){
+  if(j<0||!S)return;closeSheet();
+  if(j>=S.queue.length){S.i=S.queue.length;finish();return;}
+  S.i=j;S.far=Math.max(S.far,j);S.queue[j]._state={};savePos();mount();
+}
+function navBack(){navTo(S.i-1);}
+function skips(){return S.i>=S.far&&S.status!=="done"&&!S.did[S.queue[S.i].id];} /* → on a new, unanswered screen = skip */
+function navFwd(){if(skips()){var sc=S.queue[S.i];S.combo=0;S.did[sc.id]=1;mark(sc,"skip");}navTo(S.i+1);}
+var DOT={first:"ok",retry:"warn",idk:"warn",skip:"skip",seen:"ok"};
+function snip(sc){return String(sc.prompt||sc.say||sc.id).replace(/\*\*|`/g,"");}
+/* the screen list, grouped by section: used by the jump sheet and the lesson's start screen */
+function screenList(queue,cur,pick){
+  var r=pos().r,box=el("div",{cls:"slist"}),last=null;
+  queue.forEach(function(sc,j){
+    if(sc.phase!==last){last=sc.phase;box.appendChild(el("div",{cls:"sh",text:PHASE[sc.phase]||sc.phase||"Screens"}));}
+    var st=r[sc.id];
+    box.appendChild(el("button",{cls:"srow"+(j===cur?" on":""),"aria-current":j===cur?"step":null,onclick:function(){pick(j);}},
+      el("span",{cls:"sdot "+(DOT[st]||""),title:st?{first:"Right first try",retry:"Got it after a retry",idk:"Used I don't know",skip:"Skipped",seen:"Seen"}[st]:"Not answered yet"}),
+      el("span",{cls:"sn",text:String(j+1)}),el("span",{cls:"st",text:snip(sc)})));
+  });
+  return box;
+}
+var $sheet=null;
+function closeSheet(){if($sheet){$sheet.remove();$sheet=null;}}
+function sheet(){
+  if($sheet)return closeSheet();
+  $sheet=el("div",{cls:"sheet",onclick:function(e){if(e.target===$sheet)closeSheet();}},
+    el("div",{cls:"sheet-in",role:"dialog","aria-label":"Jump to a screen"},
+      el("div",{cls:"sheet-hd"},el("b",{text:"Jump to a screen"}),el("button",{cls:"x","aria-label":"Close",text:"✕",onclick:closeSheet})),
+      screenList(S.queue,S.i,navTo)));
+  document.body.appendChild($sheet);
+  var on=$sheet.querySelector(".srow.on");if(on){on.scrollIntoView({block:"center"});on.focus();}
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
 
 /* ---------- screens ---------- */
 function queueFor(mode){
@@ -508,24 +641,33 @@ function queueFor(mode){
   return all;
 }
 function start(mode){S=fresh(mode,queueFor(mode));if(!S.queue.length){home();return;}mount();}
-function home(){mountSeq++;
-  S=null;drawTop();say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";
+/* a full run starting at screen j; keep = carry the saved "furthest screen" so "Back to where I was" still works */
+function startAt(j,keep){S=fresh("full",queueFor("full"));var p=pos();if(keep&&p.i!=null)S.far=p.far||0;navTo(j);}
+function home(){mountSeq++;closeSheet();
+  S=null;drawTop();say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";$card.className="card start";if(window.APP)$top.innerHTML=""; /* "← All topics" covers exit; no empty progress bar */
   var counts={};L.scenes.forEach(function(s){counts[s.phase]=(counts[s.phase]||0)+1;});
-  var hist=store("history:"+L.id)||[],mist=store("mistakes:"+L.id)||[];
-  $card.appendChild(el("div",{cls:"home"},
-    el("div",{cls:"big-emoji",text:L.emoji||"🧠"}),
-    el("h1",{text:L.title}),
-    el("div",{cls:"meta",text:(L.minutes||10)+" min · "+L.scenes.length+" screens"+(hist.length?" · played "+hist.length+"x":"")}),
-    L.goal?el("p",{cls:"goal",html:md(L.goal)}):null,
-    el("div",{cls:"stack"},
-      el("button",{cls:"btn go",text:"Start",onclick:function(){start("full");}}),
-      el("button",{cls:"btn",text:"Cram mode",title:"Skip warm-up and exploring",onclick:function(){start("cram");}}),
-      counts.boss?el("button",{cls:"btn ghost",text:"Boss only",onclick:function(){start("boss");}}):null,
-      window.APP&&APP.due(L.id).length?el("button",{cls:"btn ghost",text:"Review due ("+APP.due(L.id).length+")",onclick:function(){start("due");}}):null,
-      mist.length?el("button",{cls:"btn ghost",text:"Redo my misses ("+mist.length+")",onclick:function(){start("review");}}):null,
-      window.APP?el("button",{cls:"btn ghost",text:"All topics",onclick:function(){APP.menu();}}):null)));
+  var hist=store("history:"+L.id)||[],mist=store("mistakes:"+L.id)||[],due=window.APP?APP.due(L.id).length:0;
+  var p=pos(),n=L.scenes.length,resume=p.i!=null&&p.i>0&&p.i<n,t=L.title.split(": ");
+  var answered=L.scenes.filter(function(s){return p.r[s.id]&&p.r[s.id]!=="skip";}).length;
+  function alt(label,fn,cls,title){return el("button",{cls:"ls-alt"+(cls?" "+cls:""),title:title||null,onclick:fn,text:label});}
+  $card.appendChild(el("div",{cls:"ls"},
+    window.APP?el("button",{cls:"ls-back",onclick:function(){APP.menu();}},"← All topics"):null,
+    t.length>1?el("div",{cls:"ls-kick",text:t[0]}):null,
+    el("h1",{text:t.length>1?t.slice(1).join(": "):L.title}),
+    el("div",{cls:"ls-meta",text:(L.minutes||10)+" min · "+n+" screens"+(answered?" · "+answered+" answered":"")+(hist.length?" · played "+hist.length+"×":"")}),
+    L.goal?el("p",{cls:"ls-goal",html:md(L.goal)}):null,
+    el("button",{cls:"ls-go",onclick:function(){if(resume)startAt(p.i,true);else startAt(0);}},resume?"Resume · screen "+(p.i+1)+" of "+n:hist.length?"Play again":"Start"),
+    el("div",{cls:"ls-alts"},
+      due?alt("Review "+due+" due",function(){start("due");},"due"):null,
+      resume?alt("Start over",function(){startAt(0);}):null,
+      alt("Cram",function(){start("cram");},"","Skip the warm-up and exploring"),
+      counts.boss?alt("Boss only",function(){start("boss");}):null,
+      mist.length?alt("Redo "+mist.length+" miss"+(mist.length>1?"es":""),function(){start("review");}):null),
+    el("div",{cls:"ls-h"},"Or jump straight to a screen"),
+    screenList(L.scenes,resume?p.i:-1,function(j){startAt(j,true);})));
 }
 function finish(){mountSeq++;
+  if(S.mode==="full"&&!LAB.fast){var p=pos();delete p.i;delete p.far;store("pos:"+L.id,p);} /* done: no resume prompt */
   var acc=S.graded?Math.round(S.firstTry/S.graded*100):100,streak=bumpStreak();
   var hist=store("history:"+L.id)||[];hist.push({d:dayKey(),xp:S.xp,acc:acc,mode:S.mode});store("history:"+L.id,hist.slice(-30));
   store("mistakes:"+L.id,S.mistakes.slice());if(window.APP)APP.finished(L.id,S);
@@ -627,9 +769,11 @@ LAB.selftest=async function(){
 /* ---------- boot ---------- */
 LAB.start=function(m){start(m);};LAB.goto=function(i){if(!S)S=fresh("full",queueFor("full"));S.i=i;mount();};
 LAB.state=function(){return S;};
+LAB.resume=function(){var p=pos();if(p.i!=null&&p.i<L.scenes.length)startAt(p.i,true);};
+LAB.jump=function(id){var j=L.scenes.map(function(s){return s.id;}).indexOf(id);if(j>=0)startAt(j,true);};
 /* one-app hooks (app.html): open a loaded lesson, or clear the frame for the menu */
 LAB.open=function(lesson){L=lesson;document.title=L.title;$card.className="card";home();};
-LAB.blank=function(){mountSeq++;hush();S=null;L=null;say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";$top.innerHTML="";return $card;};
+LAB.blank=function(){mountSeq++;hush();closeSheet();S=null;L=null;say(null);document.body.appendChild($guide);$foot.classList.add("hidden");$card.innerHTML="";$top.innerHTML="";return $card;};
 LAB.store=store;LAB.streak=streakNow;
 window.addEventListener("DOMContentLoaded",function(){
   if(window.APP){APP.boot();return;}
@@ -644,7 +788,7 @@ window.addEventListener("DOMContentLoaded",function(){
 
 </script>
 <script>
-window.CATALOG={"topics":[{"name":"Arrays & Hashing","parts":[{"src":"hash-a","id":"nc-hash-a","title":"Arrays & Hashing A: The Clipboard","min":12,"key":"1/a","screens":12,"part":"A"},{"src":"hash-b","id":"nc-hash-b","title":"Arrays & Hashing B: Count, Bucket, Prefix","min":12,"key":"1/b","screens":12,"part":"B"}]},{"name":"Two Pointers","parts":[{"src":"two-pointers","id":"two-pointers","title":"Two Pointers","min":12,"key":"2","screens":15,"part":""}]},{"name":"Sliding Window","parts":[{"src":"window","id":"nc-window","title":"Sliding Window: Grow Right, Shrink Left","min":12,"key":"3","screens":11,"part":""}]},{"name":"Stack","parts":[{"src":"stack-a","id":"nc-stack-a","title":"Stack A: Only the Top Plate","min":11,"key":"4/a","screens":10,"part":"A"},{"src":"stack-b","id":"nc-stack-b","title":"Stack B: The Monotonic Stack","min":12,"key":"4/b","screens":12,"part":"B"}]},{"name":"Binary Search","parts":[{"src":"bsearch-a","id":"nc-bsearch-a","title":"Binary Search A: Halve What's Left","min":11,"key":"5/a","screens":10,"part":"A"},{"src":"bsearch-b","id":"nc-bsearch-b","title":"Binary Search B: Search the Answer","min":12,"key":"5/b","screens":11,"part":"B"}]},{"name":"Linked List","parts":[{"src":"linked-a","id":"linked-list-a","title":"Linked List A: Rewire the Pointers","min":12,"key":"6/a","screens":12,"part":"A"},{"src":"linked-b","id":"linked-list-b","title":"Linked List B: Fast and Slow Pointers","min":11,"key":"6/b","screens":11,"part":"B"}]},{"name":"Trees","parts":[{"src":"trees-a","id":"trees-a","title":"Trees A: Recursion (DFS)","min":12,"key":"7/a","screens":13,"part":"A"},{"src":"trees-b","id":"trees-b","title":"Trees B: Levels (BFS)","min":10,"key":"7/b","screens":10,"part":"B"},{"src":"trees-c","id":"trees-c","title":"Trees C: BST Rules","min":11,"key":"7/c","screens":11,"part":"C"}]},{"name":"Heap / Priority Queue","parts":[{"src":"heap","id":"heap","title":"Heap / Priority Queue","min":12,"key":"8","screens":13,"part":""}]},{"name":"Backtracking","parts":[{"src":"backtracking","id":"backtracking","title":"Backtracking","min":12,"key":"9","screens":12,"part":""}]},{"name":"Tries","parts":[{"src":"tries","id":"tries","title":"Tries","min":10,"key":"10","screens":10,"part":""}]},{"name":"Graphs","parts":[{"src":"graphs-a","id":"graphs-a","title":"Graphs A: Grids","min":12,"key":"11/a","screens":12,"part":"A"},{"src":"graphs-b","id":"graphs-b","title":"Graphs B: Prerequisites","min":12,"key":"11/b","screens":11,"part":"B"},{"src":"graphs-c","id":"graphs-c","title":"Graphs C: Union-Find","min":10,"key":"11/c","screens":10,"part":"C"}]},{"name":"Advanced Graphs","parts":[{"src":"graphs-adv","id":"graphs-adv","title":"Advanced Graphs","min":12,"key":"12","screens":10,"part":""}]},{"name":"1-D Dynamic Programming","parts":[{"src":"dp-a","id":"dp-a","title":"1-D DP A: Remember Sub-answers","min":12,"key":"13/a","screens":13,"part":"A"},{"src":"dp-b","id":"dp-b","title":"1-D DP B: Strings and Sequences","min":12,"key":"13/b","screens":11,"part":"B"}]},{"name":"2-D Dynamic Programming","parts":[{"src":"dp-2d","id":"dp-2d","title":"2-D DP: Fill the Grid","min":12,"key":"14","screens":11,"part":""}]},{"name":"Greedy","parts":[{"src":"greedy","id":"greedy","title":"Greedy: Best Move Now","min":12,"key":"15","screens":12,"part":""}]},{"name":"Intervals","parts":[{"src":"intervals","id":"intervals","title":"Intervals: The Booking Calendar","min":10,"key":"16","screens":10,"part":""}]},{"name":"Math & Geometry","parts":[{"src":"math-geo","id":"math-geometry","title":"Math & Geometry: The Pixel Editor","min":12,"key":"17","screens":12,"part":""}]},{"name":"Bit Manipulation","parts":[{"src":"bits","id":"bit-manipulation","title":"Bit Manipulation: The Switch Panel","min":10,"key":"18","screens":11,"part":""}]}],"problems":[{"n":217,"t":"Contains Duplicate","topic":0,"slug":"contains-duplicate","how":"typed","src":"hash-a"},{"n":242,"t":"Valid Anagram","topic":0,"slug":"valid-anagram","how":"taught","src":"hash-a"},{"n":1,"t":"Two Sum","topic":0,"slug":"two-sum","how":"typed","src":"hash-a"},{"n":49,"t":"Group Anagrams","topic":0,"slug":"group-anagrams","how":"taught","src":"hash-a"},{"n":347,"t":"Top K Frequent Elements","topic":0,"slug":"top-k-frequent-elements","how":"taught","src":"hash-b"},{"n":238,"t":"Product of Array Except Self","topic":0,"slug":"product-of-array-except-self","how":"typed","src":"hash-b"},{"n":36,"t":"Valid Sudoku","topic":0,"slug":"valid-sudoku","how":"taught","src":"hash-b"},{"n":271,"t":"Encode and Decode Strings","topic":0,"slug":"encode-and-decode-strings","how":"taught","src":"hash-b"},{"n":128,"t":"Longest Consecutive Sequence","topic":0,"slug":"longest-consecutive-sequence","how":"typed","src":"hash-b"},{"n":125,"t":"Valid Palindrome","topic":1,"slug":"valid-palindrome","how":"typed","src":"two-pointers"},{"n":167,"t":"Two Sum II - Input Array Is Sorted","topic":1,"slug":"two-sum-ii-input-array-is-sorted","how":"typed","src":"two-pointers"},{"n":15,"t":"3Sum","topic":1,"slug":"3sum","how":"taught","src":"two-pointers"},{"n":11,"t":"Container With Most Water","topic":1,"slug":"container-with-most-water","how":"taught","src":"two-pointers"},{"n":42,"t":"Trapping Rain Water","topic":1,"slug":"trapping-rain-water","how":"taught","src":"two-pointers"},{"n":121,"t":"Best Time to Buy and Sell Stock","topic":2,"slug":"best-time-to-buy-and-sell-stock","how":"typed","src":"window"},{"n":3,"t":"Longest Substring Without Repeating Characters","topic":2,"slug":"longest-substring-without-repeating-characters","how":"typed","src":"window"},{"n":424,"t":"Longest Repeating Character Replacement","topic":2,"slug":"longest-repeating-character-replacement","how":"","src":""},{"n":567,"t":"Permutation in String","topic":2,"slug":"permutation-in-string","how":"taught","src":"window"},{"n":76,"t":"Minimum Window Substring","topic":2,"slug":"minimum-window-substring","how":"","src":""},{"n":239,"t":"Sliding Window Maximum","topic":2,"slug":"sliding-window-maximum","how":"","src":""},{"n":20,"t":"Valid Parentheses","topic":3,"slug":"valid-parentheses","how":"typed","src":"stack-a"},{"n":155,"t":"Min Stack","topic":3,"slug":"min-stack","how":"taught","src":"stack-a"},{"n":150,"t":"Evaluate Reverse Polish Notation","topic":3,"slug":"evaluate-reverse-polish-notation","how":"typed","src":"stack-a"},{"n":22,"t":"Generate Parentheses","topic":3,"slug":"generate-parentheses","how":"taught","src":"stack-b"},{"n":739,"t":"Daily Temperatures","topic":3,"slug":"daily-temperatures","how":"typed","src":"stack-b"},{"n":853,"t":"Car Fleet","topic":3,"slug":"car-fleet","how":"typed","src":"stack-b"},{"n":84,"t":"Largest Rectangle in Histogram","topic":3,"slug":"largest-rectangle-in-histogram","how":"taught","src":"stack-b"},{"n":704,"t":"Binary Search","topic":4,"slug":"binary-search","how":"typed","src":"bsearch-a"},{"n":74,"t":"Search a 2D Matrix","topic":4,"slug":"search-a-2d-matrix","how":"typed","src":"bsearch-a"},{"n":875,"t":"Koko Eating Bananas","topic":4,"slug":"koko-eating-bananas","how":"typed","src":"bsearch-b"},{"n":153,"t":"Find Minimum in Rotated Sorted Array","topic":4,"slug":"find-minimum-in-rotated-sorted-array","how":"typed","src":"bsearch-b"},{"n":33,"t":"Search in Rotated Sorted Array","topic":4,"slug":"search-in-rotated-sorted-array","how":"taught","src":"bsearch-b"},{"n":981,"t":"Time Based Key-Value Store","topic":4,"slug":"time-based-key-value-store","how":"taught","src":"bsearch-b"},{"n":4,"t":"Median of Two Sorted Arrays","topic":4,"slug":"median-of-two-sorted-arrays","how":"taught","src":"bsearch-b"},{"n":206,"t":"Reverse Linked List","topic":5,"slug":"reverse-linked-list","how":"typed","src":"linked-a"},{"n":21,"t":"Merge Two Sorted Lists","topic":5,"slug":"merge-two-sorted-lists","how":"typed","src":"linked-a"},{"n":143,"t":"Reorder List","topic":5,"slug":"reorder-list","how":"taught","src":"linked-b"},{"n":19,"t":"Remove Nth Node From End of List","topic":5,"slug":"remove-nth-node-from-end-of-list","how":"typed","src":"linked-b"},{"n":138,"t":"Copy List with Random Pointer","topic":5,"slug":"copy-list-with-random-pointer","how":"taught","src":"linked-a"},{"n":2,"t":"Add Two Numbers","topic":5,"slug":"add-two-numbers","how":"taught","src":"linked-a"},{"n":141,"t":"Linked List Cycle","topic":5,"slug":"linked-list-cycle","how":"typed","src":"linked-b"},{"n":287,"t":"Find the Duplicate Number","topic":5,"slug":"find-the-duplicate-number","how":"taught","src":"linked-b"},{"n":146,"t":"LRU Cache","topic":5,"slug":"lru-cache","how":"taught","src":"linked-a"},{"n":23,"t":"Merge k Sorted Lists","topic":5,"slug":"merge-k-sorted-lists","how":"taught","src":"linked-a"},{"n":25,"t":"Reverse Nodes in k-Group","topic":5,"slug":"reverse-nodes-in-k-group","how":"taught","src":"linked-a"},{"n":226,"t":"Invert Binary Tree","topic":6,"slug":"invert-binary-tree","how":"typed","src":"trees-a"},{"n":104,"t":"Maximum Depth of Binary Tree","topic":6,"slug":"maximum-depth-of-binary-tree","how":"typed","src":"trees-a"},{"n":543,"t":"Diameter of Binary Tree","topic":6,"slug":"diameter-of-binary-tree","how":"taught","src":"trees-a"},{"n":110,"t":"Balanced Binary Tree","topic":6,"slug":"balanced-binary-tree","how":"taught","src":"trees-a"},{"n":100,"t":"Same Tree","topic":6,"slug":"same-tree","how":"typed","src":"trees-a"},{"n":572,"t":"Subtree of Another Tree","topic":6,"slug":"subtree-of-another-tree","how":"taught","src":"trees-a"},{"n":235,"t":"Lowest Common Ancestor of a Binary Search Tree","topic":6,"slug":"lowest-common-ancestor-of-a-binary-search-tree","how":"taught","src":"trees-c"},{"n":102,"t":"Binary Tree Level Order Traversal","topic":6,"slug":"binary-tree-level-order-traversal","how":"typed","src":"trees-b"},{"n":199,"t":"Binary Tree Right Side View","topic":6,"slug":"binary-tree-right-side-view","how":"typed","src":"trees-b"},{"n":1448,"t":"Count Good Nodes in Binary Tree","topic":6,"slug":"count-good-nodes-in-binary-tree","how":"taught","src":"trees-a"},{"n":98,"t":"Validate Binary Search Tree","topic":6,"slug":"validate-binary-search-tree","how":"typed","src":"trees-c"},{"n":230,"t":"Kth Smallest Element in a BST","topic":6,"slug":"kth-smallest-element-in-a-bst","how":"typed","src":"trees-c"},{"n":105,"t":"Construct Binary Tree from Preorder and Inorder Traversal","topic":6,"slug":"construct-binary-tree-from-preorder-and-inorder-traversal","how":"taught","src":"trees-c"},{"n":124,"t":"Binary Tree Maximum Path Sum","topic":6,"slug":"binary-tree-maximum-path-sum","how":"taught","src":"trees-a"},{"n":297,"t":"Serialize and Deserialize Binary Tree","topic":6,"slug":"serialize-and-deserialize-binary-tree","how":"taught","src":"trees-b"},{"n":703,"t":"Kth Largest Element in a Stream","topic":7,"slug":"kth-largest-element-in-a-stream","how":"taught","src":"heap"},{"n":1046,"t":"Last Stone Weight","topic":7,"slug":"last-stone-weight","how":"typed","src":"heap"},{"n":973,"t":"K Closest Points to Origin","topic":7,"slug":"k-closest-points-to-origin","how":"taught","src":"heap"},{"n":215,"t":"Kth Largest Element in an Array","topic":7,"slug":"kth-largest-element-in-an-array","how":"typed","src":"heap"},{"n":621,"t":"Task Scheduler","topic":7,"slug":"task-scheduler","how":"taught","src":"heap"},{"n":355,"t":"Design Twitter","topic":7,"slug":"design-twitter","how":"taught","src":"heap"},{"n":295,"t":"Find Median from Data Stream","topic":7,"slug":"find-median-from-data-stream","how":"taught","src":"heap"},{"n":78,"t":"Subsets","topic":8,"slug":"subsets","how":"typed","src":"backtracking"},{"n":39,"t":"Combination Sum","topic":8,"slug":"combination-sum","how":"taught","src":"backtracking"},{"n":46,"t":"Permutations","topic":8,"slug":"permutations","how":"typed","src":"backtracking"},{"n":90,"t":"Subsets II","topic":8,"slug":"subsets-ii","how":"taught","src":"backtracking"},{"n":40,"t":"Combination Sum II","topic":8,"slug":"combination-sum-ii","how":"taught","src":"backtracking"},{"n":79,"t":"Word Search","topic":8,"slug":"word-search","how":"taught","src":"backtracking"},{"n":131,"t":"Palindrome Partitioning","topic":8,"slug":"palindrome-partitioning","how":"taught","src":"backtracking"},{"n":17,"t":"Letter Combinations of a Phone Number","topic":8,"slug":"letter-combinations-of-a-phone-number","how":"taught","src":"backtracking"},{"n":51,"t":"N-Queens","topic":8,"slug":"n-queens","how":"taught","src":"backtracking"},{"n":208,"t":"Implement Trie (Prefix Tree)","topic":9,"slug":"implement-trie-prefix-tree","how":"typed","src":"tries"},{"n":211,"t":"Design Add and Search Words Data Structure","topic":9,"slug":"design-add-and-search-words-data-structure","how":"typed","src":"tries"},{"n":212,"t":"Word Search II","topic":9,"slug":"word-search-ii","how":"taught","src":"tries"},{"n":200,"t":"Number of Islands","topic":10,"slug":"number-of-islands","how":"typed","src":"graphs-a"},{"n":133,"t":"Clone Graph","topic":10,"slug":"clone-graph","how":"taught","src":"graphs-b"},{"n":695,"t":"Max Area of Island","topic":10,"slug":"max-area-of-island","how":"taught","src":"graphs-a"},{"n":417,"t":"Pacific Atlantic Water Flow","topic":10,"slug":"pacific-atlantic-water-flow","how":"taught","src":"graphs-a"},{"n":130,"t":"Surrounded Regions","topic":10,"slug":"surrounded-regions","how":"taught","src":"graphs-a"},{"n":994,"t":"Rotting Oranges","topic":10,"slug":"rotting-oranges","how":"typed","src":"graphs-a"},{"n":286,"t":"Walls and Gates","topic":10,"slug":"walls-and-gates","how":"taught","src":"graphs-a"},{"n":207,"t":"Course Schedule","topic":10,"slug":"course-schedule","how":"typed","src":"graphs-b"},{"n":210,"t":"Course Schedule II","topic":10,"slug":"course-schedule-ii","how":"typed","src":"graphs-b"},{"n":684,"t":"Redundant Connection","topic":10,"slug":"redundant-connection","how":"typed","src":"graphs-c"},{"n":323,"t":"Number of Connected Components in an Undirected Graph","topic":10,"slug":"number-of-connected-components-in-an-undirected-graph","how":"typed","src":"graphs-c"},{"n":261,"t":"Graph Valid Tree","topic":10,"slug":"graph-valid-tree","how":"taught","src":"graphs-c"},{"n":127,"t":"Word Ladder","topic":10,"slug":"word-ladder","how":"taught","src":"graphs-b"},{"n":332,"t":"Reconstruct Itinerary","topic":11,"slug":"reconstruct-itinerary","how":"taught","src":"graphs-adv"},{"n":1584,"t":"Min Cost to Connect All Points","topic":11,"slug":"min-cost-to-connect-all-points","how":"typed","src":"graphs-adv"},{"n":743,"t":"Network Delay Time","topic":11,"slug":"network-delay-time","how":"typed","src":"graphs-adv"},{"n":778,"t":"Swim in Rising Water","topic":11,"slug":"swim-in-rising-water","how":"taught","src":"graphs-adv"},{"n":269,"t":"Alien Dictionary","topic":11,"slug":"alien-dictionary","how":"taught","src":"graphs-b"},{"n":787,"t":"Cheapest Flights Within K Stops","topic":11,"slug":"cheapest-flights-within-k-stops","how":"taught","src":"graphs-adv"},{"n":70,"t":"Climbing Stairs","topic":12,"slug":"climbing-stairs","how":"taught","src":"dp-a"},{"n":746,"t":"Min Cost Climbing Stairs","topic":12,"slug":"min-cost-climbing-stairs","how":"taught","src":"dp-a"},{"n":198,"t":"House Robber","topic":12,"slug":"house-robber","how":"typed","src":"dp-a"},{"n":213,"t":"House Robber II","topic":12,"slug":"house-robber-ii","how":"taught","src":"dp-a"},{"n":5,"t":"Longest Palindromic Substring","topic":12,"slug":"longest-palindromic-substring","how":"taught","src":"dp-b"},{"n":647,"t":"Palindromic Substrings","topic":12,"slug":"palindromic-substrings","how":"taught","src":"dp-b"},{"n":91,"t":"Decode Ways","topic":12,"slug":"decode-ways","how":"taught","src":"dp-a"},{"n":322,"t":"Coin Change","topic":12,"slug":"coin-change","how":"typed","src":"dp-a"},{"n":152,"t":"Maximum Product Subarray","topic":12,"slug":"maximum-product-subarray","how":"taught","src":"dp-b"},{"n":139,"t":"Word Break","topic":12,"slug":"word-break","how":"typed","src":"dp-b"},{"n":300,"t":"Longest Increasing Subsequence","topic":12,"slug":"longest-increasing-subsequence","how":"typed","src":"dp-b"},{"n":416,"t":"Partition Equal Subset Sum","topic":12,"slug":"partition-equal-subset-sum","how":"taught","src":"dp-b"},{"n":62,"t":"Unique Paths","topic":13,"slug":"unique-paths","how":"typed","src":"dp-2d"},{"n":1143,"t":"Longest Common Subsequence","topic":13,"slug":"longest-common-subsequence","how":"typed","src":"dp-2d"},{"n":309,"t":"Best Time to Buy and Sell Stock with Cooldown","topic":13,"slug":"best-time-to-buy-and-sell-stock-with-cooldown","how":"","src":""},{"n":518,"t":"Coin Change II","topic":13,"slug":"coin-change-ii","how":"taught","src":"dp-2d"},{"n":494,"t":"Target Sum","topic":13,"slug":"target-sum","how":"taught","src":"dp-2d"},{"n":97,"t":"Interleaving String","topic":13,"slug":"interleaving-string","how":"","src":""},{"n":329,"t":"Longest Increasing Path in a Matrix","topic":13,"slug":"longest-increasing-path-in-a-matrix","how":"","src":""},{"n":115,"t":"Distinct Subsequences","topic":13,"slug":"distinct-subsequences","how":"","src":""},{"n":72,"t":"Edit Distance","topic":13,"slug":"edit-distance","how":"taught","src":"dp-2d"},{"n":312,"t":"Burst Balloons","topic":13,"slug":"burst-balloons","how":"","src":""},{"n":10,"t":"Regular Expression Matching","topic":13,"slug":"regular-expression-matching","how":"","src":""},{"n":53,"t":"Maximum Subarray","topic":14,"slug":"maximum-subarray","how":"typed","src":"greedy"},{"n":55,"t":"Jump Game","topic":14,"slug":"jump-game","how":"typed","src":"greedy"},{"n":45,"t":"Jump Game II","topic":14,"slug":"jump-game-ii","how":"taught","src":"greedy"},{"n":134,"t":"Gas Station","topic":14,"slug":"gas-station","how":"taught","src":"greedy"},{"n":846,"t":"Hand of Straights","topic":14,"slug":"hand-of-straights","how":"","src":""},{"n":1899,"t":"Merge Triplets to Form Target Triplet","topic":14,"slug":"merge-triplets-to-form-target-triplet","how":"","src":""},{"n":763,"t":"Partition Labels","topic":14,"slug":"partition-labels","how":"taught","src":"greedy"},{"n":678,"t":"Valid Parenthesis String","topic":14,"slug":"valid-parenthesis-string","how":"taught","src":"greedy"},{"n":57,"t":"Insert Interval","topic":15,"slug":"insert-interval","how":"taught","src":"intervals"},{"n":56,"t":"Merge Intervals","topic":15,"slug":"merge-intervals","how":"typed","src":"intervals"},{"n":435,"t":"Non-overlapping Intervals","topic":15,"slug":"non-overlapping-intervals","how":"typed","src":"intervals"},{"n":252,"t":"Meeting Rooms","topic":15,"slug":"meeting-rooms","how":"","src":""},{"n":253,"t":"Meeting Rooms II","topic":15,"slug":"meeting-rooms-ii","how":"taught","src":"intervals"},{"n":1851,"t":"Minimum Interval to Include Each Query","topic":15,"slug":"minimum-interval-to-include-each-query","how":"","src":""},{"n":48,"t":"Rotate Image","topic":16,"slug":"rotate-image","how":"typed","src":"math-geo"},{"n":54,"t":"Spiral Matrix","topic":16,"slug":"spiral-matrix","how":"typed","src":"math-geo"},{"n":73,"t":"Set Matrix Zeroes","topic":16,"slug":"set-matrix-zeroes","how":"taught","src":"math-geo"},{"n":202,"t":"Happy Number","topic":16,"slug":"happy-number","how":"taught","src":"math-geo"},{"n":66,"t":"Plus One","topic":16,"slug":"plus-one","how":"taught","src":"math-geo"},{"n":50,"t":"Pow(x, n)","topic":16,"slug":"powx-n","how":"taught","src":"math-geo"},{"n":43,"t":"Multiply Strings","topic":16,"slug":"multiply-strings","how":"","src":""},{"n":2013,"t":"Detect Squares","topic":16,"slug":"detect-squares","how":"","src":""},{"n":136,"t":"Single Number","topic":17,"slug":"single-number","how":"typed","src":"bits"},{"n":191,"t":"Number of 1 Bits","topic":17,"slug":"number-of-1-bits","how":"taught","src":"bits"},{"n":338,"t":"Counting Bits","topic":17,"slug":"counting-bits","how":"taught","src":"bits"},{"n":190,"t":"Reverse Bits","topic":17,"slug":"reverse-bits","how":"taught","src":"bits"},{"n":268,"t":"Missing Number","topic":17,"slug":"missing-number","how":"typed","src":"bits"},{"n":371,"t":"Sum of Two Integers","topic":17,"slug":"sum-of-two-integers","how":"","src":""},{"n":7,"t":"Reverse Integer","topic":17,"slug":"reverse-integer","how":"taught","src":"bits"}]};
+window.CATALOG={"topics":[{"name":"Arrays & Hashing","parts":[{"src":"hash-a","id":"nc-hash-a","title":"Arrays & Hashing A: The Clipboard","min":12,"key":"1/a","screens":12,"part":"A"},{"src":"hash-b","id":"nc-hash-b","title":"Arrays & Hashing B: Count, Bucket, Prefix","min":12,"key":"1/b","screens":12,"part":"B"}]},{"name":"Two Pointers","parts":[{"src":"two-pointers","id":"two-pointers","title":"Two Pointers","min":12,"key":"2","screens":15,"part":""}]},{"name":"Sliding Window","parts":[{"src":"window","id":"nc-window","title":"Sliding Window: Grow Right, Shrink Left","min":12,"key":"3","screens":11,"part":""}]},{"name":"Stack","parts":[{"src":"stack-a","id":"nc-stack-a","title":"Stack A: Only the Top Plate","min":11,"key":"4/a","screens":10,"part":"A"},{"src":"stack-b","id":"nc-stack-b","title":"Stack B: The Monotonic Stack","min":12,"key":"4/b","screens":12,"part":"B"}]},{"name":"Binary Search","parts":[{"src":"bsearch-a","id":"nc-bsearch-a","title":"Binary Search A: Halve What's Left","min":11,"key":"5/a","screens":10,"part":"A"},{"src":"bsearch-b","id":"nc-bsearch-b","title":"Binary Search B: Search the Answer","min":12,"key":"5/b","screens":11,"part":"B"}]},{"name":"Linked List","parts":[{"src":"linked-a","id":"linked-list-a","title":"Linked List A: Rewire the Pointers","min":12,"key":"6/a","screens":12,"part":"A"},{"src":"linked-b","id":"linked-list-b","title":"Linked List B: Fast and Slow Pointers","min":11,"key":"6/b","screens":11,"part":"B"}]},{"name":"Trees","parts":[{"src":"trees-a","id":"trees-a","title":"Trees A: Recursion (DFS)","min":12,"key":"7/a","screens":13,"part":"A"},{"src":"trees-b","id":"trees-b","title":"Trees B: Levels (BFS)","min":10,"key":"7/b","screens":10,"part":"B"},{"src":"trees-c","id":"trees-c","title":"Trees C: BST Rules","min":11,"key":"7/c","screens":11,"part":"C"}]},{"name":"Heap / Priority Queue","parts":[{"src":"heap","id":"heap","title":"Heap / Priority Queue","min":12,"key":"8","screens":13,"part":""}]},{"name":"Backtracking","parts":[{"src":"backtracking","id":"backtracking","title":"Backtracking","min":12,"key":"9","screens":12,"part":""}]},{"name":"Tries","parts":[{"src":"tries","id":"tries","title":"Tries","min":10,"key":"10","screens":10,"part":""}]},{"name":"Graphs","parts":[{"src":"graphs-a","id":"graphs-a","title":"Graphs A: Grids","min":12,"key":"11/a","screens":12,"part":"A"},{"src":"graphs-b","id":"graphs-b","title":"Graphs B: Prerequisites","min":12,"key":"11/b","screens":11,"part":"B"},{"src":"graphs-c","id":"graphs-c","title":"Graphs C: Union-Find","min":10,"key":"11/c","screens":10,"part":"C"}]},{"name":"Advanced Graphs","parts":[{"src":"graphs-adv","id":"graphs-adv","title":"Advanced Graphs","min":12,"key":"12","screens":10,"part":""}]},{"name":"1-D Dynamic Programming","parts":[{"src":"dp-a","id":"dp-a","title":"1-D DP A: Remember Sub-answers","min":12,"key":"13/a","screens":13,"part":"A"},{"src":"dp-b","id":"dp-b","title":"1-D DP B: Strings and Sequences","min":12,"key":"13/b","screens":11,"part":"B"}]},{"name":"2-D Dynamic Programming","parts":[{"src":"dp-2d","id":"dp-2d","title":"2-D DP: Fill the Grid","min":12,"key":"14","screens":11,"part":""}]},{"name":"Greedy","parts":[{"src":"greedy","id":"greedy","title":"Greedy: Best Move Now","min":12,"key":"15","screens":12,"part":""}]},{"name":"Intervals","parts":[{"src":"intervals","id":"intervals","title":"Intervals: The Booking Calendar","min":10,"key":"16","screens":10,"part":""}]},{"name":"Math & Geometry","parts":[{"src":"math-geo","id":"math-geometry","title":"Math & Geometry: The Pixel Editor","min":12,"key":"17","screens":12,"part":""}]},{"name":"Bit Manipulation","parts":[{"src":"bits","id":"bit-manipulation","title":"Bit Manipulation: The Switch Panel","min":10,"key":"18","screens":11,"part":""}]}],"problems":[{"n":217,"t":"Contains Duplicate","topic":0,"slug":"contains-duplicate","how":"typed","src":"hash-a","at":"code"},{"n":242,"t":"Valid Anagram","topic":0,"slug":"valid-anagram","how":"taught","src":"hash-a","at":"anagram"},{"n":1,"t":"Two Sum","topic":0,"slug":"two-sum","how":"typed","src":"hash-a","at":"twosum"},{"n":49,"t":"Group Anagrams","topic":0,"slug":"group-anagrams","how":"taught","src":"hash-a","at":"groups"},{"n":347,"t":"Top K Frequent Elements","topic":0,"slug":"top-k-frequent-elements","how":"taught","src":"hash-b","at":"hook"},{"n":238,"t":"Product of Array Except Self","topic":0,"slug":"product-of-array-except-self","how":"typed","src":"hash-b","at":"prod"},{"n":36,"t":"Valid Sudoku","topic":0,"slug":"valid-sudoku","how":"taught","src":"hash-b","at":"sudoku"},{"n":271,"t":"Encode and Decode Strings","topic":0,"slug":"encode-and-decode-strings","how":"taught","src":"hash-b","at":"encode"},{"n":128,"t":"Longest Consecutive Sequence","topic":0,"slug":"longest-consecutive-sequence","how":"typed","src":"hash-b","at":"runs"},{"n":125,"t":"Valid Palindrome","topic":1,"slug":"valid-palindrome","how":"typed","src":"two-pointers","at":"palindrome"},{"n":167,"t":"Two Sum II - Input Array Is Sorted","topic":1,"slug":"two-sum-ii-input-array-is-sorted","how":"typed","src":"two-pointers","at":"type167"},{"n":15,"t":"3Sum","topic":1,"slug":"3sum","how":"taught","src":"two-pointers","at":"trap"},{"n":11,"t":"Container With Most Water","topic":1,"slug":"container-with-most-water","how":"taught","src":"two-pointers","at":"water"},{"n":42,"t":"Trapping Rain Water","topic":1,"slug":"trapping-rain-water","how":"taught","src":"two-pointers","at":"water"},{"n":121,"t":"Best Time to Buy and Sell Stock","topic":2,"slug":"best-time-to-buy-and-sell-stock","how":"typed","src":"window","at":"stock"},{"n":3,"t":"Longest Substring Without Repeating Characters","topic":2,"slug":"longest-substring-without-repeating-characters","how":"typed","src":"window","at":"code"},{"n":424,"t":"Longest Repeating Character Replacement","topic":2,"slug":"longest-repeating-character-replacement","how":"","src":"","at":""},{"n":567,"t":"Permutation in String","topic":2,"slug":"permutation-in-string","how":"taught","src":"window","at":"fixed"},{"n":76,"t":"Minimum Window Substring","topic":2,"slug":"minimum-window-substring","how":"","src":"","at":""},{"n":239,"t":"Sliding Window Maximum","topic":2,"slug":"sliding-window-maximum","how":"","src":"","at":""},{"n":20,"t":"Valid Parentheses","topic":3,"slug":"valid-parentheses","how":"typed","src":"stack-a","at":"code"},{"n":155,"t":"Min Stack","topic":3,"slug":"min-stack","how":"taught","src":"stack-a","at":"minstack"},{"n":150,"t":"Evaluate Reverse Polish Notation","topic":3,"slug":"evaluate-reverse-polish-notation","how":"typed","src":"stack-a","at":"rpn"},{"n":22,"t":"Generate Parentheses","topic":3,"slug":"generate-parentheses","how":"taught","src":"stack-b","at":"parens"},{"n":739,"t":"Daily Temperatures","topic":3,"slug":"daily-temperatures","how":"typed","src":"stack-b","at":"type739"},{"n":853,"t":"Car Fleet","topic":3,"slug":"car-fleet","how":"typed","src":"stack-b","at":"fleet"},{"n":84,"t":"Largest Rectangle in Histogram","topic":3,"slug":"largest-rectangle-in-histogram","how":"taught","src":"stack-b","at":"hist"},{"n":704,"t":"Binary Search","topic":4,"slug":"binary-search","how":"typed","src":"bsearch-a","at":"code"},{"n":74,"t":"Search a 2D Matrix","topic":4,"slug":"search-a-2d-matrix","how":"typed","src":"bsearch-a","at":"matrix"},{"n":875,"t":"Koko Eating Bananas","topic":4,"slug":"koko-eating-bananas","how":"typed","src":"bsearch-b","at":"type875"},{"n":153,"t":"Find Minimum in Rotated Sorted Array","topic":4,"slug":"find-minimum-in-rotated-sorted-array","how":"typed","src":"bsearch-b","at":"min"},{"n":33,"t":"Search in Rotated Sorted Array","topic":4,"slug":"search-in-rotated-sorted-array","how":"taught","src":"bsearch-b","at":"rot"},{"n":981,"t":"Time Based Key-Value Store","topic":4,"slug":"time-based-key-value-store","how":"taught","src":"bsearch-b","at":"time"},{"n":4,"t":"Median of Two Sorted Arrays","topic":4,"slug":"median-of-two-sorted-arrays","how":"taught","src":"bsearch-b","at":"recap"},{"n":206,"t":"Reverse Linked List","topic":5,"slug":"reverse-linked-list","how":"typed","src":"linked-a","at":"code"},{"n":21,"t":"Merge Two Sorted Lists","topic":5,"slug":"merge-two-sorted-lists","how":"typed","src":"linked-a","at":"merge"},{"n":143,"t":"Reorder List","topic":5,"slug":"reorder-list","how":"taught","src":"linked-b","at":"reorder"},{"n":19,"t":"Remove Nth Node From End of List","topic":5,"slug":"remove-nth-node-from-end-of-list","how":"typed","src":"linked-b","at":"nth"},{"n":138,"t":"Copy List with Random Pointer","topic":5,"slug":"copy-list-with-random-pointer","how":"taught","src":"linked-a","at":"copy"},{"n":2,"t":"Add Two Numbers","topic":5,"slug":"add-two-numbers","how":"taught","src":"linked-a","at":"add"},{"n":141,"t":"Linked List Cycle","topic":5,"slug":"linked-list-cycle","how":"typed","src":"linked-b","at":"code"},{"n":287,"t":"Find the Duplicate Number","topic":5,"slug":"find-the-duplicate-number","how":"taught","src":"linked-b","at":"dup"},{"n":146,"t":"LRU Cache","topic":5,"slug":"lru-cache","how":"taught","src":"linked-a","at":"lru"},{"n":23,"t":"Merge k Sorted Lists","topic":5,"slug":"merge-k-sorted-lists","how":"taught","src":"linked-a","at":"mergek"},{"n":25,"t":"Reverse Nodes in k-Group","topic":5,"slug":"reverse-nodes-in-k-group","how":"taught","src":"linked-a","at":"recap"},{"n":226,"t":"Invert Binary Tree","topic":6,"slug":"invert-binary-tree","how":"typed","src":"trees-a","at":"invert"},{"n":104,"t":"Maximum Depth of Binary Tree","topic":6,"slug":"maximum-depth-of-binary-tree","how":"typed","src":"trees-a","at":"type104"},{"n":543,"t":"Diameter of Binary Tree","topic":6,"slug":"diameter-of-binary-tree","how":"taught","src":"trees-a","at":"diameter"},{"n":110,"t":"Balanced Binary Tree","topic":6,"slug":"balanced-binary-tree","how":"taught","src":"trees-a","at":"balanced"},{"n":100,"t":"Same Tree","topic":6,"slug":"same-tree","how":"typed","src":"trees-a","at":"type100"},{"n":572,"t":"Subtree of Another Tree","topic":6,"slug":"subtree-of-another-tree","how":"taught","src":"trees-a","at":"type100"},{"n":235,"t":"Lowest Common Ancestor of a Binary Search Tree","topic":6,"slug":"lowest-common-ancestor-of-a-binary-search-tree","how":"taught","src":"trees-c","at":"lca"},{"n":102,"t":"Binary Tree Level Order Traversal","topic":6,"slug":"binary-tree-level-order-traversal","how":"typed","src":"trees-b","at":"type102"},{"n":199,"t":"Binary Tree Right Side View","topic":6,"slug":"binary-tree-right-side-view","how":"typed","src":"trees-b","at":"right"},{"n":1448,"t":"Count Good Nodes in Binary Tree","topic":6,"slug":"count-good-nodes-in-binary-tree","how":"taught","src":"trees-a","at":"good"},{"n":98,"t":"Validate Binary Search Tree","topic":6,"slug":"validate-binary-search-tree","how":"typed","src":"trees-c","at":"code"},{"n":230,"t":"Kth Smallest Element in a BST","topic":6,"slug":"kth-smallest-element-in-a-bst","how":"typed","src":"trees-c","at":"kth"},{"n":105,"t":"Construct Binary Tree from Preorder and Inorder Traversal","topic":6,"slug":"construct-binary-tree-from-preorder-and-inorder-traversal","how":"taught","src":"trees-c","at":"build"},{"n":124,"t":"Binary Tree Maximum Path Sum","topic":6,"slug":"binary-tree-maximum-path-sum","how":"taught","src":"trees-a","at":"recap"},{"n":297,"t":"Serialize and Deserialize Binary Tree","topic":6,"slug":"serialize-and-deserialize-binary-tree","how":"taught","src":"trees-b","at":"serial"},{"n":703,"t":"Kth Largest Element in a Stream","topic":7,"slug":"kth-largest-element-in-a-stream","how":"taught","src":"heap","at":"topk"},{"n":1046,"t":"Last Stone Weight","topic":7,"slug":"last-stone-weight","how":"typed","src":"heap","at":"negate"},{"n":973,"t":"K Closest Points to Origin","topic":7,"slug":"k-closest-points-to-origin","how":"taught","src":"heap","at":"closest"},{"n":215,"t":"Kth Largest Element in an Array","topic":7,"slug":"kth-largest-element-in-an-array","how":"typed","src":"heap","at":"topk"},{"n":621,"t":"Task Scheduler","topic":7,"slug":"task-scheduler","how":"taught","src":"heap","at":"sched"},{"n":355,"t":"Design Twitter","topic":7,"slug":"design-twitter","how":"taught","src":"heap","at":"recap"},{"n":295,"t":"Find Median from Data Stream","topic":7,"slug":"find-median-from-data-stream","how":"taught","src":"heap","at":"median"},{"n":78,"t":"Subsets","topic":8,"slug":"subsets","how":"typed","src":"backtracking","at":"code"},{"n":39,"t":"Combination Sum","topic":8,"slug":"combination-sum","how":"taught","src":"backtracking","at":"coins"},{"n":46,"t":"Permutations","topic":8,"slug":"permutations","how":"typed","src":"backtracking","at":"perms"},{"n":90,"t":"Subsets II","topic":8,"slug":"subsets-ii","how":"taught","src":"backtracking","at":"dupes"},{"n":40,"t":"Combination Sum II","topic":8,"slug":"combination-sum-ii","how":"taught","src":"backtracking","at":"dupes"},{"n":79,"t":"Word Search","topic":8,"slug":"word-search","how":"taught","src":"backtracking","at":"recap"},{"n":131,"t":"Palindrome Partitioning","topic":8,"slug":"palindrome-partitioning","how":"taught","src":"backtracking","at":"recap"},{"n":17,"t":"Letter Combinations of a Phone Number","topic":8,"slug":"letter-combinations-of-a-phone-number","how":"taught","src":"backtracking","at":"phone"},{"n":51,"t":"N-Queens","topic":8,"slug":"n-queens","how":"taught","src":"backtracking","at":"recap"},{"n":208,"t":"Implement Trie (Prefix Tree)","topic":9,"slug":"implement-trie-prefix-tree","how":"typed","src":"tries","at":"code"},{"n":211,"t":"Design Add and Search Words Data Structure","topic":9,"slug":"design-add-and-search-words-data-structure","how":"typed","src":"tries","at":"dot"},{"n":212,"t":"Word Search II","topic":9,"slug":"word-search-ii","how":"taught","src":"tries","at":"board"},{"n":200,"t":"Number of Islands","topic":10,"slug":"number-of-islands","how":"typed","src":"graphs-a","at":"code"},{"n":133,"t":"Clone Graph","topic":10,"slug":"clone-graph","how":"taught","src":"graphs-b","at":"clone"},{"n":695,"t":"Max Area of Island","topic":10,"slug":"max-area-of-island","how":"taught","src":"graphs-a","at":"area"},{"n":417,"t":"Pacific Atlantic Water Flow","topic":10,"slug":"pacific-atlantic-water-flow","how":"taught","src":"graphs-a","at":"ocean"},{"n":130,"t":"Surrounded Regions","topic":10,"slug":"surrounded-regions","how":"taught","src":"graphs-a","at":"capture"},{"n":994,"t":"Rotting Oranges","topic":10,"slug":"rotting-oranges","how":"typed","src":"graphs-a","at":"rot"},{"n":286,"t":"Walls and Gates","topic":10,"slug":"walls-and-gates","how":"taught","src":"graphs-a","at":"recap"},{"n":207,"t":"Course Schedule","topic":10,"slug":"course-schedule","how":"typed","src":"graphs-b","at":"cycle"},{"n":210,"t":"Course Schedule II","topic":10,"slug":"course-schedule-ii","how":"typed","src":"graphs-b","at":"order"},{"n":684,"t":"Redundant Connection","topic":10,"slug":"redundant-connection","how":"typed","src":"graphs-c","at":"code"},{"n":323,"t":"Number of Connected Components in an Undirected Graph","topic":10,"slug":"number-of-connected-components-in-an-undirected-graph","how":"typed","src":"graphs-c","at":"type323"},{"n":261,"t":"Graph Valid Tree","topic":10,"slug":"graph-valid-tree","how":"taught","src":"graphs-c","at":"tree"},{"n":127,"t":"Word Ladder","topic":10,"slug":"word-ladder","how":"taught","src":"graphs-b","at":"ladder"},{"n":332,"t":"Reconstruct Itinerary","topic":11,"slug":"reconstruct-itinerary","how":"taught","src":"graphs-adv","at":"recap"},{"n":1584,"t":"Min Cost to Connect All Points","topic":11,"slug":"min-cost-to-connect-all-points","how":"typed","src":"graphs-adv","at":"prim"},{"n":743,"t":"Network Delay Time","topic":11,"slug":"network-delay-time","how":"typed","src":"graphs-adv","at":"code"},{"n":778,"t":"Swim in Rising Water","topic":11,"slug":"swim-in-rising-water","how":"taught","src":"graphs-adv","at":"swim"},{"n":269,"t":"Alien Dictionary","topic":11,"slug":"alien-dictionary","how":"taught","src":"graphs-b","at":"recap"},{"n":787,"t":"Cheapest Flights Within K Stops","topic":11,"slug":"cheapest-flights-within-k-stops","how":"taught","src":"graphs-adv","at":"kstops"},{"n":70,"t":"Climbing Stairs","topic":12,"slug":"climbing-stairs","how":"taught","src":"dp-a","at":"code"},{"n":746,"t":"Min Cost Climbing Stairs","topic":12,"slug":"min-cost-climbing-stairs","how":"taught","src":"dp-a","at":"cost"},{"n":198,"t":"House Robber","topic":12,"slug":"house-robber","how":"typed","src":"dp-a","at":"rob"},{"n":213,"t":"House Robber II","topic":12,"slug":"house-robber-ii","how":"taught","src":"dp-a","at":"circle"},{"n":5,"t":"Longest Palindromic Substring","topic":12,"slug":"longest-palindromic-substring","how":"taught","src":"dp-b","at":"pal"},{"n":647,"t":"Palindromic Substrings","topic":12,"slug":"palindromic-substrings","how":"taught","src":"dp-b","at":"pal"},{"n":91,"t":"Decode Ways","topic":12,"slug":"decode-ways","how":"taught","src":"dp-a","at":"decode"},{"n":322,"t":"Coin Change","topic":12,"slug":"coin-change","how":"typed","src":"dp-a","at":"coins"},{"n":152,"t":"Maximum Product Subarray","topic":12,"slug":"maximum-product-subarray","how":"taught","src":"dp-b","at":"product"},{"n":139,"t":"Word Break","topic":12,"slug":"word-break","how":"typed","src":"dp-b","at":"code"},{"n":300,"t":"Longest Increasing Subsequence","topic":12,"slug":"longest-increasing-subsequence","how":"typed","src":"dp-b","at":"lis"},{"n":416,"t":"Partition Equal Subset Sum","topic":12,"slug":"partition-equal-subset-sum","how":"taught","src":"dp-b","at":"partition"},{"n":62,"t":"Unique Paths","topic":13,"slug":"unique-paths","how":"typed","src":"dp-2d","at":"type62"},{"n":1143,"t":"Longest Common Subsequence","topic":13,"slug":"longest-common-subsequence","how":"typed","src":"dp-2d","at":"lcs"},{"n":309,"t":"Best Time to Buy and Sell Stock with Cooldown","topic":13,"slug":"best-time-to-buy-and-sell-stock-with-cooldown","how":"","src":"","at":""},{"n":518,"t":"Coin Change II","topic":13,"slug":"coin-change-ii","how":"taught","src":"dp-2d","at":"ways"},{"n":494,"t":"Target Sum","topic":13,"slug":"target-sum","how":"taught","src":"dp-2d","at":"signs"},{"n":97,"t":"Interleaving String","topic":13,"slug":"interleaving-string","how":"","src":"","at":""},{"n":329,"t":"Longest Increasing Path in a Matrix","topic":13,"slug":"longest-increasing-path-in-a-matrix","how":"","src":"","at":""},{"n":115,"t":"Distinct Subsequences","topic":13,"slug":"distinct-subsequences","how":"","src":"","at":""},{"n":72,"t":"Edit Distance","topic":13,"slug":"edit-distance","how":"taught","src":"dp-2d","at":"edit"},{"n":312,"t":"Burst Balloons","topic":13,"slug":"burst-balloons","how":"","src":"","at":""},{"n":10,"t":"Regular Expression Matching","topic":13,"slug":"regular-expression-matching","how":"","src":"","at":""},{"n":53,"t":"Maximum Subarray","topic":14,"slug":"maximum-subarray","how":"typed","src":"greedy","at":"type53"},{"n":55,"t":"Jump Game","topic":14,"slug":"jump-game","how":"typed","src":"greedy","at":"reach"},{"n":45,"t":"Jump Game II","topic":14,"slug":"jump-game-ii","how":"taught","src":"greedy","at":"jumps"},{"n":134,"t":"Gas Station","topic":14,"slug":"gas-station","how":"taught","src":"greedy","at":"gas"},{"n":846,"t":"Hand of Straights","topic":14,"slug":"hand-of-straights","how":"","src":"","at":""},{"n":1899,"t":"Merge Triplets to Form Target Triplet","topic":14,"slug":"merge-triplets-to-form-target-triplet","how":"","src":"","at":""},{"n":763,"t":"Partition Labels","topic":14,"slug":"partition-labels","how":"taught","src":"greedy","at":"labels"},{"n":678,"t":"Valid Parenthesis String","topic":14,"slug":"valid-parenthesis-string","how":"taught","src":"greedy","at":"stars"},{"n":57,"t":"Insert Interval","topic":15,"slug":"insert-interval","how":"taught","src":"intervals","at":"insert"},{"n":56,"t":"Merge Intervals","topic":15,"slug":"merge-intervals","how":"typed","src":"intervals","at":"merge"},{"n":435,"t":"Non-overlapping Intervals","topic":15,"slug":"non-overlapping-intervals","how":"typed","src":"intervals","at":"cancel"},{"n":252,"t":"Meeting Rooms","topic":15,"slug":"meeting-rooms","how":"","src":"","at":""},{"n":253,"t":"Meeting Rooms II","topic":15,"slug":"meeting-rooms-ii","how":"taught","src":"intervals","at":"hook"},{"n":1851,"t":"Minimum Interval to Include Each Query","topic":15,"slug":"minimum-interval-to-include-each-query","how":"","src":"","at":""},{"n":48,"t":"Rotate Image","topic":16,"slug":"rotate-image","how":"typed","src":"math-geo","at":"type48"},{"n":54,"t":"Spiral Matrix","topic":16,"slug":"spiral-matrix","how":"typed","src":"math-geo","at":"spiral"},{"n":73,"t":"Set Matrix Zeroes","topic":16,"slug":"set-matrix-zeroes","how":"taught","src":"math-geo","at":"zeroes"},{"n":202,"t":"Happy Number","topic":16,"slug":"happy-number","how":"taught","src":"math-geo","at":"happy"},{"n":66,"t":"Plus One","topic":16,"slug":"plus-one","how":"taught","src":"math-geo","at":"plus"},{"n":50,"t":"Pow(x, n)","topic":16,"slug":"powx-n","how":"taught","src":"math-geo","at":"pow"},{"n":43,"t":"Multiply Strings","topic":16,"slug":"multiply-strings","how":"","src":"","at":""},{"n":2013,"t":"Detect Squares","topic":16,"slug":"detect-squares","how":"","src":"","at":""},{"n":136,"t":"Single Number","topic":17,"slug":"single-number","how":"typed","src":"bits","at":"xor"},{"n":191,"t":"Number of 1 Bits","topic":17,"slug":"number-of-1-bits","how":"taught","src":"bits","at":"ones"},{"n":338,"t":"Counting Bits","topic":17,"slug":"counting-bits","how":"taught","src":"bits","at":"count"},{"n":190,"t":"Reverse Bits","topic":17,"slug":"reverse-bits","how":"taught","src":"bits","at":"rev"},{"n":268,"t":"Missing Number","topic":17,"slug":"missing-number","how":"typed","src":"bits","at":"missing"},{"n":371,"t":"Sum of Two Integers","topic":17,"slug":"sum-of-two-integers","how":"","src":"","at":""},{"n":7,"t":"Reverse Integer","topic":17,"slug":"reverse-integer","how":"taught","src":"bits","at":"trap"}]};
 /* PYCODE: "type it by hand" scenes that run real Python (Pyodide, in a worker) against test cases.
    Paste this file above your lesson code (cat pycode.js lesson.js > full.js).
    PYCODE.scene({...}) returns a ready-made scene object for the make or boss phase. */
@@ -849,7 +993,8 @@ window.TREE={mk:mk,view:view,parents:parents,height:height,level:level,PY:TREEPY
 })();
 
 /* One-app menu for app.html (built by app.py). Lessons load from src/ by <script> tags, so it runs from disk.
-   Routes: #  menu · #13/b  open a lesson · #13/b/due  open it and start its due reviews.
+   Routes: #  menu · #13/b  open a lesson · #13/b/due  open it and start its due reviews
+           #13/b/r  resume where you left off · #13/b/s/<screen id>  open it on that screen.
    Review queue: a missed screen comes back after 2 days, then after 1 week, then it's retired. */
 (function(){
 var C=window.CATALOG,el=LAB.kit.el,ST=LAB.store,DAY=864e5,ALL=[],LES={},VOI={},tab="topics",query="",counted=false;
@@ -870,6 +1015,55 @@ function finished(id,S){ST("xp",totalXp()+S.xp);var q=queue(),now=Date.now();
 function prune(L){var q=queue(),ids=L.scenes.map(function(s){return s.id;}),n=0;
   Object.keys(q).forEach(function(k){var i=k.indexOf("|");if(k.slice(0,i)===L.id&&ids.indexOf(k.slice(i+1))<0){delete q[k];n++;}});if(n)ST("review",q);}
 function solved(){return ST("solved")||[];}
+function pos(p){return ST("pos:"+p.id)||{r:{}};}
+/* 0..1: done lessons are full, otherwise the share of screens answered (skips don't count) */
+function share(p){if(isDone(p))return 1;var r=pos(p).r,n=Object.keys(r).filter(function(k){return r[k]!=="skip";}).length;return Math.min(1,n/(p.screens||1));}
+
+/* ---------- account + sync (Neon Auth + Data API) ----------
+   Optional: signed out, progress lives in localStorage only. Signed in, every store() write is mirrored to the kv table
+   and every answered screen is logged in answers. On sign-in the server copy wins key by key, and keys only this
+   browser has get uploaded. shortcut: last write wins per key, no merging of two devices' runs; fine for one person. */
+var NEON="https://ep-raspy-mountain-bifrowni.c-5.ap-southeast-1.aws.neon.tech/neondb",SDK="https://esm.sh/@neon/neon-js@0.10.3";
+var db=null,me=null,acctOpen=false,syncErr=false,pend={},timer=0;
+function flag(on){try{if(on===undefined)return localStorage.getItem("lab:acct");if(on)localStorage.setItem("lab:acct","1");else localStorage.removeItem("lab:acct");}catch(e){}}
+function neon(){return db?Promise.resolve(db):import(SDK).then(function(m){return db=m.createClient(NEON);});}
+function oops(e){console.error("account",e);syncErr=true;if(!LAB.state())route();}
+function signIn(){flag(true);neon().then(function(c){return c.auth.signIn.social({provider:"google",callbackURL:location.href});}).then(function(r){if(r&&r.error)throw r.error;}).catch(function(e){flag(false);oops(e);});}
+function signOut(){flag(false);me=null;acctOpen=false;neon().then(function(c){return c.auth.signOut();}).catch(console.error);menu();}
+function wake(){
+  if(!flag())return;
+  neon().then(function(c){return c.auth.getSession();}).then(function(r){
+    var u=r&&r.data&&r.data.user;if(!u){flag(false);return;}
+    me=u;return pull().then(function(){syncErr=false;if(!LAB.state())route();});
+  }).catch(oops);
+}
+/* keys changed in this browser that the account doesn't have yet (signed out, expired session, failed upload).
+   They win over the account copy at the next sign-in, so newer local progress is never rolled back.
+   Only counted once this browser has synced: a fresh browser's defaults (xp 0) must not beat the account. */
+function dirty(add,drop){var d;try{d=JSON.parse(localStorage.getItem("lab:dirty"))||{};}catch(e){d={};}
+  if(add&&localStorage.getItem("lab:synced"))d[add]=1;else add=null;if(drop)drop.forEach(function(k){delete d[k];});
+  if(add||drop)try{localStorage.setItem("lab:dirty",JSON.stringify(d));}catch(e){}
+  return d;}
+function pull(){
+  return db.from("kv").select("k,v").then(function(r){if(r.error)throw r.error;
+    var have={},d=dirty(),up=[];
+    r.data.forEach(function(row){have[row.k]=1;if(!d[row.k])localStorage.setItem("lab2:"+row.k,JSON.stringify(row.v));});
+    for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i),k=key.slice(5);
+      if(key.indexOf("lab2:")===0&&(!have[k]||d[k]))try{up.push({k:k,v:JSON.parse(localStorage.getItem(key)),updated_at:new Date().toISOString()});}catch(e){}}
+    return (up.length?db.from("kv").upsert(up).then(function(r){if(r.error)throw r.error;dirty(null,up.map(function(x){return x.k;}));}):Promise.resolve())
+      .then(function(){localStorage.setItem("lab:synced","1");});
+  });
+}
+function flush(){
+  var ks=Object.keys(pend);if(!ks.length||!db||!me)return;
+  var rows=ks.map(function(k){return {k:k,v:pend[k],updated_at:new Date().toISOString()};});pend={};
+  db.from("kv").upsert(rows).then(function(r){if(r.error)throw r.error;syncErr=false;dirty(null,ks.filter(function(k){return !(k in pend);}));})
+    .catch(function(e){console.error("sync",e);syncErr=true;rows.forEach(function(x){if(!(x.k in pend))pend[x.k]=x.v;});}); /* retried with the next write, and kept dirty */
+}
+LAB.synced=function(k,v){dirty(k);if(!me)return;pend[k]=v===undefined?null:v;clearTimeout(timer);timer=setTimeout(flush,600);};
+/* shortcut: a failed answers insert (offline) is only logged; the latest result per screen still syncs via pos. Queue them if the history matters. */
+LAB.answered=function(lesson,screen,result){if(me)db.from("answers").insert({lesson:lesson,screen:screen,result:result}).then(function(r){if(r.error)console.error("answers",r.error);});};
+document.addEventListener("visibilitychange",function(){if(document.hidden)flush();});
 
 /* ---------- loading a lesson ---------- */
 function add(url,cb){var s=document.createElement("script");s.src=url;s.onload=s.onerror=cb;document.body.appendChild(s);}
@@ -880,71 +1074,146 @@ function load(src,cb){
   add("src/voice/"+src+".js",one);add("src/"+src+".js",one);
 }
 function route(){
-  var m=location.hash.slice(1).match(/^(\d+(?:\/[abc])?)(\/due)?$/),p=m&&ALL.filter(function(x){return x.key===m[1];})[0];
+  var m=location.hash.slice(1).match(/^(\d+(?:\/[abc])?)(?:\/(due|r|s\/([\w-]+)))?$/),p=m&&ALL.filter(function(x){return x.key===m[1];})[0];
   if(!p)return menu();
   var card=LAB.blank();card.className="card menu";card.appendChild(el("div",{cls:"m-load",html:"loading<i>.</i>"}));
   var want=location.hash;
   load(p.src,function(L){if(location.hash!==want)return; /* user moved on while it loaded */
     if(!L||!L.scenes){card.innerHTML="";card.appendChild(el("div",{cls:"m-load",text:"Couldn't load "+p.src+".js. Keep app.html next to the src folder."}));return;}
-    prune(L);LAB.open(L);if(m[2]&&due(L.id).length)LAB.start("due");});
+    prune(L);LAB.open(L);
+    if(m[2]==="due"&&due(L.id).length)LAB.start("due");
+    else if(m[2]==="r")LAB.resume();
+    else if(m[3])LAB.jump(m[3]);
+  });
 }
-function go(hash){if(location.hash.replace(/^#/,"")===hash)route();else location.hash=hash;}
+function go(hash){if(hash)query=""; /* opening a lesson clears the search, so the menu is whole again on return */
+  if(location.hash.replace(/^#/,"")===hash)route();else location.hash=hash;}
 
 /* ---------- menu ---------- */
-function countUp(node,to){var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!to){node.textContent=to;return;}
-  var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/650);node.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);}
+function countUp(node,to,fmt){fmt=fmt||String;var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!to){node.textContent=fmt(to);return;}
+  var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/650);node.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f);})(t0);}
 function ico(name,weight){return el("i",{cls:(weight?"ph-"+weight:"ph")+" ph-"+name,"aria-hidden":"true"});}
 function stagger(list){Array.prototype.forEach.call(list.children,function(r,i){r.style.animationDelay=Math.min(i,10)*60+"ms";});return list;}
+function bar(frac){return el("span",{cls:"bar"},el("i",{style:{width:Math.round(frac*100)+"%"}}));}
+function short(p){var t=p.title.split(": ");return t.length>1?t.slice(1).join(": "):p.title;}
 
+function account(){
+  if(!me)return el("button",{cls:"acct-in",onclick:signIn},ico("google-logo"),document.createTextNode("Sign in"));
+  var name=me.name||me.email||"You";
+  return el("button",{cls:"avatar"+(syncErr?" err":""),title:name,"aria-label":"Account: "+name,"aria-expanded":acctOpen?"true":"false",onclick:function(){acctOpen=!acctOpen;menu();}},
+    me.image?el("img",{src:me.image,alt:"",referrerpolicy:"no-referrer"}):document.createTextNode(name[0].toUpperCase()));
+}
+function continueCard(){
+  var open=ALL.map(function(p){return {p:p,s:pos(p)};}).filter(function(x){return x.s.i!=null&&x.s.i>0;})
+    .sort(function(a,b){return (b.s.t||0)-(a.s.t||0);})[0];
+  var next=ALL.filter(function(p){return !isDone(p);})[0],p=open?open.p:next||ALL[0];
+  var label=open?"Continue":next?(ALL.some(isDone)?"Up next":"Start here"):"Replay";
+  var meta=C.topics[p.topic].name+(p.part?" "+p.part:"")+" · "+(open?"screen "+(open.s.i+1)+" of "+p.screens:p.screens+" screens · "+p.min+" min");
+  return el("button",{cls:"cont",onclick:function(){go(open?p.key+"/r":p.key);}},
+    el("span",{cls:"cont-t"},el("small",{text:label}),el("b",{text:short(p)}),el("span",{cls:"cont-m",text:meta}),open?bar(open.s.i/p.screens):null),
+    el("span",{cls:"cont-go"},ico("play","fill")));
+}
+function strip(){
+  var s=el("div",{cls:"strip",role:"list","aria-label":"Every lesson"});
+  C.topics.forEach(function(t){var g=el("div",{cls:"strip-g",role:"listitem","aria-label":t.name,style:{flex:String(t.parts.length)}});
+    t.parts.forEach(function(p){var f=share(p);
+      g.appendChild(el("button",{cls:"seg"+(f>=1?" full":""),title:p.title+(f>=1?" · done":f?" · "+Math.round(f*100)+"%":""),"aria-label":p.title+(f>=1?", done":", "+Math.round(f*100)+" percent"),onclick:function(){go(p.key);}},bar(f)));});
+    s.appendChild(g);});
+  return s;
+}
 function menu(){
   var card=LAB.blank();card.className="card menu";document.title="pattern lab";
-  var doneN=ALL.filter(isDone).length,streak=LAB.streak(),next=ALL.filter(function(p){return !isDone(p);})[0];
+  var doneN=ALL.filter(isDone).length,streak=LAB.streak();
   var dueAt=ALL.map(function(p){return {p:p,n:due(p.id).length};}).filter(function(x){return x.n;}),dueN=dueAt.reduce(function(a,x){return a+x.n;},0);
   var m=el("div",{cls:"m"});card.appendChild(m);
-  m.appendChild(el("div",{cls:"word",html:"pattern lab<i>.</i>"}));
-  m.appendChild(el("h1",{text:doneN===ALL.length?"All "+ALL.length+" lessons done":doneN+" of "+ALL.length+" lessons done"}));
-  var xpN=el("span",{text:"0"});m.appendChild(el("div",{cls:"sub"},xpN,document.createTextNode(" XP · "+C.problems.length+" problems across "+C.topics.length+" topics")));if(counted)xpN.textContent=totalXp();else{counted=true;countUp(xpN,totalXp());}
-  if(dueN||streak){var tiles=el("div",{cls:"tiles"});m.appendChild(tiles);
-    if(dueN)tiles.appendChild(el("button",{cls:"tile butter",onclick:function(){go(dueAt[0].p.key+"/due");}},ico("clock-counter-clockwise","duotone"),el("b",{text:String(dueN)}),el("span",{text:"screen"+(dueN>1?"s":"")+" to review"}),el("u",{text:"Review "+dueAt[0].p.title.split(":")[0]})));
-    if(streak)tiles.appendChild(el("div",{cls:"tile sage"},ico("flame","duotone"),el("b",{text:String(streak)}),el("span",{text:"day streak"})));}
-  var target=next||ALL[0];
-  m.appendChild(el("button",{cls:"btn1",onclick:function(){go(target.key);}},ico("play"),document.createTextNode((next?(doneN?"Continue: ":"Start: "):"Replay: ")+target.title)));
-  var tabs=el("div",{cls:"tabs",role:"tablist"}),body=el("div");m.appendChild(tabs);m.appendChild(body);
+  m.appendChild(el("div",{cls:"hd"},el("div",{cls:"word",html:"pattern lab<i>.</i>"}),account()));
+  if(me&&acctOpen)m.appendChild(el("div",{cls:"acct"},el("span",{cls:"sdot "+(syncErr?"bad":"ok")}),
+    el("span",{cls:"acct-t",text:(syncErr?"Sync hiccup, will retry · ":"Synced · ")+(me.email||me.name||"")}),
+    el("button",{cls:"link",onclick:signOut,text:"Sign out"})));
+  var doneEl=el("span",{text:"0"});
+  m.appendChild(el("h1",{},doneEl,document.createTextNode(" of "+ALL.length+" lessons done")));
+  var xpN=el("span",{text:"0"});
+  m.appendChild(el("div",{cls:"sub"},xpN,document.createTextNode(" XP · "+C.problems.filter(function(p){return p.src;}).length+" problems taught across "+C.topics.length+" topics")));
+  if(counted){doneEl.textContent=doneN;xpN.textContent=totalXp().toLocaleString();}else{counted=true;countUp(doneEl,doneN);countUp(xpN,totalXp(),function(n){return n.toLocaleString();});}
+  m.appendChild(strip());
+
+  var inp=el("input",{type:"search",placeholder:"Search problems and lessons",value:query,"aria-label":"Search problems and lessons",autocomplete:"off"});
+  m.appendChild(el("label",{cls:"search"},ico("magnifying-glass"),inp,el("kbd",{text:"/"})));
+  var results=el("div",{cls:"rows results"}),rest=el("div");m.appendChild(results);m.appendChild(rest);
+
+  rest.appendChild(continueCard());
+  var tiles=[];
+  if(dueN)tiles.push(el("button",{cls:"tile butter",onclick:function(){go(dueAt[0].p.key+"/due");}},ico("clock-counter-clockwise","duotone"),el("b",{text:String(dueN)}),el("span",{text:"screen"+(dueN>1?"s":"")+" to review"}),el("u",{text:"Review "+dueAt[0].p.title.split(":")[0]})));
+  if(streak)tiles.push(el("div",{cls:"tile sage"},ico("flame","duotone"),el("b",{text:String(streak)}),el("span",{text:"day streak"})));
+  if(!me)tiles.push(el("button",{cls:"tile peach",onclick:signIn},ico("cloud-arrow-up","duotone"),el("span",{cls:"pt"},el("span",{text:"Keep your progress on every device"}),el("u",{text:"Sign in with Google"}))));
+  if(tiles.length){var tl=el("div",{cls:"tiles"});tiles.forEach(function(x){tl.appendChild(x);});rest.appendChild(tl);}
+
+  var tabs=el("div",{cls:"tabs",role:"tablist"}),body=el("div");rest.appendChild(tabs);rest.appendChild(body);
   [["topics","Topics"],["problems","Problems · "+solved().length+" solved"]].forEach(function(t){
     tabs.appendChild(el("button",{cls:"tab"+(tab===t[0]?" on":""),role:"tab","aria-selected":tab===t[0]?"true":"false",text:t[1],onclick:function(){tab=t[0];menu();}}));});
   if(tab==="topics")topicsList(body);else problemsList(body);
+
+  function find(){
+    var q=query.toLowerCase().trim();results.innerHTML="";rest.hidden=!!q;if(!q)return;
+    var hits=[];
+    ALL.forEach(function(p){if((p.title+" "+C.topics[p.topic].name).toLowerCase().indexOf(q)>=0)hits.push(lessonRow(p));});
+    C.problems.forEach(function(p){if(String(p.n)===q||p.t.toLowerCase().indexOf(q)>=0||String(p.n).indexOf(q)===0&&q.length>1)hits.push(problemRow(p,true));});
+    if(!hits.length)results.appendChild(el("p",{cls:"hint",text:"Nothing matches \""+query.trim()+"\". Try a problem number or a word like \"window\"."}));
+    hits.slice(0,40).forEach(function(r){results.appendChild(r);});stagger(results);
+  }
+  inp.addEventListener("input",function(){query=inp.value;find();});
+  inp.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){query="";inp.value="";find();inp.blur();}
+    if(e.key==="Enter"){var f=results.querySelector(".row");if(f)f.click();}});
+  find();if(query)inp.focus();
+}
+document.addEventListener("keydown",function(e){
+  var inp=document.querySelector(".m .search input");
+  if(e.key==="/"&&inp&&document.activeElement!==inp&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();inp.focus();}});
+
+function lessonRow(p){
+  return el("button",{cls:"row",onclick:function(){go(p.key);}},el("span",{cls:"n"},ico("book-open-text")),
+    el("span",{cls:"t"},el("div",{text:p.title}),el("small",{text:C.topics[p.topic].name+" · "+p.screens+" screens"+(isDone(p)?" · done":"")})),
+    el("span",{cls:"chip"+(isDone(p)?" ok":""),text:"Open"}));
+}
+/* jump: the whole row opens the lesson on the screen that teaches it (search results) */
+function problemRow(p,jump){
+  var L=p.src&&BY_SRC[p.src],on=solved().indexOf(p.n)>=0,lc="https://leetcode.com/problems/"+p.slug+"/";
+  var meta=C.topics[p.topic].name+(L?" · "+(p.how==="typed"?"you type it in ":"taught in ")+(L.key.replace("/","").toUpperCase()):" · practice on your own");
+  var tick=el("span",{cls:"tick"+(on?" on":""),role:"checkbox",tabindex:"0","aria-checked":on?"true":"false","aria-label":(on?"Unmark ":"Mark ")+p.t+" solved",
+    onclick:function(e){e.stopPropagation();toggle();},onkeydown:function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();e.stopPropagation();toggle();}}},ico("check","bold"));
+  function toggle(){var s=solved(),i=s.indexOf(p.n);if(i<0)s.push(p.n);else s.splice(i,1);ST("solved",s);var now=i<0;
+    tick.classList.toggle("on",now);tick.setAttribute("aria-checked",now?"true":"false");row.classList.toggle("solved",now);
+    var tb=document.querySelectorAll(".m .tab")[1];if(tb)tb.textContent="Problems · "+s.length+" solved";}
+  var open=function(){if(L)go(L.key+(p.at?"/s/"+p.at:""));else window.open(lc,"_blank","noopener");};
+  var row=el("div",{cls:"row"+(on?" solved":"")+(jump?" go":""),role:jump?"link":null,tabindex:jump?"0":null,onclick:jump?open:null,
+    onkeydown:jump?function(e){if(e.key==="Enter"&&e.target===row)open();}:null},tick,el("span",{cls:"n",text:String(p.n)}),
+    el("span",{cls:"t"},el("div",{text:p.t}),el("small",{text:meta})),
+    L&&!jump?el("button",{cls:"chip"+(isDone(L)?" ok":""),text:"Lesson",title:"Open "+L.title+" on this problem",onclick:open}):null,
+    L&&jump?el("span",{cls:"chip",text:"Jump in"}):null,
+    el("a",{cls:"ico",href:lc,target:"_blank",rel:"noopener","aria-label":"Open "+p.t+" on LeetCode",onclick:function(e){e.stopPropagation();}},ico("arrow-up-right")));
+  return row;
 }
 function topicsList(body){
   var rows=el("div",{cls:"rows"});body.appendChild(rows);
   C.topics.forEach(function(t,ti){
     var all=t.parts.every(isDone),mins=t.parts.reduce(function(a,p){return a+p.min;},0);
+    var f=t.parts.reduce(function(a,p){return a+share(p)*p.screens;},0)/t.parts.reduce(function(a,p){return a+p.screens;},0);
     var chips=el("div",{cls:"chips"});
     t.parts.forEach(function(p){chips.appendChild(el("button",{cls:"chip"+(isDone(p)?" ok":""),title:p.title,"aria-label":"Open "+p.title,text:p.part||(isDone(p)?"Done":"Open"),onclick:function(){go(p.key);}}));});
     rows.appendChild(el("div",{cls:"row"},el("span",{cls:"n",text:String(ti+1)}),
-      el("div",{cls:"t"},el("div",{text:t.name}),el("small",{text:(t.parts.length>1?t.parts.length+" parts · ":"")+mins+" min"})),all?el("span",{cls:"dot",title:"Done"}):null,chips));});
+      el("div",{cls:"t"},el("div",{text:t.name}),el("small",{text:(t.parts.length>1?t.parts.length+" parts · ":"")+mins+" min"+(f&&!all?" · "+Math.round(f*100)+"%":"")}),f&&!all?bar(f):null),
+      all?el("span",{cls:"dot",title:"Done"}):null,chips));});
   stagger(rows);
 }
 function problemsList(body){
-  var inp=el("input",{type:"search",placeholder:"Search by number or name",value:query,"aria-label":"Search problems"});
-  body.appendChild(el("label",{cls:"search"},ico("magnifying-glass"),inp));
   var rows=el("div",{cls:"rows"});body.appendChild(rows);
-  body.appendChild(el("p",{cls:"hint",text:"Tap the circle when you've solved it on LeetCode. The chip opens the lesson that teaches it."}));
-  function draw(){rows.innerHTML="";var q=query.toLowerCase().trim(),S=solved();
-    C.problems.filter(function(p){return !q||String(p.n)===q||p.t.toLowerCase().indexOf(q)>=0;}).forEach(function(p){
-      var L=p.src&&BY_SRC[p.src],on=S.indexOf(p.n)>=0;
-      var tick=el("button",{cls:"tick"+(on?" on":""),"aria-label":(on?"Unmark ":"Mark ")+p.t+" solved","aria-pressed":on?"true":"false",onclick:function(){var s=solved(),i=s.indexOf(p.n);if(i<0)s.push(p.n);else s.splice(i,1);ST("solved",s);
-        var now=i<0;tick.classList.toggle("on",now);tick.setAttribute("aria-pressed",now?"true":"false");row.classList.toggle("solved",now);var tb=document.querySelectorAll(".m .tab")[1];if(tb)tb.textContent="Problems · "+s.length+" solved";}},ico("check","bold"));
-      var meta=C.topics[p.topic].name+(L?" · "+(p.how==="typed"?"you type it in ":"taught in ")+(L.key.replace("/","").toUpperCase()):" · practice on your own");
-      var row=el("div",{cls:"row"+(on?" solved":"")},tick,el("span",{cls:"n",text:String(p.n)}),el("div",{cls:"t"},el("div",{text:p.t}),el("small",{text:meta})),
-        L?el("button",{cls:"chip"+(isDone(L)?" ok":""),text:"Lesson",title:L.title,onclick:function(){go(L.key);}}):null,
-        el("a",{cls:"ico",href:"https://leetcode.com/problems/"+p.slug+"/",target:"_blank",rel:"noopener","aria-label":"Open "+p.t+" on LeetCode"},ico("arrow-up-right")));
-      rows.appendChild(row);});
-    stagger(rows);}
-  inp.addEventListener("input",function(){query=inp.value;draw();});
-  draw();
+  C.problems.forEach(function(p){rows.appendChild(problemRow(p,false));});
+  body.appendChild(el("p",{cls:"hint",text:"Tap the circle when you've solved it on LeetCode. Lesson opens the screen that teaches it."}));
+  stagger(rows);
 }
 
-window.APP={boot:function(){window.addEventListener("hashchange",route);route();},menu:function(){go("");},due:due,finished:finished};
+window.APP={boot:function(){window.addEventListener("hashchange",route);route();wake();},menu:function(){go("");},due:due,finished:finished};
 })();
 
 </script>
